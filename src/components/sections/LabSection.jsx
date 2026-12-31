@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const DOSSIERS = [
   {
@@ -261,14 +265,45 @@ function HolographicDossierCard({ dossier, matrixMode, unlocked, onToggle }) {
 }
 
 export default function LabSection() {
+  const sectionRef = useRef(null);
+  const vaultRoomRef = useRef(null);
   const [matrixMode, setMatrixMode] = useState(false);
   const [unlockedId, setUnlockedId] = useState(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const vaultRoom = vaultRoomRef.current;
+    if (!section || !vaultRoom) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        vaultRoom,
+        { scale: 0.72, z: -400, opacity: 0 },
+        {
+          scale: 1,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 95%',
+            end: 'top 20%',
+            scrub: 1.2,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="lab"
+      ref={sectionRef}
       aria-labelledby="lab-heading"
       className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
+      style={{ perspective: '1200px' }}
     >
       <style>{`
         @keyframes cautionScrollLeft {
@@ -330,7 +365,11 @@ export default function LabSection() {
       </div>
 
       {/* Vault Content */}
-      <div className="relative z-20 mx-auto max-w-6xl">
+      <div
+        ref={vaultRoomRef}
+        className="relative z-20 mx-auto max-w-6xl will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
         <div className="mb-14 flex flex-col items-center text-center">
           <span
             className={`mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] ${

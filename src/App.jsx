@@ -2,10 +2,10 @@ import { useState } from 'react';
 import SmoothScroll from './components/layout/SmoothScroll';
 import CustomCursor from './components/layout/CustomCursor';
 import NoiseOverlay from './components/layout/NoiseOverlay';
-import SpatialStage from './components/layout/SpatialStage';
+import SpatialRoom from './components/ui/SpatialRoom';
 import Navbar from './components/layout/Navbar';
 import StageLoader from './components/ui/StageLoader';
-import CuteBot from './components/ui/CuteBot';
+import FluffyPet from './components/ui/FluffyPet';
 import ClickBurst from './components/ui/ClickBurst';
 import IntroOverlay from './components/sections/IntroOverlay';
 import HeroSection from './components/sections/HeroSection';
@@ -26,7 +26,7 @@ export default function App() {
       <div className="relative min-h-screen w-full bg-[#050507] text-[#F4F4F5]">
         <CustomCursor />
         <NoiseOverlay />
-        <SpatialStage />
+        <SpatialRoom />
         <ClickBurst />
 
         {!preloaderDone && <StageLoader onComplete={() => setPreloaderDone(true)} />}
@@ -44,7 +44,7 @@ export default function App() {
         </main>
 
         <OutroSection />
-        <CuteBot />
+        <FluffyPet />
       </div>
     </SmoothScroll>
   );

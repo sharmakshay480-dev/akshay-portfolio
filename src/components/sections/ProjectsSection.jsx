@@ -179,6 +179,7 @@ const PROJECTS = [
 
 export default function ProjectsSection() {
   const sectionRef = useRef(null);
+  const stageRoomRef = useRef(null);
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const dragOffsetRef = useRef(0);
@@ -274,6 +275,24 @@ export default function ProjectsSection() {
       };
 
       setInitialOffset();
+
+      // Walk-in Z-axis entrance as user approaches Projects room
+      gsap.fromTo(
+        stageRoomRef.current,
+        { scale: 0.72, z: -400, opacity: 0 },
+        {
+          scale: 1,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 95%',
+            end: 'top top',
+            scrub: 1.2,
+          },
+        }
+      );
 
       gsap.to(track, {
         x: () => {
@@ -390,6 +409,11 @@ export default function ProjectsSection() {
       `}</style>
 
       {/* Section Header */}
+      <div
+        ref={stageRoomRef}
+        className="relative z-10 flex flex-1 flex-col justify-between will-change-transform"
+        style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
+      >
       <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -531,6 +555,7 @@ export default function ProjectsSection() {
       <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93] sm:px-10">
         <span>SCROLL OR DRAG RIBBON</span>
         <span>CLICK ANY CARD TO INSPECT</span>
+      </div>
       </div>
 
       {/* Full-Screen Exhibition Chamber Modal */}
