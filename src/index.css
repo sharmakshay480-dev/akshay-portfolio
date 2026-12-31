@@ -114,3 +114,10 @@ html.lenis body {
     text-shadow: 0 0 40px rgba(255, 42, 42, 0.35);
   }
 }
+
+/* Global Blueprint / Wireframe Mode toggled from ImpactSection */
+html.blueprint-active section,
+html.blueprint-active footer {
+  outline: 1px dashed rgba(56, 189, 248, 0.22);
+  outline-offset: -8px;
+}

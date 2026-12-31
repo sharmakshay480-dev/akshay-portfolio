@@ -17,7 +17,7 @@ export default function KineticText({
       <span
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className={`inline-block transition-transform duration-300 ${hovered ? '-translate-y-0.5 scale-[1.02]' : ''} ${className}`}
+        className={`inline-block whitespace-nowrap transition-transform duration-300 ${hovered ? '-translate-y-0.5 scale-[1.02]' : ''} ${className}`}
         style={style}
       >
         {children}
@@ -29,7 +29,7 @@ export default function KineticText({
     <span
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`inline-flex flex-wrap items-baseline ${className}`}
+      className={`inline-flex flex-nowrap items-baseline whitespace-nowrap ${className}`}
       style={{
         ...style,
         filter: liquid && hovered ? `url(#kinetic-${filterId})` : style?.filter,

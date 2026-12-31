@@ -30,6 +30,13 @@ export default function ImpactSection() {
   const [hoveredNode, setHoveredNode] = useState(null);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('blueprint-active', blueprintMode);
+    return () => {
+      document.documentElement.classList.remove('blueprint-active');
+    };
+  }, [blueprintMode]);
+
+  useEffect(() => {
     const section = sectionRef.current;
     const path = graphPathRef.current;
     if (!section || !path) return undefined;
@@ -127,8 +134,8 @@ export default function ImpactSection() {
                 </p>
               </div>
 
-              <span className="rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/15 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-purple-200">
-                TOP 0.004%
+              <span className="rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F4F4F5]">
+                2ND PLACE · ₹50K PRIZE
               </span>
             </div>
 
@@ -180,23 +187,23 @@ export default function ImpactSection() {
             </div>
           </div>
 
-          {/* 2. Playful "Just Pretty / Blueprint Mode" Giant Pill Toggle */}
+          {/* 2. Interactive Blueprint / Wireframe View Toggle */}
           <div
-            className={`flex flex-col justify-between rounded-2xl p-7 transition-all duration-500 sm:p-9 lg:col-span-4 ${
+            className={`relative z-20 flex flex-col justify-between rounded-2xl p-7 transition-all duration-500 sm:p-9 lg:col-span-4 ${
               blueprintMode
-                ? 'border border-dashed border-sky-400/45 bg-sky-950/20'
+                ? 'border border-dashed border-sky-400/55 bg-sky-950/25 shadow-[0_0_40px_rgba(56,189,248,0.12)]'
                 : 'border border-white/[0.08] bg-[#0B0B10]'
             }`}
           >
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
-                // VIEWPORT MODE
+                // STAGE VIEWPORT
               </span>
               <h2
                 id="impact-heading"
                 className="mt-2 font-arch text-xl font-bold uppercase tracking-[0.04em] text-white sm:text-2xl"
               >
-                {blueprintMode ? 'Blueprint' : 'Just Pretty'}
+                {blueprintMode ? 'Blueprint' : 'Cinematic'}
               </h2>
             </div>
 
@@ -207,7 +214,7 @@ export default function ImpactSection() {
                 aria-checked={blueprintMode}
                 data-cursor="OPEN"
                 onClick={() => setBlueprintMode((prev) => !prev)}
-                className={`relative flex h-16 w-32 items-center rounded-full border p-1.5 transition-all duration-300 ${
+                className={`pointer-events-auto relative z-30 flex h-16 w-32 cursor-pointer items-center rounded-full border p-1.5 transition-all duration-300 ${
                   blueprintMode
                     ? 'border-sky-400 bg-sky-500/20 shadow-[0_0_30px_rgba(56,189,248,0.28)]'
                     : 'border-white/15 bg-[#16161D] shadow-inner'
@@ -225,7 +232,7 @@ export default function ImpactSection() {
               </button>
 
               <p className="font-mono text-xs tracking-[0.12em] text-[#8E8E93]">
-                {blueprintMode ? '"System view."' : '"Just pretty."'}
+                {blueprintMode ? '"System view."' : '"Stage view."'}
               </p>
             </div>
 

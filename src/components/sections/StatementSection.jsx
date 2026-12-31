@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function StatementSection() {
   const sectionRef = useRef(null);
+  const roomRef = useRef(null);
   const introRef = useRef(null);
   const zoomGroupRef = useRef(null);
   const badWordRef = useRef(null);
@@ -17,6 +18,26 @@ export default function StatementSection() {
     if (!section) return undefined;
 
     const ctx = gsap.context(() => {
+      // Approach 3D camera rotation into Chapter 2
+      gsap.fromTo(
+        roomRef.current,
+        { scale: 0.85, rotateY: 18, rotateX: -12, z: -260, opacity: 0.2 },
+        {
+          scale: 1,
+          rotateY: 0,
+          rotateX: 0,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 95%',
+            end: 'top top',
+            scrub: 1.2,
+          },
+        }
+      );
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -74,6 +95,16 @@ export default function StatementSection() {
             ease: 'power2.in',
           },
           0.15
+        )
+        .to(
+          roomRef.current,
+          {
+            rotateY: -16,
+            rotateX: 10,
+            scale: 1.2,
+            ease: 'power1.in',
+          },
+          0.55
         );
     }, sectionRef);
 
@@ -85,6 +116,7 @@ export default function StatementSection() {
       ref={sectionRef}
       aria-label="Creative statement"
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 text-center"
+      style={{ perspective: '1600px' }}
     >
       {/* Subtle overhead ambient glow */}
       <div
@@ -93,7 +125,8 @@ export default function StatementSection() {
       />
 
       <div
-        className="relative z-10 flex w-full flex-col items-center"
+        ref={roomRef}
+        className="relative z-10 flex w-full flex-col items-center will-change-transform"
         style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
       >
         <p

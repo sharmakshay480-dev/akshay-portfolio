@@ -62,11 +62,14 @@ export default function HeroSection({ revealed = true }) {
         .to(
           stageFadeRef.current,
           {
-            scale: 1.35,
+            scale: 1.25,
+            rotateY: -18,
+            rotateX: 12,
+            z: 160,
             opacity: 0,
             ease: 'power1.in',
           },
-          0.7
+          0.65
         );
     }, sectionRef);
 
@@ -119,8 +122,8 @@ export default function HeroSection({ revealed = true }) {
     >
       <div
         ref={stageFadeRef}
-        className="relative flex flex-1 flex-col justify-between"
-        style={{ perspective: '1200px' }}
+        className="relative flex flex-1 flex-col justify-between will-change-transform"
+        style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
       >
         {/* Dramatic Diagonal Volumetric Spotlight Beam from Top-Left Corner */}
         <div
@@ -143,11 +146,11 @@ export default function HeroSection({ revealed = true }) {
 
         {/* Top Micro-Metadata */}
         <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-[#8E8E93]">
-          <span className="flex items-center gap-2.5 text-[#F4F4F5]/90">
+          <span className="flex items-center gap-2.5 whitespace-nowrap text-[#F4F4F5]/90">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
             AKSHAY SHARMA
           </span>
-          <span className="hidden sm:inline">SONIPAT · PIET</span>
+          <span className="hidden whitespace-nowrap sm:inline">PIET · EMBEDDED AI</span>
         </div>
 
         {/* Center Stage: Edge-to-Edge EXPLORE MY PORTFOLIO + Centered /me.png */}
@@ -158,16 +161,21 @@ export default function HeroSection({ revealed = true }) {
               className="relative z-10 flex w-full select-none flex-col items-center text-center will-change-transform"
             >
               <span
-                className="pointer-events-auto font-arch font-bold uppercase leading-[0.95] tracking-[0.12em] text-[#F4F4F5]/90"
-                style={{ fontSize: 'clamp(1.25rem, 4.2vw, 3.8rem)' }}
+                className="pointer-events-auto whitespace-nowrap font-arch font-bold uppercase leading-[0.95] tracking-[0.14em] text-[#F4F4F5]/85"
+                style={{ fontSize: 'clamp(1rem, 3.4vw, 3rem)' }}
               >
                 <KineticText waveHeight={-6}>EXPLORE MY</KineticText>
               </span>
               <h1
-                className="pointer-events-auto mt-1 font-poster uppercase leading-[0.82] tracking-[0.02em] text-[#FF2A2A]"
+                className="pointer-events-auto mt-1 whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.02em] text-transparent"
                 style={{
-                  fontSize: 'clamp(4.4rem, 19vw, 17rem)',
-                  textShadow: '0 0 65px rgba(255, 42, 42, 0.4)',
+                  fontSize: 'clamp(3.2rem, 16vw, 14.5rem)',
+                  backgroundImage:
+                    'linear-gradient(180deg, #FF5757 0%, #FF2A2A 46%, rgba(255, 42, 42, 0.22) 100%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                  WebkitTextStroke: '1.5px rgba(255, 85, 85, 0.6)',
+                  filter: 'drop-shadow(0 0 55px rgba(255, 42, 42, 0.42))',
                 }}
               >
                 <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>

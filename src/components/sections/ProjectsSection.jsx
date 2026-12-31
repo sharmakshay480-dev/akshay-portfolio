@@ -276,12 +276,14 @@ export default function ProjectsSection() {
 
       setInitialOffset();
 
-      // Walk-in Z-axis entrance as user approaches Projects room
+      // Walk-in 3D camera rotation as user approaches Projects room
       gsap.fromTo(
         stageRoomRef.current,
-        { scale: 0.72, z: -400, opacity: 0 },
+        { scale: 0.85, rotateY: 18, rotateX: -12, z: -340, opacity: 0 },
         {
           scale: 1,
+          rotateY: 0,
+          rotateX: 0,
           z: 0,
           opacity: 1,
           ease: 'power2.out',

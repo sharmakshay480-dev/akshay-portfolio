@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import PerspectiveText from '../ui/PerspectiveText';
 import KineticText from '../ui/KineticText';
@@ -11,26 +11,9 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function formatSonipatTime() {
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(new Date());
-}
-
 export default function Navbar() {
-  const [timeIST, setTimeIST] = useState(() => formatSonipatTime());
   const magneticRef = useRef(null);
   const lenis = useLenis();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeIST(formatSonipatTime());
-    }, 15000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleNavClick = (e, href) => {
     const target = document.querySelector(href);
@@ -64,11 +47,11 @@ export default function Navbar() {
       initial={{ opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-4 z-[8000] mx-auto max-w-6xl px-4 sm:top-6 sm:px-6"
+      className="fixed inset-x-0 top-4 z-[8000] mx-auto max-w-5xl px-4 sm:top-6 sm:px-6"
     >
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111115]/75 px-4 py-2.5 backdrop-blur-xl sm:px-6"
+        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111115]/75 px-5 py-2.5 backdrop-blur-xl sm:px-7"
       >
         {/* Left: Brand */}
         <a
@@ -78,14 +61,14 @@ export default function Navbar() {
             lenis ? lenis.scrollTo(0, { duration: 1.2 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           data-cursor="VIEW"
-          className="font-display text-base font-extrabold tracking-[-0.03em] text-[#F4F4F5] sm:text-lg"
+          className="whitespace-nowrap font-display text-base font-extrabold tracking-[-0.03em] text-[#F4F4F5] sm:text-lg"
         >
           <KineticText waveHeight={-3}>AKSHAY</KineticText>
           <span className="text-[#FF2A2A]">.</span>
         </a>
 
         {/* Center: Links */}
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((item) => (
             <li key={item.label}>
               <a
@@ -100,25 +83,18 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right: Live Time + Magnetic CTA */}
-        <div className="flex items-center gap-3 sm:gap-5">
-          <div className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E8E93] sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
-            <span>SONIPAT, IN • {timeIST} IST</span>
-          </div>
-
-          <a
-            ref={magneticRef}
-            href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
-            onMouseMove={handleMagneticMove}
-            onMouseLeave={handleMagneticLeave}
-            data-cursor="OPEN"
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
-          >
-            <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
-          </a>
-        </div>
+        {/* Right: Magnetic CTA */}
+        <a
+          ref={magneticRef}
+          href="#contact"
+          onClick={(e) => handleNavClick(e, '#contact')}
+          onMouseMove={handleMagneticMove}
+          onMouseLeave={handleMagneticLeave}
+          data-cursor="OPEN"
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
+        >
+          <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
+        </a>
       </nav>
     </motion.header>
   );
