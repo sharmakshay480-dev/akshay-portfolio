@@ -5,6 +5,8 @@ import NoiseOverlay from './components/layout/NoiseOverlay';
 import Navbar from './components/layout/Navbar';
 import IntroOverlay from './components/sections/IntroOverlay';
 import HeroSection from './components/sections/HeroSection';
+import ProjectsSection from './components/sections/ProjectsSection';
+import LabSection from './components/sections/LabSection';
 
 export default function App() {
   const [curtainLifted, setCurtainLifted] = useState(false);
@@ -20,6 +22,8 @@ export default function App() {
 
         <main>
           <HeroSection revealed={curtainLifted} />
+          <ProjectsSection />
+          <LabSection />
         </main>
       </div>
     </SmoothScroll>
