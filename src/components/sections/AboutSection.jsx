@@ -1,408 +1,174 @@
-import React from 'react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
-const AI_HARDWARE_SKILLS = [
+const TIMELINE_MILESTONES = [
+  {
+    year: '2026',
+    title: 'Haryana Ideathon 2026 — 2nd / ~50,000 Ideas',
+    badge: '₹50,000 PRIZE',
+    detail:
+      'Awarded 2nd position statewide in Smart Infrastructure & Mobility for Raksha Plus — an edge-AI automotive safety and V2V dense-fog alert system.',
+  },
+  {
+    year: '2026',
+    title: 'AIC IIT Delhi (Sonipat Campus) Lab Access',
+    badge: 'PROTOTYPING',
+    detail:
+      'Selected for hardware prototyping and testing collaboration at Atal Incubation Centre, IIT Delhi Sonipat for Raksha Plus.',
+  },
+  {
+    year: '2026',
+    title: 'Smart India Hackathon (SIH) Internal — Top 45',
+    badge: 'NATIONAL TRACK',
+    detail:
+      'Shortlisted among top internal engineering teams for applied AI and hardware-software systems.',
+  },
+  {
+    year: '2025',
+    title: 'Multi-Hackathon Wins & Finalist Finishes',
+    badge: 'PODIUM TRACK',
+    detail:
+      'Winner at Bennett University Ideathon & GVM College Hackathon; Top 7 at CodeWord 2.0 and Top 10 at CodeX 3.0.',
+  },
+  {
+    year: '2025',
+    title: 'Leadership — PIET IoT Lab & UrbanScholar',
+    badge: 'AMBASSADOR',
+    detail:
+      'Leading hardware prototyping initiatives as IoT Lab Ambassador at PIET Panipat and student outreach as Campus Ambassador at UrbanScholar.',
+  },
+];
+
+const SKILLS = [
   'Python',
   'ESP32',
   'Raspberry Pi 4B',
   'OpenCV',
   'YOLOv8',
+  'React',
+  'Vite',
+  'Tailwind',
+  'GSAP',
 ];
 
-const WEB_MOTION_SKILLS = ['React', 'Vite', 'Tailwind', 'GSAP'];
+export default function AboutSection() {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 75%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-const TIMELINE_ITEMS = [
-  {
-    year: '2026',
-    title: 'Haryana Ideathon — 2nd Place',
-    detail: '2nd / ~50K ideas • ₹50K prize for Raksha Plus automotive AI safety',
-    accent: '#FF2A2A',
-  },
-  {
-    year: '2026',
-    title: 'AIC IIT Delhi Sonipat',
-    detail: 'Granted hardware prototyping & incubation lab access',
-    accent: '#FFE600',
-  },
-  {
-    year: '2025',
-    title: 'Bennett & GVM Hackathon Wins',
-    detail: 'Podium finishes building rapid AI, IoT & full-stack prototypes',
-    accent: '#00ffaa',
-  },
-];
-
-const AboutSection = () => {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="about-section"
+      className="relative bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
     >
-      <style>{`
-        .about-section {
-          position: relative;
-          background-color: #070709;
-          color: #f4f4f6;
-          padding: 6.5rem 1.5rem;
-          overflow: hidden;
-          font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-        }
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+        {/* Left Sticky Editorial Column */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
+              // TIMELINE &amp; BIO
+            </span>
 
-        .about-container {
-          max-width: 1240px;
-          margin: 0 auto;
-        }
-
-        .about-header {
-          display: flex;
-          flex-direction: column;
-          gap: 0.9rem;
-          margin-bottom: 3.25rem;
-        }
-
-        .about-kicker {
-          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-          font-size: 0.8rem;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #FF2A2A;
-          font-weight: 600;
-        }
-
-        .about-heading {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(2.15rem, 4.8vw, 3.85rem);
-          font-weight: 800;
-          line-height: 1.04;
-          letter-spacing: -0.03em;
-          color: #ffffff;
-          margin: 0;
-        }
-
-        .bento-grid {
-          display: grid;
-          grid-template-columns: repeat(1, minmax(0, 1fr));
-          gap: 1.5rem;
-        }
-
-        @media (min-width: 900px) {
-          .bento-grid {
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-          }
-        }
-
-        .bento-card {
-          background-color: #111115;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 18px;
-          padding: 2rem;
-          position: relative;
-          overflow: hidden;
-          transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .bento-card:hover {
-          border-color: rgba(255, 255, 255, 0.18);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-        }
-
-        @media (min-width: 900px) {
-          .bento-bio {
-            grid-column: span 7;
-          }
-          .bento-skills {
-            grid-column: span 5;
-          }
-          .bento-timeline {
-            grid-column: span 12;
-          }
-        }
-
-        .bento-label {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.72rem;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: #9ca3af;
-          margin: 0 0 1.25rem;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-
-        .bento-label-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 999px;
-          background: #FF2A2A;
-          display: inline-block;
-        }
-
-        .bio-title {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-          font-weight: 700;
-          line-height: 1.2;
-          color: #ffffff;
-          margin: 0 0 1rem;
-        }
-
-        .bio-copy {
-          color: #a1a1aa;
-          font-size: 0.98rem;
-          line-height: 1.7;
-          margin: 0 0 1.5rem;
-          max-width: 60ch;
-        }
-
-        .bio-badges {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.65rem;
-        }
-
-        .bio-badge {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.75rem;
-          color: #f4f4f6;
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          padding: 0.45rem 0.85rem;
-          border-radius: 999px;
-        }
-
-        .bio-badge--highlight {
-          color: #fca5a5;
-          background: rgba(255, 42, 42, 0.1);
-          border-color: rgba(255, 42, 42, 0.3);
-        }
-
-        /* Floating Skills Pills */
-        .skills-group {
-          margin-bottom: 1.4rem;
-        }
-
-        .skills-group:last-child {
-          margin-bottom: 0;
-        }
-
-        .skills-group-title {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.68rem;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: #71717a;
-          margin: 0 0 0.75rem;
-        }
-
-        .skills-pills-wrap {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.65rem;
-        }
-
-        .skill-pill {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.8rem;
-          font-weight: 500;
-          color: #e4e4e7;
-          background: #18181f;
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          padding: 0.5rem 0.9rem;
-          border-radius: 999px;
-          animation: pillFloat 4.5s ease-in-out infinite;
-          transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-        }
-
-        .skill-pill:hover {
-          border-color: #FF2A2A;
-          color: #ffffff;
-          background: rgba(255, 42, 42, 0.14);
-          transform: translateY(-3px) scale(1.03);
-        }
-
-        @keyframes pillFloat {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-4px);
-          }
-        }
-
-        /* Vertical Timeline */
-        .timeline-list {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          gap: 1.75rem;
-          padding-left: 1.75rem;
-          margin: 0.5rem 0 0;
-        }
-
-        .timeline-list::before {
-          content: '';
-          position: absolute;
-          left: 5px;
-          top: 6px;
-          bottom: 6px;
-          width: 2px;
-          background: linear-gradient(180deg, #FF2A2A 0%, #FFE600 50%, rgba(255, 255, 255, 0.12) 100%);
-        }
-
-        .timeline-item {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          gap: 0.3rem;
-        }
-
-        .timeline-node {
-          position: absolute;
-          left: -1.75rem;
-          top: 0.35rem;
-          width: 12px;
-          height: 12px;
-          border-radius: 999px;
-          border: 2px solid #111115;
-        }
-
-        .timeline-top {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 0.75rem;
-        }
-
-        .timeline-year {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.74rem;
-          font-weight: 700;
-          color: #a1a1aa;
-          background: rgba(255, 255, 255, 0.06);
-          padding: 0.15rem 0.55rem;
-          border-radius: 4px;
-        }
-
-        .timeline-title {
-          font-family: 'Syne', sans-serif;
-          font-size: 1.15rem;
-          font-weight: 700;
-          color: #ffffff;
-          margin: 0;
-        }
-
-        .timeline-detail {
-          font-size: 0.92rem;
-          color: #a1a1aa;
-          line-height: 1.55;
-          margin: 0;
-        }
-      `}</style>
-
-      <div className="about-container">
-        <header className="about-header">
-          <span className="about-kicker">// 01. ABOUT &amp; CREDENTIALS</span>
-          <h2 id="about-heading" className="about-heading">
-            Engineering from silicon to pixels.
-          </h2>
-        </header>
-
-        <div className="bento-grid">
-          {/* Bio Card */}
-          <div className="bento-card bento-bio">
-            <p className="bento-label">
-              <span className="bento-label-dot" aria-hidden="true" />
-              PROFILE // BIO
-            </p>
-            <h3 className="bio-title">
-              Akshay Sharma — Bridging Embedded AI, Robotics &amp; Interactive Web.
-            </h3>
-            <p className="bio-copy">
-              Currently pursuing B.Tech in Computer Science &amp; Engineering
-              (AI &amp; Data Science) at PIET and serving as an IoT Lab
-              Ambassador. I love building end-to-end systems that start on
-              microcontrollers and edge cameras and finish in crisp,
-              high-craft web interfaces.
-            </p>
-            <div className="bio-badges">
-              <span className="bio-badge bio-badge--highlight">
-                B.Tech CSE (AI/DS) @ PIET
-              </span>
-              <span className="bio-badge">IoT Lab Ambassador</span>
-              <span className="bio-badge">Hardware + Full-Stack</span>
+            <div className="mt-3 font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[#F4F4F5] sm:text-8xl">
+              2026
             </div>
-          </div>
 
-          {/* Floating Skills Card */}
-          <div className="bento-card bento-skills">
-            <p className="bento-label">
-              <span className="bento-label-dot" aria-hidden="true" />
-              ARSENAL // FLOATING STACK
+            <h2
+              id="about-heading"
+              className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-[#F4F4F5]/90 sm:text-3xl"
+            >
+              Let&apos;s go back in time.
+            </h2>
+
+            <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-[#8E8E93]">
+              I&apos;m <span className="text-[#F4F4F5]">Akshay Sharma</span> — a B.Tech CSE (AI &amp; Data
+              Science) student at <span className="text-[#F4F4F5]">PIET Panipat</span>, IoT Lab
+              Ambassador, and UrbanScholar Campus Ambassador building AI hardware and interactive
+              web systems from silicon to pixels.
             </p>
 
-            <div className="skills-group">
-              <p className="skills-group-title">AI / Vision &amp; Embedded</p>
-              <div className="skills-pills-wrap">
-                {AI_HARDWARE_SKILLS.map((skill, idx) => (
-                  <span
+            {/* Floating Skill Pills */}
+            <div className="mt-8">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E8E93]">
+                // CORE STACK
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {SKILLS.map((skill, idx) => (
+                  <motion.span
                     key={skill}
-                    className="skill-pill"
-                    style={{ animationDelay: `${idx * 0.35}s` }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="skills-group">
-              <p className="skills-group-title">Frontend &amp; Motion</p>
-              <div className="skills-pills-wrap">
-                {WEB_MOTION_SKILLS.map((skill, idx) => (
-                  <span
-                    key={skill}
-                    className="skill-pill"
-                    style={{ animationDelay: `${(idx + 2) * 0.4}s` }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Vertical Timeline Card */}
-          <div className="bento-card bento-timeline">
-            <p className="bento-label">
-              <span className="bento-label-dot" aria-hidden="true" />
-              MILESTONES // VERTICAL TIMELINE
-            </p>
-
-            <div className="timeline-list">
-              {TIMELINE_ITEMS.map((item) => (
-                <div key={item.title} className="timeline-item">
-                  <span
-                    className="timeline-node"
-                    aria-hidden="true"
-                    style={{
-                      backgroundColor: item.accent,
-                      boxShadow: `0 0 12px ${item.accent}`,
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{
+                      duration: 3.6 + (idx % 3) * 0.6,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: idx * 0.18,
                     }}
-                  />
-                  <div className="timeline-top">
-                    <span className="timeline-year">{item.year}</span>
-                    <h3 className="timeline-title">{item.title}</h3>
-                  </div>
-                  <p className="timeline-detail">{item.detail}</p>
-                </div>
-              ))}
+                    className="rounded-full border border-white/[0.1] bg-[#111115] px-3.5 py-1.5 font-mono text-xs text-[#E4E4E7] transition-colors hover:border-[#FF2A2A] hover:text-white"
+                  >
+                    {skill}
+                  </motion.span>
+                ))}
+              </div>
             </div>
+          </div>
+        </div>
+
+        {/* Right Scrolling Vertical Glowing Timeline */}
+        <div ref={timelineRef} className="relative pl-8 sm:pl-12 lg:col-span-7">
+          {/* Base muted track */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-white/[0.08] sm:left-4"
+          />
+
+          {/* Scroll-linked crimson glowing progress line */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
+            className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-[#FF2A2A] shadow-[0_0_18px_rgba(255,42,42,0.85)] sm:left-4"
+          />
+
+          <div className="space-y-14">
+            {TIMELINE_MILESTONES.map((item) => (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-10%' }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="relative border-b border-white/[0.06] pb-10 last:border-b-0 last:pb-0"
+              >
+                {/* Glowing timeline node */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full border-2 border-[#050507] bg-[#FF2A2A] shadow-[0_0_14px_rgba(255,42,42,0.9)] sm:-left-[37px]"
+                />
+
+                <div className="mb-2 flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-xs font-semibold text-[#FF2A2A]">
+                    {item.year}
+                  </span>
+                  <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                    {item.badge}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[#F4F4F5] sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#8E8E93] sm:text-base">
+                  {item.detail}
+                </p>
+              </motion.article>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
+}

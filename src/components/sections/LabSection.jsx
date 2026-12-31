@@ -1,445 +1,292 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const EXPERIMENTS = [
+const LAB_FILES = [
   {
-    id: 'exp-01',
-    code: 'EXP-01 // AUDIO-ML',
-    title: 'Edge TinyML Wake-Word',
-    status: 'PROTOTYPE',
-    tilt: '-1.6deg',
-    description:
-      'Quantized 8-bit keyword spotting running on ESP32-S3 for hands-free cabin alerts in high-noise highway conditions.',
-    metric: '18ms inference • 42KB RAM',
+    id: 'bennett-win',
+    code: 'FILE-01 // IDEATHON',
+    title: 'Bennett University Ideathon',
+    badge: 'WINNER',
+    tilt: '-2.2deg',
+    notes:
+      'Built and pitched end-to-end AI + embedded architecture under tight sprint constraints, securing 1st-tier podium recognition.',
+    meta: '2025 · HARDWARE + AI PITCH',
   },
   {
-    id: 'exp-02',
-    code: 'EXP-02 // RF-MESH',
-    title: 'Sub-GHz LoRa Fog Relay',
-    status: 'FIELD TEST',
-    tilt: '1.4deg',
-    description:
-      'Zero-cellular V2V packet hopping across mountain hairpins to warn oncoming vehicles around blind curves.',
-    metric: '1.8km range • 99.2% packet ACK',
+    id: 'gvm-win',
+    code: 'FILE-02 // SPRINT',
+    title: 'GVM College Hackathon',
+    badge: 'WINNER',
+    tilt: '1.8deg',
+    notes:
+      '24-hour rapid full-stack + IoT prototype build delivering live sensor telemetry and actionable edge alerts.',
+    meta: '2025 · 24H RAPID BUILD',
   },
   {
-    id: 'exp-03',
-    code: 'EXP-03 // SHADER-UI',
-    title: 'Magnetic Portal Distortion',
-    status: 'SANDBOX',
-    tilt: '-1.1deg',
-    description:
-      'Lightweight GLSL displacement & custom cursor physics experiments tuned for 120fps portfolio interactions.',
-    metric: '0.4ms GPU frame • WebGL2',
+    id: 'codeword-codex',
+    code: 'FILE-03 // ARENA',
+    title: 'CodeWord 2.0 & CodeX 3.0',
+    badge: 'TOP 7 / TOP 10',
+    tilt: '-1.3deg',
+    notes:
+      'Ranked Top 7 in CodeWord 2.0 and Top 10 in CodeX 3.0 among competing engineering teams for product execution.',
+    meta: '2025 · COMPETITIVE BUILDS',
+  },
+  {
+    id: 'esp32-pi-notes',
+    code: 'FILE-04 // BENCH NOTES',
+    title: 'ESP32 & Raspberry Pi Notes',
+    badge: 'R&D LOGS',
+    tilt: '2.1deg',
+    notes:
+      'ESP-NOW V2V dense-fog packet hopping, EAR drowsiness inference on Pi 4B, and SIH 2026 Internal Top 45 validation.',
+    meta: '2026 · EDGE HARDWARE LAB',
   },
 ];
 
 const TAPE_TEXT =
-  'TOP SECRET // EXPERIMENTS & LAB   •   TOP SECRET // EXPERIMENTS & LAB   •   TOP SECRET // EXPERIMENTS & LAB   •   ';
+  'TOP SECRET // EXPERIMENTS & LAB // TOP SECRET // EXPERIMENTS & LAB // TOP SECRET // EXPERIMENTS & LAB // ';
 
-const LabSection = () => {
-  const [blueprintMode, setBlueprintMode] = useState(false);
+function MatrixRainCanvas({ active }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const chars =
+      'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01011001';
+    const fontSize = 15;
+    let columns = 0;
+    let drops = [];
+    let rafId = null;
+    let lastTime = 0;
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+      columns = Math.ceil(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -30));
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const draw = (timestamp) => {
+      if (timestamp - lastTime > 42) {
+        lastTime = timestamp;
+        ctx.fillStyle = 'rgba(5, 5, 7, 0.14)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+        for (let i = 0; i < drops.length; i += 1) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          ctx.fillStyle = drops[i] % 7 === 0 ? '#B7FFCA' : '#00FF41';
+          ctx.fillText(text, x, y);
+
+          if (y > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += 1;
+        }
+      }
+      rafId = requestAnimationFrame(draw);
+    };
+
+    rafId = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [active]);
+
+  if (!active) return null;
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <canvas ref={canvasRef} className="h-full w-full opacity-55" />
+      {/* Subtle CRT scanlines */}
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px)',
+        }}
+      />
+    </div>
+  );
+}
+
+export default function LabSection() {
+  const [matrixMode, setMatrixMode] = useState(false);
 
   return (
     <section
       id="lab"
       aria-labelledby="lab-heading"
-      className={`lab-section ${blueprintMode ? 'lab-blueprint-active' : ''}`}
+      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
     >
       <style>{`
-        .lab-section {
-          position: relative;
-          background-color: #050507;
-          color: #f4f4f6;
-          padding: 7rem 1.5rem;
-          overflow: hidden;
-          font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-          transition: background-color 0.35s ease;
-        }
-
-        .lab-section.lab-blueprint-active {
-          background-color: #040911;
-        }
-
-        /* Subtle mono blueprint/matrix grid overlay */
-        .lab-grid-overlay {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          z-index: 2;
-          opacity: 0;
-          transition: opacity 0.4s ease;
-          background-image:
-            linear-gradient(to right, rgba(0, 255, 170, 0.11) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 255, 170, 0.11) 1px, transparent 1px),
-            linear-gradient(to right, rgba(0, 255, 170, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 255, 170, 0.04) 1px, transparent 1px);
-          background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-        }
-
-        .lab-blueprint-active .lab-grid-overlay {
-          opacity: 1;
-        }
-
-        /* Animated Yellow & Black Caution Tape */
-        .caution-tape-layer {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          overflow: hidden;
-          z-index: 1;
-        }
-
-        .caution-tape-strip {
-          position: absolute;
-          left: -10%;
-          width: 120%;
-          background: #FFE600;
-          color: #09090b;
-          border-top: 3px solid #09090b;
-          border-bottom: 3px solid #09090b;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
-          padding: 0.45rem 0;
-          overflow: hidden;
-          white-space: nowrap;
-          opacity: 0.22;
-          transition: opacity 0.35s ease;
-        }
-
-        .lab-blueprint-active .caution-tape-strip {
-          opacity: 0.12;
-        }
-
-        .caution-tape-strip--top {
-          top: 14%;
-          transform: rotate(-3.2deg);
-        }
-
-        .caution-tape-strip--bottom {
-          bottom: 12%;
-          transform: rotate(2.4deg);
-        }
-
-        .caution-tape-hazards {
-          position: absolute;
-          inset: 0;
-          background-image: repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 14px,
-            rgba(9, 9, 11, 0.12) 14px,
-            rgba(9, 9, 11, 0.12) 28px
-          );
-        }
-
-        .caution-tape-track {
-          position: relative;
-          display: inline-flex;
-          width: max-content;
-          font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-          font-weight: 800;
-          font-size: 0.82rem;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          animation: tapeScrollLeft 26s linear infinite;
-        }
-
-        .caution-tape-strip--bottom .caution-tape-track {
-          animation: tapeScrollRight 30s linear infinite;
-        }
-
-        @keyframes tapeScrollLeft {
-          0% { transform: translateX(0); }
+        @keyframes cautionScrollLeft {
+          0% { transform: translateX(0%); }
           100% { transform: translateX(-50%); }
         }
-
-        @keyframes tapeScrollRight {
+        @keyframes cautionScrollRight {
           0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
+          100% { transform: translateX(0%); }
         }
-
-        .lab-container {
-          position: relative;
-          z-index: 3;
-          max-width: 1240px;
-          margin: 0 auto;
+        .tape-track-left {
+          animation: cautionScrollLeft 24s linear infinite;
         }
-
-        .lab-top-bar {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 1.5rem;
-          margin-bottom: 3.5rem;
-        }
-
-        .lab-kicker {
-          display: inline-block;
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.78rem;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #FFE600;
-          font-weight: 700;
-          margin-bottom: 0.85rem;
-        }
-
-        .lab-heading {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(2.25rem, 5vw, 4rem);
-          font-weight: 800;
-          line-height: 1.04;
-          letter-spacing: -0.03em;
-          color: #ffffff;
-          margin: 0;
-        }
-
-        .lab-subtitle {
-          color: #a1a1aa;
-          font-size: 0.98rem;
-          line-height: 1.6;
-          max-width: 50ch;
-          margin: 0.75rem 0 0;
-        }
-
-        .blueprint-toggle-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.65rem;
-          padding: 0.75rem 1.2rem;
-          border-radius: 10px;
-          background: rgba(255, 230, 0, 0.08);
-          border: 1px solid rgba(255, 230, 0, 0.35);
-          color: #FFE600;
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.78rem;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          cursor: pointer;
-          transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-        }
-
-        .blueprint-toggle-btn:hover {
-          background: rgba(255, 230, 0, 0.16);
-          transform: translateY(-2px);
-        }
-
-        .lab-blueprint-active .blueprint-toggle-btn {
-          background: rgba(0, 255, 170, 0.14);
-          border-color: rgba(0, 255, 170, 0.6);
-          color: #00ffaa;
-          box-shadow: 0 0 24px rgba(0, 255, 170, 0.2);
-        }
-
-        .toggle-indicator {
-          width: 9px;
-          height: 9px;
-          border-radius: 999px;
-          background: #FFE600;
-          box-shadow: 0 0 8px #FFE600;
-          transition: background 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .lab-blueprint-active .toggle-indicator {
-          background: #00ffaa;
-          box-shadow: 0 0 10px #00ffaa;
-        }
-
-        .lab-blueprint-hud {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.72rem;
-          letter-spacing: 0.12em;
-          color: #00ffaa;
-          margin-bottom: 1.5rem;
-          padding: 0.45rem 0.75rem;
-          border-left: 2px solid #00ffaa;
-          background: rgba(0, 255, 170, 0.06);
-          display: inline-block;
-        }
-
-        .lab-cards-grid {
-          display: grid;
-          grid-template-columns: repeat(1, minmax(0, 1fr));
-          gap: 1.75rem;
-        }
-
-        @media (min-width: 768px) {
-          .lab-cards-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-          }
-        }
-
-        .lab-mini-card {
-          position: relative;
-          background: rgba(14, 14, 19, 0.92);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 14px;
-          padding: 1.6rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          gap: 1.15rem;
-          transform: rotate(var(--card-tilt, 0deg));
-          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                      border-color 0.3s ease,
-                      box-shadow 0.3s ease,
-                      background 0.3s ease;
-          backdrop-filter: blur(8px);
-        }
-
-        .lab-mini-card:hover {
-          transform: rotate(0deg) translateY(-6px);
-          border-color: rgba(255, 230, 0, 0.55);
-          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65),
-                      0 0 24px rgba(255, 230, 0, 0.1);
-        }
-
-        .lab-blueprint-active .lab-mini-card {
-          background: rgba(6, 14, 24, 0.86);
-          border-color: rgba(0, 255, 170, 0.28);
-          border-style: dashed;
-        }
-
-        .lab-blueprint-active .lab-mini-card:hover {
-          border-color: rgba(0, 255, 170, 0.75);
-          box-shadow: 0 0 26px rgba(0, 255, 170, 0.16);
-        }
-
-        .lab-card-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.5rem;
-        }
-
-        .lab-card-code {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.7rem;
-          letter-spacing: 0.1em;
-          color: #FFE600;
-        }
-
-        .lab-blueprint-active .lab-card-code {
-          color: #00ffaa;
-        }
-
-        .lab-card-status {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.64rem;
-          letter-spacing: 0.1em;
-          padding: 0.2rem 0.5rem;
-          border-radius: 4px;
-          background: rgba(255, 230, 0, 0.12);
-          color: #FFE600;
-          border: 1px solid rgba(255, 230, 0, 0.28);
-        }
-
-        .lab-card-title {
-          font-family: 'Syne', sans-serif;
-          font-size: 1.3rem;
-          font-weight: 700;
-          color: #ffffff;
-          margin: 0;
-        }
-
-        .lab-card-desc {
-          font-size: 0.9rem;
-          line-height: 1.55;
-          color: #a1a1aa;
-          margin: 0;
-        }
-
-        .lab-card-metric {
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: 0.74rem;
-          color: #e4e4e7;
-          padding-top: 0.85rem;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+        .tape-track-right {
+          animation: cautionScrollRight 28s linear infinite;
         }
       `}</style>
 
-      {/* Caution Tape Background */}
-      <div className="caution-tape-layer" aria-hidden="true">
-        <div className="caution-tape-strip caution-tape-strip--top">
-          <div className="caution-tape-hazards" />
-          <div className="caution-tape-track">
+      {/* Live HTML5 Canvas Matrix Rain VFX */}
+      <MatrixRainCanvas active={matrixMode} />
+
+      {/* Diagonal & Horizontal Caution Tape Bands */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {/* Horizontal Top Tape */}
+        <div
+          className="absolute left-[-5%] top-8 w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
+          style={{ opacity: matrixMode ? 0.16 : 0.28 }}
+        >
+          <div className="tape-track-left flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
             <span>{TAPE_TEXT}</span>
             <span>{TAPE_TEXT}</span>
           </div>
         </div>
 
-        <div className="caution-tape-strip caution-tape-strip--bottom">
-          <div className="caution-tape-hazards" />
-          <div className="caution-tape-track">
+        {/* Diagonal Cross Tape */}
+        <div
+          className="absolute left-[-10%] top-[46%] w-[120%] -rotate-3 overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
+          style={{ opacity: matrixMode ? 0.12 : 0.2 }}
+        >
+          <div className="tape-track-right flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
+            <span>{TAPE_TEXT}</span>
+            <span>{TAPE_TEXT}</span>
+          </div>
+        </div>
+
+        {/* Horizontal Bottom Tape */}
+        <div
+          className="absolute bottom-8 left-[-5%] w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
+          style={{ opacity: matrixMode ? 0.16 : 0.26 }}
+        >
+          <div className="tape-track-left flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
             <span>{TAPE_TEXT}</span>
             <span>{TAPE_TEXT}</span>
           </div>
         </div>
       </div>
 
-      {/* Blueprint / Matrix Mono Grid Overlay */}
-      <div className="lab-grid-overlay" aria-hidden="true" />
+      {/* Main Content */}
+      <div className="relative z-20 mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col items-center text-center">
+          <span
+            className={`mb-3 font-mono text-xs font-bold uppercase tracking-[0.24em] ${
+              matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
+            }`}
+          >
+            // TOP SECRET // R&amp;D ARCHIVE
+          </span>
 
-      <div className="lab-container">
-        <div className="lab-top-bar">
-          <div>
-            <span className="lab-kicker">// TOP SECRET // R&amp;D SANDBOX</span>
-            <h2 id="lab-heading" className="lab-heading">
-              Ideas in the dark.
-            </h2>
-            <p className="lab-subtitle">
-              Unfinished prototypes, hardware bench tests, and late-night shader
-              experiments before they graduate into full builds.
-            </p>
-          </div>
+          <h2
+            id="lab-heading"
+            className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl md:text-6xl"
+          >
+            My secret projects.
+          </h2>
 
+          <p className="mt-4 max-w-xl font-sans text-base text-[#8E8E93]">
+            Hackathon sprints, late-night hardware bench logs, and prototypes before they go public.
+          </p>
+
+          {/* Interactive MATRIX MODE Toggle */}
           <button
             type="button"
-            className="blueprint-toggle-btn"
-            data-cursor="VIEW"
-            aria-pressed={blueprintMode}
-            onClick={() => setBlueprintMode((prev) => !prev)}
+            role="switch"
+            aria-checked={matrixMode}
+            data-cursor="OPEN"
+            onClick={() => setMatrixMode((prev) => !prev)}
+            className={`mt-7 inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 ${
+              matrixMode
+                ? 'border-[#00FF41]/70 bg-[#00FF41]/15 text-[#00FF41] shadow-[0_0_28px_rgba(0,255,65,0.28)]'
+                : 'border-[#FFE600]/40 bg-[#111115]/90 text-[#FFE600] hover:border-[#FFE600]'
+            }`}
           >
-            <span className="toggle-indicator" aria-hidden="true" />
-            {blueprintMode
-              ? 'Blueprint / Matrix Mode: ON'
-              : 'Blueprint / Matrix Mode'}
+            <span
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                matrixMode
+                  ? 'bg-[#00FF41] shadow-[0_0_10px_#00FF41]'
+                  : 'bg-[#FFE600] shadow-[0_0_8px_#FFE600]'
+              }`}
+            />
+            <span>MATRIX MODE: {matrixMode ? 'ON' : 'OFF'}</span>
           </button>
         </div>
 
-        {blueprintMode && (
-          <div className="lab-blueprint-hud" role="status">
-            GRID_PITCH: 24px / 96px // MONO_OVERLAY: ACTIVE // CLEARANCE: LAB-01
-          </div>
-        )}
-
-        <div className="lab-cards-grid">
-          {EXPERIMENTS.map((exp) => (
+        {/* Tilted Polaroid / Lab-File Cards */}
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {LAB_FILES.map((file) => (
             <article
-              key={exp.id}
-              className="lab-mini-card"
-              style={{ '--card-tilt': exp.tilt }}
+              key={file.id}
+              data-cursor="VIEW"
+              style={{ transform: `rotate(${file.tilt})` }}
+              className={`group flex flex-col justify-between rounded-xl border p-5 backdrop-blur-md transition-all duration-300 hover:!rotate-0 hover:-translate-y-2 ${
+                matrixMode
+                  ? 'border-[#00FF41]/35 bg-[#071109]/85 hover:border-[#00FF41] hover:shadow-[0_0_30px_rgba(0,255,65,0.18)]'
+                  : 'border-white/[0.12] bg-[#111115]/95 hover:border-[#FFE600]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,0.7)]'
+              }`}
             >
               <div>
-                <div className="lab-card-header">
-                  <span className="lab-card-code">{exp.code}</span>
-                  <span className="lab-card-status">{exp.status}</span>
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span
+                    className={`font-mono text-[10px] tracking-[0.14em] ${
+                      matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
+                    }`}
+                  >
+                    {file.code}
+                  </span>
+                  <span
+                    className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.1em] ${
+                      matrixMode
+                        ? 'border border-[#00FF41]/40 bg-[#00FF41]/10 text-[#00FF41]'
+                        : 'border border-[#FFE600]/30 bg-[#FFE600]/10 text-[#FFE600]'
+                    }`}
+                  >
+                    {file.badge}
+                  </span>
                 </div>
-                <h3 className="lab-card-title" style={{ marginTop: '0.85rem' }}>
-                  {exp.title}
+
+                <h3 className="font-display text-xl font-bold leading-snug text-white">
+                  {file.title}
                 </h3>
-                <p className="lab-card-desc" style={{ marginTop: '0.5rem' }}>
-                  {exp.description}
+
+                <p className="mt-3 font-sans text-sm leading-relaxed text-[#A1A1AA]">
+                  {file.notes}
                 </p>
               </div>
-              <div className="lab-card-metric">{exp.metric}</div>
+
+              <div className="mt-6 border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
+                {file.meta}
+              </div>
             </article>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default LabSection;
+}

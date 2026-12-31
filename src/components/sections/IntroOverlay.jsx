@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
 import { useLenis } from '../layout/SmoothScroll';
-import { portfolioData } from '../../data/portfolioData';
 
 export default function IntroOverlay({ onLifted }) {
+  const curtainRef = useRef(null);
+  const shadowSweepRef = useRef(null);
   const [isLifting, setIsLifting] = useState(false);
   const [isDone, setIsDone] = useState(false);
   const touchStartY = useRef(null);
@@ -23,9 +24,34 @@ export default function IntroOverlay({ onLifted }) {
   }, [isDone, lenis]);
 
   const triggerLift = useCallback(() => {
-    if (isLifting || isDone) return;
+    if (isLifting || isDone || !curtainRef.current) return;
     setIsLifting(true);
     onLifted?.();
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setIsDone(true);
+      },
+    });
+
+    tl.to(
+      shadowSweepRef.current,
+      {
+        opacity: 0.9,
+        scaleY: 1.4,
+        duration: 0.45,
+        ease: 'power2.out',
+      },
+      0
+    ).to(
+      curtainRef.current,
+      {
+        yPercent: -100,
+        duration: 1.1,
+        ease: 'expo.inOut',
+      },
+      0
+    );
   }, [isLifting, isDone, onLifted]);
 
   useEffect(() => {
@@ -72,69 +98,90 @@ export default function IntroOverlay({ onLifted }) {
   if (isDone) return null;
 
   return (
-    <AnimatePresence>
-      {!isDone && (
-        <motion.div
-          key="intro-curtain"
-          initial={{ y: '0%' }}
-          animate={isLifting ? { y: '-100%' } : { y: '0%' }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          onAnimationComplete={() => {
-            if (isLifting) {
-              setIsDone(true);
-            }
+    <div
+      ref={curtainRef}
+      onClick={triggerLift}
+      role="button"
+      tabIndex={0}
+      aria-label="Lift backstage curtain"
+      data-cursor="OPEN"
+      className="fixed inset-0 z-[9000] flex cursor-pointer select-none flex-col justify-between overflow-hidden bg-[#0E0C0A] px-6 py-8 text-[#E7E2DA] will-change-transform md:px-12 md:py-10"
+      style={{
+        backgroundImage: `
+          radial-gradient(circle at 50% 45%, rgba(255, 240, 220, 0.04) 0%, rgba(5, 5, 7, 0.72) 82%),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.028) 0px,
+            rgba(255, 255, 255, 0.028) 1px,
+            transparent 1px,
+            transparent 14.28%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 245, 230, 0.014) 0px,
+            rgba(255, 245, 230, 0.014) 1px,
+            transparent 1px,
+            transparent 4px
+          )
+        `,
+      }}
+    >
+      {/* Subtle top & bottom wooden crate / batten framing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-3 border-b border-white/[0.06] bg-black/40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 border-t border-white/[0.06] bg-black/50"
+      />
+
+      {/* Top backstage stamp */}
+      <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8982]">
+        <span>BACKDROP // REAR RIGGING</span>
+        <span>CRATE-01 // PIET LAB</span>
+      </div>
+
+      {/* Center Stamped Typography */}
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center text-center">
+        <span className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.38em] text-[#9E978E] sm:text-sm">
+          THE BACK OF
+        </span>
+
+        <h1
+          className="font-display text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#ECE6DC]/90 sm:text-6xl md:text-7xl lg:text-8xl"
+          style={{
+            textShadow: '0 2px 0 rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 0, 0, 0.5)',
           }}
-          onClick={triggerLift}
-          role="button"
-          tabIndex={0}
-          aria-label="Lift intro curtain"
-          data-cursor="OPEN"
-          className="fixed inset-0 z-[9000] flex cursor-pointer select-none flex-col justify-between bg-[#08080A] px-6 py-8 text-[#F4F4F5] md:px-12 md:py-10"
         >
-          {/* Subtle atmospheric radial stage light */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.06] blur-[130px]"
-          />
+          AKSHAY SHARMA
+        </h1>
 
-          {/* Top bar */}
-          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
-            <span>{portfolioData.profile.displayName}</span>
-            <span>STAGE // 01</span>
-          </div>
+        <p className="mt-5 font-mono text-xs tracking-[0.08em] text-[#8E8982] sm:text-sm">
+          // If anything breaks, blame the ESP32.
+        </p>
+      </div>
 
-          {/* Center prompt */}
-          <div className="relative z-10 flex flex-col items-center justify-center text-center">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF2A2A] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF2A2A] shadow-[0_0_14px_rgba(255,42,42,0.85)]" />
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#8E8E93]">
-                CURTAIN READY
-              </span>
-            </div>
+      {/* Right-edge Interactive Pull Tab */}
+      <div className="pointer-events-none fixed right-4 top-1/2 z-20 -translate-y-1/2 sm:right-8">
+        <div className="flex animate-bounce items-center gap-2 rounded-full border border-white/[0.14] bg-[#161311]/90 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F4F4F5] shadow-[0_10px_30px_rgba(0,0,0,0.65)] backdrop-blur-md">
+          <span className="text-[#FF2A2A]">↑</span>
+          <span>LIFT HERE</span>
+        </div>
+      </div>
 
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.32em] text-[#F4F4F5] sm:text-sm">
-              CLICK / SCROLL TO LIFT
-            </p>
+      {/* Bottom backstage stamp */}
+      <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8982]">
+        <span>HANDLE WITH CARE</span>
+        <span>CLICK OR SCROLL UP</span>
+      </div>
 
-            <div className="mt-6 h-10 w-[1px] overflow-hidden bg-white/[0.1]">
-              <motion.div
-                animate={{ y: ['-100%', '100%'] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-1/2 w-full bg-[#FF2A2A]"
-              />
-            </div>
-          </div>
-
-          {/* Bottom bar */}
-          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">
-            <span>EMBEDDED AI · FULL-STACK</span>
-            <span>SONIPAT, IN</span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      {/* Bottom shadow sweep when yanked upward */}
+      <div
+        ref={shadowSweepRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-16 h-24 origin-bottom bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 blur-xl"
+      />
+    </div>
   );
 }

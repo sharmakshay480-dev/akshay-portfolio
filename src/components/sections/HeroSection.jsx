@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import AppearByWords from '../ui/AppearByWords';
-
-const HERO_METRICS = [
-  '01 // 2nd / ~50K Ideas — Haryana Ideathon (₹50K)',
-  '02 // Prototyping Access — AIC IIT Delhi (Sonipat)',
-  '03 // Multi-Hackathon Winner & Builder',
-];
 
 export default function HeroSection({ revealed = true }) {
-  const sectionRef = useRef(null);
+  const spotlightRef = useRef(null);
   const bgTextRef = useRef(null);
+  const floorReflectionRef = useRef(null);
   const portraitRef = useRef(null);
   const [imgError, setImgError] = useState(false);
 
@@ -18,8 +12,8 @@ export default function HeroSection({ revealed = true }) {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return;
 
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
+    const target = { x: 0, y: 0, clientX: 50, clientY: 22 };
+    const current = { x: 0, y: 0, clientX: 50, clientY: 22 };
     let rafId = null;
 
     const onMouseMove = (e) => {
@@ -27,17 +21,37 @@ export default function HeroSection({ revealed = true }) {
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       target.x = nx;
       target.y = ny;
+      target.clientX = (e.clientX / window.innerWidth) * 100;
+      target.clientY = Math.min(45, Math.max(8, (e.clientY / window.innerHeight) * 40));
     };
 
     const tick = () => {
       current.x += (target.x - current.x) * 0.08;
       current.y += (target.y - current.y) * 0.08;
+      current.clientX += (target.clientX - current.clientX) * 0.06;
+      current.clientY += (target.clientY - current.clientY) * 0.06;
+
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `
+          radial-gradient(
+            ellipse 55% 65% at ${current.clientX}% ${current.clientY}%,
+            rgba(255, 42, 42, 0.34) 0%,
+            rgba(255, 42, 42, 0.14) 34%,
+            rgba(5, 5, 7, 0) 74%
+          )
+        `;
+      }
 
       if (bgTextRef.current) {
-        bgTextRef.current.style.transform = `translate3d(${current.x * -18}px, ${current.y * -12}px, 0)`;
+        bgTextRef.current.style.transform = `translate3d(${current.x * -16}px, ${current.y * -10}px, 0)`;
       }
+
+      if (floorReflectionRef.current) {
+        floorReflectionRef.current.style.transform = `translate3d(${current.x * -16}px, 0, 0) scaleY(-1)`;
+      }
+
       if (portraitRef.current) {
-        portraitRef.current.style.transform = `translate3d(${current.x * 22}px, ${current.y * 16}px, 0)`;
+        portraitRef.current.style.transform = `translate3d(${current.x * 24}px, ${current.y * 14}px, 0)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -55,112 +69,136 @@ export default function HeroSection({ revealed = true }) {
   return (
     <section
       id="top"
-      ref={sectionRef}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#08080A] px-6 pb-8 pt-28 sm:px-10 md:px-14"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#050507] px-6 pb-8 pt-24 sm:px-10 md:px-14"
     >
-      {/* Atmospheric crimson stage glow */}
+      {/* Overhead Volumetric Crimson Spotlight (cursor-tracked) */}
       <div
+        ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[46%] h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.09] blur-[140px]"
+        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-700"
+        style={{
+          background: `
+            radial-gradient(
+              ellipse 55% 65% at 50% 22%,
+              rgba(255, 42, 42, 0.34) 0%,
+              rgba(255, 42, 42, 0.14) 34%,
+              rgba(5, 5, 7, 0) 74%
+            )
+          `,
+        }}
       />
 
-      {/* Top micro metadata */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
-        <span>B.TECH CSE (AI &amp; DS) · PIET</span>
-        <span className="hidden sm:inline">IOT LAB AMBASSADOR</span>
+      {/* Top-Left Quiet Floating Micro-Metadata */}
+      <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
+        <span className="flex items-center gap-2.5 text-[#F4F4F5]/85">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
+          HELLO, I&apos;M AKSHAY SHARMA
+        </span>
+        <span className="hidden sm:inline">STAGE // ACT 01</span>
       </div>
 
-      {/* Center Stage: Giant Background Typography + Parallax Portrait */}
-      <div className="relative z-10 mx-auto my-auto flex w-full max-w-6xl flex-col items-center justify-center py-10">
-        {/* Background Giant Display Word */}
+      {/* Center Stage: Edge-to-Edge Crimson PORTFOLIO + Foreground Overlapping Portrait */}
+      <div className="relative z-10 my-auto flex w-full flex-col items-center justify-center pt-10 md:pt-14">
+        {/* Giant Edge-to-Edge Background Typography */}
         <div
           ref={bgTextRef}
           aria-hidden="true"
-          className="pointer-events-none select-none text-center will-change-transform"
+          className="pointer-events-none relative z-10 w-full select-none text-center will-change-transform"
         >
-          <h1
-            className="font-display text-[15vw] font-extrabold uppercase leading-[0.85] tracking-[-0.04em] text-transparent sm:text-[13.5vw] lg:text-[11.5rem]"
+          <h2
+            className="font-display text-[15.2vw] font-extrabold uppercase leading-[0.82] tracking-[-0.045em] text-transparent"
             style={{
-              WebkitTextStroke: '1.5px rgba(244, 244, 245, 0.22)',
-              textShadow: '0 0 60px rgba(255, 42, 42, 0.22)',
+              backgroundImage:
+                'linear-gradient(180deg, #FF4D4D 0%, #FF2A2A 48%, rgba(255, 42, 42, 0.18) 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextStroke: '1px rgba(255, 90, 90, 0.45)',
+              filter: 'drop-shadow(0 0 55px rgba(255, 42, 42, 0.4))',
             }}
           >
             PORTFOLIO
-          </h1>
+          </h2>
         </div>
 
-        {/* Centered Cutout Portrait / Graceful Fallback */}
+        {/* Foreground Portrait Cutout overlapping the top edge of PORTFOLIO */}
         <motion.div
           ref={portraitRef}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={revealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
+          animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.96 }}
+          transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           data-cursor="VIEW"
-          className="relative -mt-[7vw] flex items-center justify-center will-change-transform sm:-mt-16"
+          className="relative z-20 -mt-[21vw] flex items-end justify-center will-change-transform sm:-mt-[19.5vw] md:-mt-[18vw]"
         >
           {!imgError ? (
-            <div className="relative h-[280px] w-[220px] sm:h-[340px] sm:w-[270px] md:h-[380px] md:w-[300px]">
+            <div className="relative h-[54vw] max-h-[540px] min-h-[290px] w-auto">
+              {/* Crimson backlight halo behind shoulders */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-4 bottom-0 top-8 rounded-t-full bg-gradient-to-t from-[#FF2A2A]/20 via-transparent to-transparent blur-2xl"
+                className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/25 blur-[65px]"
               />
               <img
                 src="/me.png"
-                alt="Akshay Sharma portrait"
+                alt="Akshay Sharma"
                 onError={() => setImgError(true)}
-                className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]"
+                className="relative z-10 h-full w-auto object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.92)]"
               />
             </div>
           ) : (
-            <div className="relative flex h-[260px] w-[210px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111115]/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)] backdrop-blur-md sm:h-[310px] sm:w-[250px]">
+            <div className="relative flex h-[300px] w-[230px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111115]/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-md">
               <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
                 <span>ID // AS-01</span>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
               </div>
-
-              <div className="flex flex-col items-center">
-                <span className="font-display text-5xl font-extrabold tracking-tighter text-[#F4F4F5]/90 sm:text-6xl">
-                  AS<span className="text-[#FF2A2A]">.</span>
-                </span>
-                <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
-                  PORTRAIT SLOT
-                </span>
-              </div>
-
+              <span className="font-display text-6xl font-extrabold tracking-tighter text-[#F4F4F5]">
+                AS<span className="text-[#FF2A2A]">.</span>
+              </span>
               <div className="w-full border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
                 AI · EMBEDDED · WEB
               </div>
             </div>
           )}
         </motion.div>
+      </div>
 
-        {/* Quiet Foreground Intro */}
-        <div className="relative z-20 mt-6 max-w-2xl text-center">
-          <p className="font-sans text-base font-normal leading-relaxed text-[#F4F4F5]/90 sm:text-lg md:text-xl">
-            <AppearByWords delay={0.2} stagger={0.03}>
-              Hi, I&apos;m Akshay Sharma. I build AI hardware &amp; interactive software that actually work in the real world.
-            </AppearByWords>
-          </p>
+      {/* Glossy Reflective Mirror Stage Floor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 overflow-hidden sm:h-52"
+      >
+        {/* Horizon specular sheen */}
+        <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF2A2A]/40 to-transparent" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255, 42, 42, 0.09) 0%, rgba(12, 10, 14, 0.85) 38%, #050507 100%)',
+          }}
+        />
+        {/* Faded flipped PORTFOLIO reflection bleeding onto the floor */}
+        <div
+          ref={floorReflectionRef}
+          className="relative -top-2 w-full select-none text-center opacity-25 blur-[6px] will-change-transform"
+          style={{
+            transform: 'scaleY(-1)',
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
+          }}
+        >
+          <span className="font-display text-[15.2vw] font-extrabold uppercase leading-[0.82] tracking-[-0.045em] text-[#FF2A2A]">
+            PORTFOLIO
+          </span>
         </div>
       </div>
 
-      {/* Bottom Metric Ticks */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto grid w-full max-w-6xl grid-cols-1 gap-3 border-t border-white/[0.08] pt-5 md:grid-cols-3 md:gap-6"
-      >
-        {HERO_METRICS.map((metric) => (
-          <div
-            key={metric}
-            className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.06em] text-[#8E8E93]"
-          >
-            <span className="h-1 w-1 shrink-0 rounded-full bg-[#FF2A2A]" />
-            <span>{metric}</span>
-          </div>
-        ))}
-      </motion.div>
+      {/* Bottom-Left Quiet Floating Micro-Metadata */}
+      <div className="relative z-30 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-4 sm:flex-row sm:items-center">
+        <p className="font-mono text-[11px] tracking-[0.08em] text-[#8E8E93]">
+          AI Hardware &amp; Interactive Web Builder • B.Tech CSE (AI/DS) • IoT Lab Ambassador
+        </p>
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">
+          SCROLL TO EXPLORE ↓
+        </span>
+      </div>
     </section>
   );
 }

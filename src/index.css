@@ -4,14 +4,14 @@
 
 @layer base {
   html {
-    background-color: #08080A;
+    background-color: #050507;
     color: #F4F4F5;
     font-family: 'Space Grotesk', sans-serif;
     scroll-behavior: auto;
   }
 
   body {
-    background-color: #08080A;
+    background-color: #050507;
     color: #F4F4F5;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -45,7 +45,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #08080A;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -61,7 +61,7 @@
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) #08080A;
+  scrollbar-color: rgba(255, 255, 255, 0.12) #050507;
 }
 
 /* Lenis smooth scroll base rules */
@@ -80,6 +80,29 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* Animated film grain keyframes */
+@keyframes filmGrainShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-2%, 1.5%, 0);
+  }
+  40% {
+    transform: translate3d(1.5%, -2%, 0);
+  }
+  60% {
+    transform: translate3d(-1.5%, -1%, 0);
+  }
+  80% {
+    transform: translate3d(2%, 1%, 0);
+  }
+}
+
+.animate-film-grain {
+  animation: filmGrainShift 0.45s steps(2) infinite;
 }
 
 @layer utilities {
