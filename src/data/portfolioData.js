@@ -47,14 +47,14 @@ export const portfolioData = {
     {
       id: 'github',
       label: 'GitHub',
-      handle: '@akshaysharma',
-      url: 'https://github.com/akshaysharma',
+      handle: '@sharmakshay480-dev',
+      url: 'https://github.com/sharmakshay480-dev',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      handle: 'in/akshaysharma',
-      url: 'https://linkedin.com/in/akshaysharma',
+      handle: 'in/akshay-sharma-7366843a5',
+      url: 'https://www.linkedin.com/in/akshay-sharma-7366843a5?utm_source=share_via&utm_content=profile&utm_medium=member_android',
     },
     {
       id: 'x',
@@ -65,8 +65,8 @@ export const portfolioData = {
     {
       id: 'email',
       label: 'Email',
-      handle: 'akshay@example.com',
-      url: 'mailto:akshay@example.com',
+      handle: 'sharmakshay480@gmail.com',
+      url: 'mailto:sharmakshay480@gmail.com',
     },
   ],
 

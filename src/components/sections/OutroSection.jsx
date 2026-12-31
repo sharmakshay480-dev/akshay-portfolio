@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLenis } from '../layout/SmoothScroll';
+import { portfolioData } from '../../data/portfolioData';
 
 const MagneticLink = ({ href, label, external = false, children }) => {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -37,6 +38,16 @@ const MagneticLink = ({ href, label, external = false, children }) => {
 const OutroSection = () => {
   const [imgFailed, setImgFailed] = useState(false);
   const lenis = useLenis();
+
+  const emailUrl =
+    portfolioData.socials.find((s) => s.id === 'email')?.url ||
+    'mailto:sharmakshay480@gmail.com';
+  const githubUrl =
+    portfolioData.socials.find((s) => s.id === 'github')?.url ||
+    'https://github.com/sharmakshay480-dev';
+  const linkedinUrl =
+    portfolioData.socials.find((s) => s.id === 'linkedin')?.url ||
+    'https://www.linkedin.com/in/akshay-sharma-7366843a5?utm_source=share_via&utm_content=profile&utm_medium=member_android';
 
   const scrollToTop = () => {
     if (lenis) {
@@ -305,7 +316,7 @@ const OutroSection = () => {
         </div>
 
         <div className="outro-cta-row">
-          <MagneticLink href="mailto:sharmakshay480@gmail.com" label="Email">
+          <MagneticLink href={emailUrl} label="Email">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -313,7 +324,7 @@ const OutroSection = () => {
           </MagneticLink>
 
           <MagneticLink
-            href="https://github.com/sharmakshay480-dev"
+            href={githubUrl}
             label="GitHub"
             external
           >
@@ -323,7 +334,7 @@ const OutroSection = () => {
           </MagneticLink>
 
           <MagneticLink
-            href="https://www.linkedin.com"
+            href={linkedinUrl}
             label="LinkedIn"
             external
           >
