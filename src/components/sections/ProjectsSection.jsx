@@ -1,4 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
@@ -12,8 +16,9 @@ const PROJECTS = [
     year: '2026',
     doorColor: 'linear-gradient(165deg, #2155D4 0%, #163A9A 55%, #0E266B 100%)',
     frameColor: '#12296B',
-    chamberGlow: 'radial-gradient(circle at 55% 45%, rgba(255, 110, 64, 0.72), rgba(255, 42, 42, 0.35) 45%, rgba(10, 8, 12, 0.96) 80%)',
-    beamColor: 'rgba(255, 86, 56, 0.24)',
+    chamberGlow:
+      'radial-gradient(circle at 55% 45%, rgba(255, 110, 64, 0.78), rgba(255, 42, 42, 0.38) 45%, rgba(10, 8, 12, 0.96) 80%)',
+    beamColor: 'rgba(255, 86, 56, 0.32)',
     problem:
       'Highway drivers face severe blind-spot and drowsiness risks during dense North Indian winter fog where visibility drops below 10 meters and cellular networks fail.',
     solution:
@@ -48,8 +53,9 @@ const PROJECTS = [
     year: '2026',
     doorColor: 'linear-gradient(165deg, #1B356B 0%, #102147 58%, #0A1530 100%)',
     frameColor: '#0E1C3D',
-    chamberGlow: 'radial-gradient(circle at 55% 45%, rgba(255, 165, 72, 0.65), rgba(255, 42, 42, 0.28) 48%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 145, 72, 0.22)',
+    chamberGlow:
+      'radial-gradient(circle at 55% 45%, rgba(255, 165, 72, 0.72), rgba(255, 42, 42, 0.3) 48%, rgba(10, 8, 12, 0.96) 82%)',
+    beamColor: 'rgba(255, 145, 72, 0.28)',
     problem:
       'Long supermarket checkout queues and manual barcode bottlenecks frustrate shoppers and increase cart abandonment during peak hours.',
     solution:
@@ -83,8 +89,9 @@ const PROJECTS = [
     year: '2026',
     doorColor: 'linear-gradient(165deg, #437A5B 0%, #2C573F 58%, #1B3929 100%)',
     frameColor: '#234734',
-    chamberGlow: 'radial-gradient(circle at 55% 45%, rgba(255, 190, 92, 0.65), rgba(255, 72, 42, 0.26) 48%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 180, 80, 0.2)',
+    chamberGlow:
+      'radial-gradient(circle at 55% 45%, rgba(255, 190, 92, 0.72), rgba(255, 72, 42, 0.28) 48%, rgba(10, 8, 12, 0.96) 82%)',
+    beamColor: 'rgba(255, 180, 80, 0.26)',
     problem:
       'Farmers often struggle with text-heavy English agri-portals when checking live mandi prices and crop advisories on low-end mobile devices.',
     solution:
@@ -118,8 +125,9 @@ const PROJECTS = [
     year: '2025',
     doorColor: 'linear-gradient(165deg, #D19C26 0%, #A87914 58%, #73510A 100%)',
     frameColor: '#694A0B',
-    chamberGlow: 'radial-gradient(circle at 55% 45%, rgba(255, 130, 52, 0.7), rgba(255, 42, 42, 0.3) 46%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 140, 55, 0.24)',
+    chamberGlow:
+      'radial-gradient(circle at 55% 45%, rgba(255, 130, 52, 0.75), rgba(255, 42, 42, 0.34) 46%, rgba(10, 8, 12, 0.96) 82%)',
+    beamColor: 'rgba(255, 140, 55, 0.3)',
     problem:
       'Field testing autonomous navigation algorithms requires a reliable hardware testbed that can switch instantly between manual RC override and sensor-driven evasion.',
     solution:
@@ -144,6 +152,10 @@ const PROJECTS = [
 ];
 
 export default function ProjectsSection() {
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+  const doorRefs = useRef([]);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
 
   const closeModal = useCallback(() => {
@@ -167,15 +179,97 @@ export default function ProjectsSection() {
     };
   }, [selectedProject, closeModal]);
 
+  // GSAP Pinned 3D Orbit / Horizontal Door Stage
+  useEffect(() => {
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track) return undefined;
+
+    const ctx = gsap.context(() => {
+      const getTravelDistance = () => {
+        const cards = doorRefs.current.filter(Boolean);
+        if (cards.length < 2) return 0;
+        const firstCenter = cards[0].offsetLeft + cards[0].offsetWidth / 2;
+        const lastCenter =
+          cards[cards.length - 1].offsetLeft + cards[cards.length - 1].offsetWidth / 2;
+        return Math.max(0, lastCenter - firstCenter);
+      };
+
+      const updateArcTransforms = () => {
+        const centerX = window.innerWidth / 2;
+        let closestIdx = 0;
+        let closestDist = Infinity;
+
+        doorRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const elCenter = rect.left + rect.width / 2;
+          const dist = elCenter - centerX;
+          const absDist = Math.abs(dist);
+
+          if (absDist < closestDist) {
+            closestDist = absDist;
+            closestIdx = idx;
+          }
+
+          const norm = Math.max(-1.4, Math.min(1.4, dist / (window.innerWidth * 0.45)));
+          const rotY = norm * -20;
+          const scale = 1.04 - Math.min(0.18, Math.abs(norm) * 0.14);
+          const translateY = Math.abs(norm) * 18;
+
+          el.style.transform = `perspective(1600px) rotateY(${rotY.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        });
+
+        setActiveIndex(closestIdx);
+      };
+
+      // Position first door centered initially
+      const setInitialOffset = () => {
+        const firstCard = doorRefs.current[0];
+        if (!firstCard) return;
+        const startOffset = window.innerWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
+        gsap.set(track, { x: startOffset });
+        updateArcTransforms();
+      };
+
+      setInitialOffset();
+
+      gsap.to(track, {
+        x: () => {
+          const firstCard = doorRefs.current[0];
+          const startOffset = firstCard
+            ? window.innerWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2)
+            : 0;
+          return startOffset - getTravelDistance();
+        },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${Math.max(1800, getTravelDistance() * 1.45)}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: updateArcTransforms,
+          onRefresh: setInitialOffset,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="work"
+      ref={sectionRef}
       aria-labelledby="selected-work-heading"
-      className="relative overflow-hidden bg-[#050507] px-6 py-24 text-[#F4F4F5] sm:px-10 md:py-28"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#050507] py-20 text-[#F4F4F5] md:py-24"
     >
       <style>{`
         .arch-portal {
-          perspective: 1400px;
+          perspective: 1600px;
         }
 
         .arch-chamber {
@@ -185,195 +279,239 @@ export default function ProjectsSection() {
         .arch-door-panel {
           transform-origin: left center;
           transform: rotateY(0deg);
-          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+          transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
           transform-style: preserve-3d;
           backface-visibility: hidden;
         }
 
+        .arch-portal.is-active .arch-door-panel,
         .arch-portal:hover .arch-door-panel,
         .arch-portal:focus-visible .arch-door-panel {
-          transform: rotateY(-52deg);
-          box-shadow: 18px 10px 40px rgba(0, 0, 0, 0.85);
+          transform: rotateY(-65deg);
+          box-shadow: 24px 12px 48px rgba(0, 0, 0, 0.9);
         }
 
         .arch-floor-beam {
           opacity: 0;
-          transform: scaleX(0.65) translateY(-6px);
-          transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          transform: scaleX(0.6) translateY(-6px);
+          transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        .arch-portal.is-active .arch-floor-beam,
         .arch-portal:hover .arch-floor-beam,
         .arch-portal:focus-visible .arch-floor-beam {
           opacity: 1;
-          transform: scaleX(1.05) translateY(0px);
+          transform: scaleX(1.1) translateY(0px);
         }
 
         .arch-interior-preview {
-          opacity: 0.25;
-          transform: scale(0.95);
-          transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity: 0.2;
+          transform: scale(0.94);
+          transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        .arch-portal.is-active .arch-interior-preview,
         .arch-portal:hover .arch-interior-preview,
         .arch-portal:focus-visible .arch-interior-preview {
           opacity: 1;
           transform: scale(1);
         }
+
+        @keyframes modalZoomIn {
+          from {
+            opacity: 0;
+            transform: scale(0.86);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        .modal-zoom-card {
+          animation: modalZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
       `}</style>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Section Header */}
-        <header className="mb-16 flex flex-col gap-3">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
-            // SELECTED WORK 2026
-          </span>
-          <h2
-            id="selected-work-heading"
-            className="max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F4F4F5] sm:text-5xl md:text-6xl"
-          >
-            Magic happens behind the doors.
-          </h2>
-          <p className="mt-1 max-w-xl font-sans text-base leading-relaxed text-[#8E8E93]">
-            Hover a theatre door to peek inside the chamber, or click to open the full case study.
-          </p>
-        </header>
+      {/* Section Header */}
+      <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
+              // SELECTED WORK 2026
+            </span>
+            <h2
+              id="selected-work-heading"
+              className="mt-2 font-poster text-4xl uppercase leading-[0.94] tracking-[0.01em] text-[#F4F4F5] sm:text-5xl md:text-6xl"
+            >
+              Magic happens{' '}
+              <span className="font-editorial font-normal lowercase italic tracking-[-0.01em] text-[#FF2A2A]">
+                behind the doors.
+              </span>
+            </h2>
+          </div>
 
-        {/* 4 Physical 3D Arched Theatre Doors */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
-          {PROJECTS.map((project) => (
-            <div key={project.id} className="flex flex-col items-center">
-              <button
-                type="button"
-                data-cursor="OPEN"
-                aria-label={`Open case study for ${project.title}`}
-                onClick={() => setSelectedProject(project)}
-                className="arch-portal group relative w-full max-w-[270px] cursor-pointer bg-transparent p-0 text-left outline-none"
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">
+            <span>DOOR {PROJECTS[activeIndex]?.number} / 04</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
+          </div>
+        </div>
+      </header>
+
+      {/* Horizontal 3D Orbit Track */}
+      <div className="relative z-10 my-auto w-full overflow-visible py-6">
+        <div
+          ref={trackRef}
+          className="flex w-max items-center gap-12 will-change-transform sm:gap-20 md:gap-28"
+        >
+          {PROJECTS.map((project, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <div
+                key={project.id}
+                ref={(el) => {
+                  doorRefs.current[idx] = el;
+                }}
+                className="flex w-[260px] shrink-0 flex-col items-center will-change-transform sm:w-[290px]"
               >
-                {/* Recessed Outer Wooden/Metal Arch Frame */}
-                <div
-                  className="arch-chamber relative h-[390px] w-full overflow-hidden p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-                  style={{
-                    borderTopLeftRadius: '999px',
-                    borderTopRightRadius: '999px',
-                    borderBottomLeftRadius: '10px',
-                    borderBottomRightRadius: '10px',
-                    background: `linear-gradient(180deg, rgba(255,255,255,0.12) 0%, ${project.frameColor} 18%, #09090D 100%)`,
-                    border: '1px solid rgba(255, 255, 255, 0.14)',
-                  }}
+                <button
+                  type="button"
+                  data-cursor="OPEN"
+                  aria-label={`Open case study for ${project.title}`}
+                  onClick={() => setSelectedProject(project)}
+                  className={`arch-portal group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
+                    isActive ? 'is-active' : ''
+                  }`}
                 >
-                  {/* Glowing Interior Chamber (behind the door) */}
+                  {/* Recessed Outer Wooden/Metal Arch Frame */}
                   <div
-                    aria-hidden="true"
-                    className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden p-5 text-center"
+                    className="arch-chamber relative h-[380px] w-full overflow-hidden p-2.5 shadow-[0_28px_65px_rgba(0,0,0,0.88)] sm:h-[410px]"
                     style={{
                       borderTopLeftRadius: '999px',
                       borderTopRightRadius: '999px',
-                      borderBottomLeftRadius: '6px',
-                      borderBottomRightRadius: '6px',
-                      background: project.chamberGlow,
-                      boxShadow: 'inset 0 0 40px rgba(0,0,0,0.85)',
+                      borderBottomLeftRadius: '10px',
+                      borderBottomRightRadius: '10px',
+                      background: `linear-gradient(180deg, rgba(255,255,255,0.14) 0%, ${project.frameColor} 18%, #09090D 100%)`,
+                      border: '1px solid rgba(255, 255, 255, 0.14)',
                     }}
                   >
-                    <div className="arch-interior-preview mb-6 flex flex-col items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFE600]">
-                        CHAMBER {project.number}
-                      </span>
-                      <span className="font-display text-lg font-bold text-white">
-                        {project.title}
-                      </span>
-                      <span className="rounded-full border border-white/25 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
-                        CLICK TO ENTER →
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Physical 3D Swinging Arch Door Leaf */}
-                  <div
-                    className="arch-door-panel absolute inset-2.5 flex flex-col items-center justify-between px-4 pb-5 pt-10"
-                    style={{
-                      borderTopLeftRadius: '999px',
-                      borderTopRightRadius: '999px',
-                      borderBottomLeftRadius: '6px',
-                      borderBottomRightRadius: '6px',
-                      background: project.doorColor,
-                      border: '1px solid rgba(255, 255, 255, 0.18)',
-                      boxShadow:
-                        'inset 0 2px 10px rgba(255, 255, 255, 0.16), inset 0 -10px 25px rgba(0, 0, 0, 0.45)',
-                    }}
-                  >
-                    {/* Tiny Hanging Rectangular Signboard */}
-                    <div className="relative flex flex-col items-center">
-                      {/* Hanging wires */}
-                      <div className="flex w-14 justify-between">
-                        <span className="h-3.5 w-[1px] bg-white/40" />
-                        <span className="h-3.5 w-[1px] bg-white/40" />
-                      </div>
-                      <div className="rounded-[3px] border border-amber-200/40 bg-[#0B0B0F]/95 px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4F4F5]">
-                          {project.sign}
+                    {/* Glowing Interior Chamber */}
+                    <div
+                      aria-hidden="true"
+                      className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden p-5 text-center"
+                      style={{
+                        borderTopLeftRadius: '999px',
+                        borderTopRightRadius: '999px',
+                        borderBottomLeftRadius: '6px',
+                        borderBottomRightRadius: '6px',
+                        background: project.chamberGlow,
+                        boxShadow: 'inset 0 0 42px rgba(0,0,0,0.85)',
+                      }}
+                    >
+                      <div className="arch-interior-preview mb-6 flex flex-col items-center gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFE600]">
+                          CHAMBER {project.number}
+                        </span>
+                        <span className="font-poster text-2xl uppercase tracking-wide text-white">
+                          {project.title}
+                        </span>
+                        <span className="rounded-full border border-white/25 bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
+                          ENTER →
                         </span>
                       </div>
                     </div>
 
-                    {/* Recessed Moulded Door Panels */}
-                    <div className="my-auto flex w-full flex-col gap-3 px-2">
-                      <div className="h-24 w-full rounded-t-full border border-white/[0.14] bg-black/15 shadow-inner" />
-                      <div className="relative flex h-24 w-full items-center justify-end rounded-[4px] border border-white/[0.14] bg-black/20 px-2.5 shadow-inner">
-                        {/* Brass Doorknob */}
-                        <div
-                          aria-hidden="true"
-                          className="h-4 w-4 rounded-full border border-amber-200/60 shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
-                          style={{
-                            background:
-                              'radial-gradient(circle at 35% 30%, #FFF3B0 0%, #D4AF37 55%, #7A5C12 100%)',
-                          }}
-                        />
+                    {/* Physical 3D Swinging Arch Door Leaf */}
+                    <div
+                      className="arch-door-panel absolute inset-2.5 flex flex-col items-center justify-between px-4 pb-5 pt-10"
+                      style={{
+                        borderTopLeftRadius: '999px',
+                        borderTopRightRadius: '999px',
+                        borderBottomLeftRadius: '6px',
+                        borderBottomRightRadius: '6px',
+                        background: project.doorColor,
+                        border: '1px solid rgba(255, 255, 255, 0.18)',
+                        boxShadow:
+                          'inset 0 2px 10px rgba(255, 255, 255, 0.16), inset 0 -10px 25px rgba(0, 0, 0, 0.45)',
+                      }}
+                    >
+                      {/* Hanging Rectangular Signboard */}
+                      <div className="relative flex flex-col items-center">
+                        <div className="flex w-14 justify-between">
+                          <span className="h-3.5 w-[1px] bg-white/40" />
+                          <span className="h-3.5 w-[1px] bg-white/40" />
+                        </div>
+                        <div className="rounded-[3px] border border-amber-200/40 bg-[#0B0B0F]/95 px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4F4F5]">
+                            {project.sign}
+                          </span>
+                        </div>
                       </div>
+
+                      {/* Recessed Moulded Door Panels */}
+                      <div className="my-auto flex w-full flex-col gap-3 px-2">
+                        <div className="h-24 w-full rounded-t-full border border-white/[0.14] bg-black/15 shadow-inner" />
+                        <div className="relative flex h-24 w-full items-center justify-end rounded-[4px] border border-white/[0.14] bg-black/20 px-2.5 shadow-inner">
+                          <div
+                            aria-hidden="true"
+                            className="h-4 w-4 rounded-full border border-amber-200/60 shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
+                            style={{
+                              background:
+                                'radial-gradient(circle at 35% 30%, #FFF3B0 0%, #D4AF37 55%, #7A5C12 100%)',
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-white/75">
+                        NO. {project.number}
+                      </span>
                     </div>
-
-                    {/* Door Number */}
-                    <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-white/75">
-                      NO. {project.number}
-                    </span>
                   </div>
+
+                  {/* Cast Light Beam onto the Dark Floor */}
+                  <div
+                    aria-hidden="true"
+                    className="arch-floor-beam pointer-events-none mx-auto -mt-1 h-14 w-[95%] blur-md"
+                    style={{
+                      background: `linear-gradient(180deg, ${project.beamColor} 0%, transparent 100%)`,
+                      clipPath: 'polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)',
+                    }}
+                  />
+                </button>
+
+                {/* Project Title & Subtitle Below Door */}
+                <div className="mt-2 max-w-[260px] text-center">
+                  <h3 className="font-poster text-xl uppercase tracking-wide text-[#F4F4F5]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8E8E93]">
+                    {project.tagline}
+                  </p>
                 </div>
-
-                {/* Cast Light Beam onto the Dark Floor */}
-                <div
-                  aria-hidden="true"
-                  className="arch-floor-beam pointer-events-none mx-auto -mt-1 h-12 w-[92%] blur-md"
-                  style={{
-                    background: `linear-gradient(180deg, ${project.beamColor} 0%, transparent 100%)`,
-                    clipPath: 'polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%)',
-                  }}
-                />
-              </button>
-
-              {/* Project Title & Subtitle Below Door */}
-              <div className="mt-3 max-w-[260px] text-center">
-                <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#F4F4F5]">
-                  {project.title}
-                </h3>
-                <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8E8E93]">
-                  {project.tagline}
-                </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* Cinematic Case-Study Drawer / Modal */}
+      {/* Bottom Stage Scroll Hint */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93] sm:px-10">
+        <span>SCROLL TO ORBIT DOORS</span>
+        <span>CLICK ANY CHAMBER TO INSPECT</span>
+      </div>
+
+      {/* Cinematic Zoom-Through Case-Study Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-[9500] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[9500] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-modal-title"
           onClick={closeModal}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#FF2A2A]/35 bg-[#0D0D12] p-6 text-[#F4F4F5] shadow-[0_25px_75px_rgba(0,0,0,0.9),0_0_40px_rgba(255,42,42,0.16)] sm:p-8"
+            className="modal-zoom-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#FF2A2A]/35 bg-[#0D0D12] p-6 text-[#F4F4F5] shadow-[0_25px_75px_rgba(0,0,0,0.92),0_0_45px_rgba(255,42,42,0.18)] sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -386,7 +524,7 @@ export default function ProjectsSection() {
               ✕
             </button>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2.5 pr-10 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 pr-10 font-mono text-[11px] uppercase tracking-[0.16em]">
               <span className="font-bold text-[#FF2A2A]">DOOR {selectedProject.number}</span>
               <span className="rounded-full border border-white/[0.12] px-2.5 py-0.5 text-[#8E8E93]">
                 {selectedProject.category}
@@ -398,10 +536,14 @@ export default function ProjectsSection() {
 
             <h3
               id="case-modal-title"
-              className="font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-4xl"
+              className="font-poster text-4xl uppercase tracking-wide text-white sm:text-5xl"
             >
               {selectedProject.title}
             </h3>
+
+            <p className="mt-1 font-editorial text-xl italic text-[#F4F4F5]/80">
+              {selectedProject.tagline}
+            </p>
 
             <div className="mt-3 inline-block rounded-md border border-[#FF2A2A]/30 bg-[#FF2A2A]/10 px-3 py-1 font-mono text-xs text-red-200">
               {selectedProject.badge}
@@ -409,20 +551,20 @@ export default function ProjectsSection() {
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-white/[0.08] bg-[#111115] p-4">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FF2A2A]">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF2A2A]">
                   // PROBLEM
                 </p>
                 <p className="text-sm leading-relaxed text-[#A1A1AA]">{selectedProject.problem}</p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-[#111115] p-4">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFE600]">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFE600]">
                   // SOLUTION
                 </p>
                 <p className="text-sm leading-relaxed text-[#A1A1AA]">{selectedProject.solution}</p>
               </div>
             </div>
 
-            <h4 className="mb-3 mt-6 font-mono text-xs uppercase tracking-[0.16em] text-[#FF2A2A]">
+            <h4 className="mb-3 mt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#FF2A2A]">
               // Architecture &amp; Impact
             </h4>
             <ul className="mb-6 space-y-2">
@@ -434,7 +576,7 @@ export default function ProjectsSection() {
               ))}
             </ul>
 
-            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[#FF2A2A]">
+            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[#FF2A2A]">
               // Tech Stack
             </h4>
             <div className="mb-7 flex flex-wrap gap-2">
@@ -454,7 +596,7 @@ export default function ProjectsSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="OPEN"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF2A2A] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(255,42,42,0.4)]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FF2A2A] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(255,42,42,0.4)]"
               >
                 GitHub Repo ↗
               </a>
@@ -463,7 +605,7 @@ export default function ProjectsSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="OPEN"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.15] bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#F4F4F5] transition-colors hover:bg-white/[0.12]"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.15] bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#F4F4F5] transition-colors hover:bg-white/[0.12]"
               >
                 Live / Demo ↗
               </a>

@@ -1,42 +1,124 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function StatementSection() {
+  const sectionRef = useRef(null);
+  const introRef = useRef(null);
+  const zoomGroupRef = useRef(null);
+  const badWordRef = useRef(null);
+  const ideasWordRef = useRef(null);
+  const reflectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=130%',
+          pin: true,
+          scrub: 1.2,
+          anticipatePin: 1,
+        },
+      });
+
+      tl.to(
+        introRef.current,
+        {
+          opacity: 0,
+          y: -28,
+          duration: 0.35,
+          ease: 'power2.out',
+        },
+        0
+      )
+        .to(
+          reflectionRef.current,
+          {
+            opacity: 0,
+            duration: 0.35,
+            ease: 'power2.out',
+          },
+          0
+        )
+        .to(
+          badWordRef.current,
+          {
+            x: '-8vw',
+            ease: 'none',
+          },
+          0.1
+        )
+        .to(
+          ideasWordRef.current,
+          {
+            x: '8vw',
+            ease: 'none',
+          },
+          0.1
+        )
+        .fromTo(
+          zoomGroupRef.current,
+          { scale: 1, opacity: 1 },
+          {
+            scale: 3.5,
+            opacity: 0,
+            ease: 'power2.in',
+          },
+          0.15
+        );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-label="Creative statement"
-      className="relative flex min-h-[72vh] w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 py-24 text-center sm:py-32"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 text-center"
     >
       {/* Subtle overhead ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[340px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.09] blur-[130px]"
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[360px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.1] blur-[140px]"
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-12%' }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center"
-      >
-        <p className="mb-5 font-mono text-xs uppercase tracking-[0.26em] text-[#8E8E93] sm:text-sm">
+      <div className="relative z-10 flex w-full flex-col items-center">
+        <p
+          ref={introRef}
+          className="mb-6 font-mono text-xs uppercase tracking-[0.26em] text-[#8E8E93] sm:text-sm"
+        >
           Every build starts as a bad idea.
         </p>
 
-        {/* Primary Display Statement */}
-        <div className="flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-7">
+        {/* Zoom-Through Display Typography */}
+        <div
+          ref={zoomGroupRef}
+          className="flex flex-wrap items-baseline justify-center gap-x-4 will-change-transform sm:gap-x-8"
+        >
           <span
-            className="font-display text-[18vw] font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-[#FF2A2A] sm:text-[14vw] md:text-[9.5rem]"
+            ref={badWordRef}
+            className="inline-block font-poster uppercase leading-[0.84] tracking-[0.01em] text-[#FF2A2A] will-change-transform"
             style={{
-              textShadow: '0 0 60px rgba(255, 42, 42, 0.45)',
+              fontSize: 'clamp(5rem, 19vw, 16rem)',
+              textShadow: '0 0 65px rgba(255, 42, 42, 0.45)',
             }}
           >
             BAD
           </span>
           <span
-            className="font-sans text-[15vw] font-semibold italic leading-[0.86] tracking-[-0.03em] text-[#F4F4F5] sm:text-[11.5vw] md:text-[8.25rem]"
+            ref={ideasWordRef}
+            className="inline-block font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F4F4F5] will-change-transform"
             style={{
-              textShadow: '0 0 42px rgba(244, 244, 245, 0.25)',
+              fontSize: 'clamp(4.5rem, 16vw, 13.5rem)',
+              textShadow: '0 0 42px rgba(244, 244, 245, 0.28)',
             }}
           >
             ideas
@@ -44,29 +126,38 @@ export default function StatementSection() {
         </div>
 
         {/* Wet Theatre Floor Specular Horizon + CSS-Mirrored Reflection */}
-        <div className="relative mt-2 w-full max-w-4xl select-none" aria-hidden="true">
-          {/* Horizon sheen */}
+        <div
+          ref={reflectionRef}
+          className="relative mt-2 w-full max-w-5xl select-none"
+          aria-hidden="true"
+        >
           <div className="mx-auto h-[1px] w-4/5 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           <div
-            className="pointer-events-none mx-auto h-20 w-full blur-[5px]"
+            className="pointer-events-none mx-auto h-24 w-full blur-[5px]"
             style={{
               transform: 'scaleY(-1)',
-              opacity: 0.32,
+              opacity: 0.34,
               maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%)',
               WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%)',
             }}
           >
-            <div className="flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-7">
-              <span className="font-display text-[18vw] font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-[#FF2A2A] sm:text-[14vw] md:text-[9.5rem]">
+            <div className="flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-8">
+              <span
+                className="font-poster uppercase leading-[0.84] tracking-[0.01em] text-[#FF2A2A]"
+                style={{ fontSize: 'clamp(5rem, 19vw, 16rem)' }}
+              >
                 BAD
               </span>
-              <span className="font-sans text-[15vw] font-semibold italic leading-[0.86] tracking-[-0.03em] text-[#F4F4F5] sm:text-[11.5vw] md:text-[8.25rem]">
+              <span
+                className="font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F4F4F5]"
+                style={{ fontSize: 'clamp(4.5rem, 16vw, 13.5rem)' }}
+              >
                 ideas
               </span>
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

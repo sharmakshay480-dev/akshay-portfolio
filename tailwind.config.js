@@ -13,6 +13,8 @@ export default {
         caution: '#FFE600',
       },
       fontFamily: {
+        poster: ['Anton', 'sans-serif'],
+        editorial: ['Instrument Serif', 'serif'],
         display: ['Syne', 'sans-serif'],
         sans: ['Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],

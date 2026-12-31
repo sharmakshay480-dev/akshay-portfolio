@@ -73,13 +73,16 @@ export default function AboutSection() {
               // TIMELINE &amp; BIO
             </span>
 
-            <div className="mt-3 font-display text-7xl font-extrabold leading-none tracking-[-0.04em] text-[#F4F4F5] sm:text-8xl">
+            <div
+              className="mt-3 font-poster leading-[0.86] tracking-[0.01em] text-[#F4F4F5]"
+              style={{ fontSize: 'clamp(4.5rem, 11vw, 9.5rem)' }}
+            >
               2026
             </div>
 
             <h2
               id="about-heading"
-              className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-[#F4F4F5]/90 sm:text-3xl"
+              className="mt-3 font-editorial text-3xl italic tracking-[-0.01em] text-[#F4F4F5]/90 sm:text-4xl"
             >
               Let&apos;s go back in time.
             </h2>

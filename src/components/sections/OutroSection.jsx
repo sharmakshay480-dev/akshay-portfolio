@@ -1,6 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '../layout/SmoothScroll';
 import { portfolioData } from '../../data/portfolioData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function MagneticButton({ href, label, external = false, children }) {
   const ref = useRef(null);
@@ -29,7 +33,7 @@ function MagneticButton({ href, label, external = false, children }) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       data-cursor="OPEN"
-      className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#111115]/90 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_28px_rgba(255,42,42,0.4)]"
+      className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#111115]/90 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_28px_rgba(255,42,42,0.4)]"
     >
       {children}
       <span>{label}</span>
@@ -38,6 +42,11 @@ function MagneticButton({ href, label, external = false, children }) {
 }
 
 export default function OutroSection() {
+  const footerRef = useRef(null);
+  const leftCurtainRef = useRef(null);
+  const rightCurtainRef = useRef(null);
+  const thankYouRef = useRef(null);
+  const portraitRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
   const lenis = useLenis();
 
@@ -51,6 +60,49 @@ export default function OutroSection() {
     portfolioData.socials.find((s) => s.id === 'linkedin')?.url ||
     'https://www.linkedin.com/in/akshay-sharma-7366843a5?utm_source=share_via&utm_content=profile&utm_medium=member_android';
 
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: footer,
+          start: 'top 85%',
+          end: 'center center',
+          scrub: 1.1,
+        },
+      });
+
+      tl.fromTo(
+        leftCurtainRef.current,
+        { xPercent: -70 },
+        { xPercent: 0, ease: 'power2.out' },
+        0
+      )
+        .fromTo(
+          rightCurtainRef.current,
+          { xPercent: 70 },
+          { xPercent: 0, ease: 'power2.out' },
+          0
+        )
+        .fromTo(
+          thankYouRef.current,
+          { y: 90, scale: 0.85, opacity: 0.1 },
+          { y: 0, scale: 1, opacity: 1, ease: 'power3.out' },
+          0.08
+        )
+        .fromTo(
+          portraitRef.current,
+          { y: 65, scale: 0.9, opacity: 0.2 },
+          { y: 0, scale: 1.04, opacity: 1, ease: 'power3.out' },
+          0.14
+        );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const scrollToTop = () => {
     if (lenis) {
       lenis.scrollTo(0, { duration: 1.4 });
@@ -62,13 +114,15 @@ export default function OutroSection() {
   return (
     <footer
       id="contact"
+      ref={footerRef}
       aria-labelledby="outro-heading"
       className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-6 pb-10 pt-28 text-[#F4F4F5] sm:px-10 md:pt-36"
     >
       {/* Left Layered Crimson Stage Curtain */}
       <div
+        ref={leftCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 sm:w-28 md:w-44"
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-20 will-change-transform sm:w-32 md:w-48"
         style={{
           background:
             'repeating-linear-gradient(90deg, #4B060B 0px, #8F0D16 14px, #320307 28px, #A8101A 42px, #240205 56px)',
@@ -80,8 +134,9 @@ export default function OutroSection() {
 
       {/* Right Layered Crimson Stage Curtain */}
       <div
+        ref={rightCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 sm:w-28 md:w-44"
+        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-20 will-change-transform sm:w-32 md:w-48"
         style={{
           background:
             'repeating-linear-gradient(90deg, #240205 0px, #A8101A 14px, #320307 28px, #8F0D16 42px, #4B060B 56px)',
@@ -98,7 +153,7 @@ export default function OutroSection() {
       />
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center text-center">
-        <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#FF2A2A]">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
           // FINALE // CURTAIN CALL
         </span>
 
@@ -106,23 +161,31 @@ export default function OutroSection() {
           id="outro-heading"
           className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl md:text-6xl"
         >
-          That&apos;s a wrap. Lights, please.
+          That&apos;s{' '}
+          <span className="font-editorial font-normal italic tracking-[-0.01em] text-[#F4F4F5]">
+            a wrap.
+          </span>{' '}
+          Lights, please.
         </h2>
 
         {/* Massive Edge-to-Edge THANK YOU + Foreground /me-outro.png */}
         <div className="relative mt-10 flex w-full flex-col items-center justify-center sm:mt-14">
           <p
+            ref={thankYouRef}
             aria-hidden="true"
-            className="w-full select-none font-display text-[14.5vw] font-extrabold uppercase leading-[0.84] tracking-[-0.045em] text-[#FF2A2A] xl:text-[13rem]"
+            className="w-full select-none font-poster uppercase leading-[0.82] tracking-[0.01em] text-[#FF2A2A] will-change-transform"
             style={{
-              textShadow: '0 0 65px rgba(255, 42, 42, 0.35)',
+              fontSize: 'clamp(5rem, 22vw, 18rem)',
+              textShadow: '0 0 70px rgba(255, 42, 42, 0.38)',
             }}
           >
             THANK YOU
           </p>
 
-          {/* Centered /me-outro.png in front of giant letters */}
-          <div className="relative z-20 -mt-[14vw] flex justify-center sm:-mt-28 md:-mt-36">
+          <div
+            ref={portraitRef}
+            className="relative z-20 -mt-[16vw] flex justify-center will-change-transform sm:-mt-32 md:-mt-40"
+          >
             {!imgFailed ? (
               <div className="relative h-[46vw] max-h-[420px] min-h-[220px] w-auto">
                 <div
@@ -138,7 +201,7 @@ export default function OutroSection() {
               </div>
             ) : (
               <div className="flex h-44 w-44 flex-col items-center justify-center rounded-full border border-white/20 bg-[#111115] shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-                <span className="font-display text-4xl font-extrabold text-white">AS.</span>
+                <span className="font-poster text-4xl text-white">AS.</span>
                 <span className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#FF2A2A]">
                   AKSHAY SHARMA
                 </span>
@@ -178,7 +241,7 @@ export default function OutroSection() {
             type="button"
             data-cursor="TOP"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#F4F4F5] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F5] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
           >
             Back to the top ↑
           </button>

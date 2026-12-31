@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const LAB_FILES = [
   {
@@ -6,7 +10,10 @@ const LAB_FILES = [
     code: 'FILE-01 // IDEATHON',
     title: 'Bennett University Ideathon',
     badge: 'WINNER',
-    tilt: '-2.2deg',
+    startX: -65,
+    startY: 110,
+    startRot: -18,
+    endRot: -2.4,
     notes:
       'Built and pitched end-to-end AI + embedded architecture under tight sprint constraints, securing 1st-tier podium recognition.',
     meta: '2025 · HARDWARE + AI PITCH',
@@ -16,7 +23,10 @@ const LAB_FILES = [
     code: 'FILE-02 // SPRINT',
     title: 'GVM College Hackathon',
     badge: 'WINNER',
-    tilt: '1.8deg',
+    startX: -20,
+    startY: 150,
+    startRot: 14,
+    endRot: 1.9,
     notes:
       '24-hour rapid full-stack + IoT prototype build delivering live sensor telemetry and actionable edge alerts.',
     meta: '2025 · 24H RAPID BUILD',
@@ -26,7 +36,10 @@ const LAB_FILES = [
     code: 'FILE-03 // ARENA',
     title: 'CodeWord 2.0 & CodeX 3.0',
     badge: 'TOP 7 / TOP 10',
-    tilt: '-1.3deg',
+    startX: 25,
+    startY: 130,
+    startRot: -14,
+    endRot: -1.4,
     notes:
       'Ranked Top 7 in CodeWord 2.0 and Top 10 in CodeX 3.0 among competing engineering teams for product execution.',
     meta: '2025 · COMPETITIVE BUILDS',
@@ -36,7 +49,10 @@ const LAB_FILES = [
     code: 'FILE-04 // BENCH NOTES',
     title: 'ESP32 & Raspberry Pi Notes',
     badge: 'R&D LOGS',
-    tilt: '2.1deg',
+    startX: 65,
+    startY: 115,
+    startRot: 19,
+    endRot: 2.3,
     notes:
       'ESP-NOW V2V dense-fog packet hopping, EAR drowsiness inference on Pi 4B, and SIH 2026 Internal Top 45 validation.',
     meta: '2026 · EDGE HARDWARE LAB',
@@ -114,8 +130,7 @@ function MatrixRainCanvas({ active }) {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <canvas ref={canvasRef} className="h-full w-full opacity-55" />
-      {/* Subtle CRT scanlines */}
+      <canvas ref={canvasRef} className="h-full w-full opacity-60" />
       <div
         className="absolute inset-0 opacity-30"
         style={{
@@ -128,13 +143,61 @@ function MatrixRainCanvas({ active }) {
 }
 
 export default function LabSection() {
+  const sectionRef = useRef(null);
+  const cardRefs = useRef([]);
   const [matrixMode, setMatrixMode] = useState(false);
+
+  // Pinned / Scrubbed 3D Polaroid Desk Drift
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=105%',
+          pin: true,
+          scrub: 1.1,
+          anticipatePin: 1,
+        },
+      });
+
+      LAB_FILES.forEach((file, idx) => {
+        const card = cardRefs.current[idx];
+        if (!card) return;
+        tl.fromTo(
+          card,
+          {
+            x: file.startX,
+            y: file.startY,
+            rotateZ: file.startRot,
+            scale: 0.85,
+            opacity: 0.2,
+          },
+          {
+            x: 0,
+            y: 0,
+            rotateZ: file.endRot,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+          },
+          idx * 0.08
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="lab"
+      ref={sectionRef}
       aria-labelledby="lab-heading"
-      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#050507] px-6 py-24 text-[#F4F4F5] sm:px-10"
     >
       <style>{`
         @keyframes cautionScrollLeft {
@@ -158,7 +221,6 @@ export default function LabSection() {
 
       {/* Diagonal & Horizontal Caution Tape Bands */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-        {/* Horizontal Top Tape */}
         <div
           className="absolute left-[-5%] top-8 w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
           style={{ opacity: matrixMode ? 0.16 : 0.28 }}
@@ -169,7 +231,6 @@ export default function LabSection() {
           </div>
         </div>
 
-        {/* Diagonal Cross Tape */}
         <div
           className="absolute left-[-10%] top-[46%] w-[120%] -rotate-3 overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
           style={{ opacity: matrixMode ? 0.12 : 0.2 }}
@@ -180,7 +241,6 @@ export default function LabSection() {
           </div>
         </div>
 
-        {/* Horizontal Bottom Tape */}
         <div
           className="absolute bottom-8 left-[-5%] w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
           style={{ opacity: matrixMode ? 0.16 : 0.26 }}
@@ -193,10 +253,10 @@ export default function LabSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-20 mx-auto max-w-6xl">
-        <div className="mb-14 flex flex-col items-center text-center">
+      <div className="relative z-20 mx-auto w-full max-w-6xl">
+        <div className="mb-12 flex flex-col items-center text-center">
           <span
-            className={`mb-3 font-mono text-xs font-bold uppercase tracking-[0.24em] ${
+            className={`mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${
               matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
             }`}
           >
@@ -205,13 +265,17 @@ export default function LabSection() {
 
           <h2
             id="lab-heading"
-            className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl md:text-6xl"
+            className="font-poster text-5xl uppercase leading-[0.9] tracking-[0.01em] text-white sm:text-6xl md:text-7xl"
           >
-            My secret projects.
+            My{' '}
+            <span className="font-editorial font-normal lowercase italic text-[#FFE600]">
+              secret
+            </span>{' '}
+            projects.
           </h2>
 
           <p className="mt-4 max-w-xl font-sans text-base text-[#8E8E93]">
-            Hackathon sprints, late-night hardware bench logs, and prototypes before they go public.
+            Hackathon sprints, late-night hardware bench logs, and prototypes tossed onto the lab desk.
           </p>
 
           {/* Interactive MATRIX MODE Toggle */}
@@ -221,7 +285,7 @@ export default function LabSection() {
             aria-checked={matrixMode}
             data-cursor="OPEN"
             onClick={() => setMatrixMode((prev) => !prev)}
-            className={`mt-7 inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 ${
+            className={`mt-6 inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
               matrixMode
                 ? 'border-[#00FF41]/70 bg-[#00FF41]/15 text-[#00FF41] shadow-[0_0_28px_rgba(0,255,65,0.28)]'
                 : 'border-[#FFE600]/40 bg-[#111115]/90 text-[#FFE600] hover:border-[#FFE600]'
@@ -239,22 +303,27 @@ export default function LabSection() {
         </div>
 
         {/* Tilted Polaroid / Lab-File Cards */}
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {LAB_FILES.map((file) => (
+        <div
+          className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
+          style={{ perspective: '1200px' }}
+        >
+          {LAB_FILES.map((file, idx) => (
             <article
               key={file.id}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
               data-cursor="VIEW"
-              style={{ transform: `rotate(${file.tilt})` }}
-              className={`group flex flex-col justify-between rounded-xl border p-5 backdrop-blur-md transition-all duration-300 hover:!rotate-0 hover:-translate-y-2 ${
+              className={`group flex flex-col justify-between rounded-xl border p-5 backdrop-blur-md transition-[border-color,box-shadow] duration-300 will-change-transform ${
                 matrixMode
-                  ? 'border-[#00FF41]/35 bg-[#071109]/85 hover:border-[#00FF41] hover:shadow-[0_0_30px_rgba(0,255,65,0.18)]'
+                  ? 'border-[#00FF41]/35 bg-[#071109]/85 hover:border-[#00FF41] hover:shadow-[0_0_30px_rgba(0,255,65,0.2)]'
                   : 'border-white/[0.12] bg-[#111115]/95 hover:border-[#FFE600]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,0.7)]'
               }`}
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-2">
                   <span
-                    className={`font-mono text-[10px] tracking-[0.14em] ${
+                    className={`font-mono text-[10px] tracking-[0.16em] ${
                       matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
                     }`}
                   >
