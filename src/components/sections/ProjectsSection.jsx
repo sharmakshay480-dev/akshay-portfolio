@@ -7,18 +7,20 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS = [
   {
     id: 'raksha-plus',
+    chapter: 'CH. 01',
     number: '01',
-    sign: 'AI / Safety',
+    sign: 'AI / AUTOMOTIVE SAFETY',
     title: 'Raksha Plus',
     tagline: '2nd / ~50K Ideas • Haryana Ideathon ₹50K • AIC IIT Delhi Sonipat Lab Access',
-    badge: '2nd / ~50K Ideas • AIC IIT Delhi Lab Access',
+    badge: '2nd / ~50K Ideas • Haryana Ideathon ₹50K • AIC IIT Delhi Sonipat Lab Access',
     category: 'EMBEDDED AI / IOT',
     year: '2026',
-    doorColor: 'linear-gradient(165deg, #2155D4 0%, #163A9A 55%, #0E266B 100%)',
-    frameColor: '#12296B',
-    chamberGlow:
-      'radial-gradient(circle at 55% 45%, rgba(255, 110, 64, 0.78), rgba(255, 42, 42, 0.38) 45%, rgba(10, 8, 12, 0.96) 80%)',
-    beamColor: 'rgba(255, 86, 56, 0.32)',
+    accent: '#FF3B1F',
+    accentSoft: 'rgba(255, 59, 31, 0.28)',
+    accentGlow: 'rgba(255, 59, 31, 0.55)',
+    chamberGradient:
+      'radial-gradient(circle at 50% 42%, rgba(255, 72, 36, 0.72), rgba(140, 18, 12, 0.42) 48%, rgba(6, 6, 9, 0.98) 84%)',
+    beamColor: 'rgba(255, 59, 31, 0.36)',
     problem:
       'Highway drivers face severe blind-spot and drowsiness risks during dense North Indian winter fog where visibility drops below 10 meters and cellular networks fail.',
     solution:
@@ -28,6 +30,11 @@ const PROJECTS = [
       'ESP32 V2V wireless beacon network for zero-visibility dense-fog collision warnings',
       'Automated GPS coordinate logging and instant Telegram SOS alerts on impact or critical fatigue',
       'Awarded 2nd place out of ~50,000 ideas (₹50K prize) with AIC IIT Delhi Sonipat Lab Access',
+    ],
+    specs: [
+      { label: 'NODE', value: 'RPi 4B + ESP32' },
+      { label: 'LINK', value: 'ESP-NOW V2V' },
+      { label: 'DISPATCH', value: 'GPS + Telegram' },
     ],
     techStack: [
       'ESP32',
@@ -44,18 +51,20 @@ const PROJECTS = [
   },
   {
     id: 'smart-retail-trolley',
+    chapter: 'CH. 02',
     number: '02',
-    sign: 'Smart Retail',
+    sign: 'COMPUTER VISION & IOT',
     title: 'Smart Retail Trolley',
     tagline: 'AI Camera Scanning & Automated Billing',
     badge: 'RETAIL AUTOMATION • COMPUTER VISION',
     category: 'EDGE AI / RETAILTECH',
     year: '2026',
-    doorColor: 'linear-gradient(165deg, #1B356B 0%, #102147 58%, #0A1530 100%)',
-    frameColor: '#0E1C3D',
-    chamberGlow:
-      'radial-gradient(circle at 55% 45%, rgba(255, 165, 72, 0.72), rgba(255, 42, 42, 0.3) 48%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 145, 72, 0.28)',
+    accent: '#FFB020',
+    accentSoft: 'rgba(255, 176, 32, 0.28)',
+    accentGlow: 'rgba(255, 176, 32, 0.55)',
+    chamberGradient:
+      'radial-gradient(circle at 50% 42%, rgba(255, 176, 32, 0.68), rgba(145, 78, 12, 0.38) 48%, rgba(6, 6, 9, 0.98) 84%)',
+    beamColor: 'rgba(255, 176, 32, 0.34)',
     problem:
       'Long supermarket checkout queues and manual barcode bottlenecks frustrate shoppers and increase cart abandonment during peak hours.',
     solution:
@@ -65,6 +74,11 @@ const PROJECTS = [
       'Automated real-time billing summary with UPI/QR instant checkout readiness',
       'Indoor aisle navigation & store-map routing to locate discounted or out-of-sight items',
       'Load-cell cross-verification to prevent missed scans and shrinkage',
+    ],
+    specs: [
+      { label: 'VISION', value: 'YOLOv8 Edge' },
+      { label: 'VERIFY', value: 'HX711 Load Cell' },
+      { label: 'CHECKOUT', value: 'Live UPI / QR' },
     ],
     techStack: [
       'Python',
@@ -80,18 +94,20 @@ const PROJECTS = [
   },
   {
     id: 'farmvaani',
+    chapter: 'CH. 03',
     number: '03',
-    sign: 'Agri-Tech',
+    sign: 'AGRI-TECH VOICE AI',
     title: 'FarmVaani',
     tagline: 'Multi-language React/Vite Voice App',
     badge: 'AGRI-TECH • VOICE UI',
     category: 'WEB APP / ACCESSIBILITY',
     year: '2026',
-    doorColor: 'linear-gradient(165deg, #437A5B 0%, #2C573F 58%, #1B3929 100%)',
-    frameColor: '#234734',
-    chamberGlow:
-      'radial-gradient(circle at 55% 45%, rgba(255, 190, 92, 0.72), rgba(255, 72, 42, 0.28) 48%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 180, 80, 0.26)',
+    accent: '#10B981',
+    accentSoft: 'rgba(16, 185, 129, 0.28)',
+    accentGlow: 'rgba(16, 185, 129, 0.55)',
+    chamberGradient:
+      'radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.65), rgba(8, 86, 62, 0.36) 48%, rgba(6, 6, 9, 0.98) 84%)',
+    beamColor: 'rgba(16, 185, 129, 0.32)',
     problem:
       'Farmers often struggle with text-heavy English agri-portals when checking live mandi prices and crop advisories on low-end mobile devices.',
     solution:
@@ -101,6 +117,11 @@ const PROJECTS = [
       'Real-time crop pricing & mandi rate comparison across nearby agricultural markets',
       'Lightweight React/Vite bundle optimized for low-bandwidth rural networks',
       'High-contrast typography tailored for outdoor sunlight readability',
+    ],
+    specs: [
+      { label: 'STACK', value: 'React + Vite' },
+      { label: 'INTERFACE', value: 'Web Speech API' },
+      { label: 'DATA', value: 'Live Mandi Rates' },
     ],
     techStack: [
       'React',
@@ -116,18 +137,20 @@ const PROJECTS = [
   },
   {
     id: 'esp32-autonomous-rover',
+    chapter: 'CH. 04',
     number: '04',
-    sign: 'Robotics',
+    sign: 'ROBOTICS & HARDWARE',
     title: 'ESP32 Autonomous Rover',
     tagline: 'L298N, FlySky, IR Obstacle Avoidance',
     badge: 'ROBOTICS • TELEMETRY',
     category: 'ROBOTICS / FIRMWARE',
     year: '2025',
-    doorColor: 'linear-gradient(165deg, #D19C26 0%, #A87914 58%, #73510A 100%)',
-    frameColor: '#694A0B',
-    chamberGlow:
-      'radial-gradient(circle at 55% 45%, rgba(255, 130, 52, 0.75), rgba(255, 42, 42, 0.34) 46%, rgba(10, 8, 12, 0.96) 82%)',
-    beamColor: 'rgba(255, 140, 55, 0.3)',
+    accent: '#06B6D4',
+    accentSoft: 'rgba(6, 182, 212, 0.28)',
+    accentGlow: 'rgba(6, 182, 212, 0.55)',
+    chamberGradient:
+      'radial-gradient(circle at 50% 42%, rgba(6, 182, 212, 0.68), rgba(10, 74, 110, 0.4) 48%, rgba(6, 6, 9, 0.98) 84%)',
+    beamColor: 'rgba(6, 182, 212, 0.34)',
     problem:
       'Field testing autonomous navigation algorithms requires a reliable hardware testbed that can switch instantly between manual RC override and sensor-driven evasion.',
     solution:
@@ -137,6 +160,11 @@ const PROJECTS = [
       '6-channel FlySky FS-i6 RC receiver integration using hardware interrupt pulse reading',
       'Multi-array IR obstacle avoidance with real-time evasive steering routines',
       'Modular sensor suite bay for ultrasonic, IMU, and telemetry expansion',
+    ],
+    specs: [
+      { label: 'MCU', value: 'ESP32 Dual-Core' },
+      { label: 'DRIVE', value: 'L298N + PWM' },
+      { label: 'CONTROL', value: 'FlySky 6-Ch + IR' },
     ],
     techStack: [
       'ESP32',
@@ -157,16 +185,21 @@ export default function ProjectsSection() {
   const doorRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isExitingChamber, setIsExitingChamber] = useState(false);
 
-  const closeModal = useCallback(() => {
-    setSelectedProject(null);
+  const closeChamber = useCallback(() => {
+    setIsExitingChamber(true);
+    setTimeout(() => {
+      setSelectedProject(null);
+      setIsExitingChamber(false);
+    }, 280);
   }, []);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') closeModal();
+      if (event.key === 'Escape') closeChamber();
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -177,9 +210,9 @@ export default function ProjectsSection() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedProject, closeModal]);
+  }, [selectedProject, closeChamber]);
 
-  // GSAP Pinned 3D Orbit / Horizontal Door Stage
+  // GSAP Pinned 3D Orbit / Horizontal Portal Stage
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -217,13 +250,12 @@ export default function ProjectsSection() {
           const scale = 1.04 - Math.min(0.18, Math.abs(norm) * 0.14);
           const translateY = Math.abs(norm) * 18;
 
-          el.style.transform = `perspective(1600px) rotateY(${rotY.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          el.style.transform = `perspective(1800px) rotateY(${rotY.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
         });
 
         setActiveIndex(closestIdx);
       };
 
-      // Position first door centered initially
       const setInitialOffset = () => {
         const firstCard = doorRefs.current[0];
         if (!firstCard) return;
@@ -269,7 +301,7 @@ export default function ProjectsSection() {
     >
       <style>{`
         .arch-portal {
-          perspective: 1600px;
+          perspective: 1800px;
         }
 
         .arch-chamber {
@@ -279,7 +311,7 @@ export default function ProjectsSection() {
         .arch-door-panel {
           transform-origin: left center;
           transform: rotateY(0deg);
-          transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+          transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
           transform-style: preserve-3d;
           backface-visibility: hidden;
         }
@@ -287,49 +319,86 @@ export default function ProjectsSection() {
         .arch-portal.is-active .arch-door-panel,
         .arch-portal:hover .arch-door-panel,
         .arch-portal:focus-visible .arch-door-panel {
-          transform: rotateY(-65deg);
-          box-shadow: 24px 12px 48px rgba(0, 0, 0, 0.9);
+          transform: rotateY(-68deg);
+          box-shadow: 28px 14px 55px rgba(0, 0, 0, 0.92);
         }
 
         .arch-floor-beam {
           opacity: 0;
           transform: scaleX(0.6) translateY(-6px);
-          transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: opacity 0.55s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .arch-portal.is-active .arch-floor-beam,
         .arch-portal:hover .arch-floor-beam,
         .arch-portal:focus-visible .arch-floor-beam {
           opacity: 1;
-          transform: scaleX(1.1) translateY(0px);
+          transform: scaleX(1.15) translateY(0px);
         }
 
         .arch-interior-preview {
-          opacity: 0.2;
-          transform: scale(0.94);
-          transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity: 0.25;
+          transform: translateZ(-20px) scale(0.92);
+          transition: opacity 0.5s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .arch-portal.is-active .arch-interior-preview,
         .arch-portal:hover .arch-interior-preview,
         .arch-portal:focus-visible .arch-interior-preview {
           opacity: 1;
-          transform: scale(1);
+          transform: translateZ(0px) scale(1);
         }
 
-        @keyframes modalZoomIn {
-          from {
+        /* Techkriti-Style Warp Tunnel Enter & Exit */
+        @keyframes warpChamberIn {
+          0% {
             opacity: 0;
-            transform: scale(0.86);
+            transform: scale(0.84);
           }
-          to {
+          100% {
             opacity: 1;
             transform: scale(1);
           }
         }
 
-        .modal-zoom-card {
-          animation: modalZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        @keyframes warpRingExpand {
+          0% {
+            opacity: 0.9;
+            transform: scale(0.25);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(2.4);
+          }
+        }
+
+        @keyframes runwayStreak {
+          0% {
+            opacity: 0.95;
+            transform: scaleX(0.15);
+          }
+          100% {
+            opacity: 0;
+            transform: scaleX(1.6);
+          }
+        }
+
+        .warp-chamber-in {
+          animation: warpChamberIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .warp-chamber-out {
+          opacity: 0;
+          transform: scale(0.92);
+          transition: opacity 0.26s ease, transform 0.26s ease;
+        }
+
+        .warp-ring {
+          animation: warpRingExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .warp-streak {
+          animation: runwayStreak 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
       `}</style>
 
@@ -337,23 +406,25 @@ export default function ProjectsSection() {
       <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
-              // SELECTED WORK 2026
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#FF2A2A]">
+              // ARCHITECTURAL PORTALS • ARCHIVE 2026
             </span>
             <h2
               id="selected-work-heading"
-              className="mt-2 font-poster text-4xl uppercase leading-[0.94] tracking-[0.01em] text-[#F4F4F5] sm:text-5xl md:text-6xl"
+              className="mt-2 font-arch text-2xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#F4F4F5] sm:text-4xl md:text-5xl"
             >
               Magic happens{' '}
-              <span className="font-editorial font-normal lowercase italic tracking-[-0.01em] text-[#FF2A2A]">
+              <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
                 behind the doors.
               </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">
-            <span>DOOR {PROJECTS[activeIndex]?.number} / 04</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
+          <div className="flex items-center gap-3 font-hud text-xs font-bold uppercase tracking-[0.22em] text-[#8E8E93]">
+            <span>{PROJECTS[activeIndex]?.chapter}</span>
+            <span className="text-white/25">/</span>
+            <span>04</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
           </div>
         </div>
       </header>
@@ -372,30 +443,62 @@ export default function ProjectsSection() {
                 ref={(el) => {
                   doorRefs.current[idx] = el;
                 }}
-                className="flex w-[260px] shrink-0 flex-col items-center will-change-transform sm:w-[290px]"
+                className="flex w-[265px] shrink-0 flex-col items-center will-change-transform sm:w-[295px]"
               >
+                {/* Orbitron Chapter Plate Above Door */}
+                <div className="mb-3 flex items-center gap-2.5">
+                  <span
+                    className="font-hud text-[11px] font-bold tracking-[0.28em]"
+                    style={{ color: isActive ? project.accent : '#8E8E93' }}
+                  >
+                    {project.chapter}
+                  </span>
+                  <span className="h-[1px] w-6 bg-white/15" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
+                    {project.year}
+                  </span>
+                </div>
+
                 <button
                   type="button"
                   data-cursor="OPEN"
-                  aria-label={`Open case study for ${project.title}`}
+                  aria-label={`Enter chamber for ${project.title}`}
                   onClick={() => setSelectedProject(project)}
                   className={`arch-portal group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
                     isActive ? 'is-active' : ''
                   }`}
                 >
-                  {/* Recessed Outer Wooden/Metal Arch Frame */}
+                  {/* Recessed Brushed-Metal / Obsidian Arch Frame with LED Strip Trim */}
                   <div
-                    className="arch-chamber relative h-[380px] w-full overflow-hidden p-2.5 shadow-[0_28px_65px_rgba(0,0,0,0.88)] sm:h-[410px]"
+                    className="arch-chamber relative h-[380px] w-full overflow-hidden p-3 shadow-[0_30px_70px_rgba(0,0,0,0.92)] sm:h-[415px]"
                     style={{
                       borderTopLeftRadius: '999px',
                       borderTopRightRadius: '999px',
                       borderBottomLeftRadius: '10px',
                       borderBottomRightRadius: '10px',
-                      background: `linear-gradient(180deg, rgba(255,255,255,0.14) 0%, ${project.frameColor} 18%, #09090D 100%)`,
-                      border: '1px solid rgba(255, 255, 255, 0.14)',
+                      background:
+                        'linear-gradient(160deg, #1E1E26 0%, #101015 48%, #07070A 100%)',
+                      border: `1px solid ${isActive ? project.accent : 'rgba(255, 255, 255, 0.14)'}`,
+                      boxShadow: isActive
+                        ? `0 0 36px ${project.accentSoft}, inset 0 0 18px ${project.accentSoft}`
+                        : '0 28px 65px rgba(0,0,0,0.88)',
                     }}
                   >
-                    {/* Glowing Interior Chamber */}
+                    {/* Glowing Inner LED Trim */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-1.5"
+                      style={{
+                        borderTopLeftRadius: '999px',
+                        borderTopRightRadius: '999px',
+                        borderBottomLeftRadius: '8px',
+                        borderBottomRightRadius: '8px',
+                        border: `1px solid ${project.accent}`,
+                        opacity: isActive ? 0.65 : 0.22,
+                      }}
+                    />
+
+                    {/* Deep Glowing 3D Chamber Preview Behind Door */}
                     <div
                       aria-hidden="true"
                       className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden p-5 text-center"
@@ -404,75 +507,103 @@ export default function ProjectsSection() {
                         borderTopRightRadius: '999px',
                         borderBottomLeftRadius: '6px',
                         borderBottomRightRadius: '6px',
-                        background: project.chamberGlow,
-                        boxShadow: 'inset 0 0 42px rgba(0,0,0,0.85)',
+                        background: project.chamberGradient,
+                        boxShadow: 'inset 0 0 48px rgba(0,0,0,0.9)',
                       }}
                     >
-                      <div className="arch-interior-preview mb-6 flex flex-col items-center gap-2">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFE600]">
-                          CHAMBER {project.number}
+                      {/* Faint Perspective Circuit/Grid Floor Texture */}
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-25"
+                        style={{
+                          backgroundImage: `
+                            linear-gradient(to right, ${project.accentSoft} 1px, transparent 1px),
+                            linear-gradient(to bottom, ${project.accentSoft} 1px, transparent 1px)
+                          `,
+                          backgroundSize: '26px 26px',
+                        }}
+                      />
+
+                      <div className="arch-interior-preview relative z-10 mb-7 flex flex-col items-center gap-2.5">
+                        <span
+                          className="font-mono text-[10px] uppercase tracking-[0.25em]"
+                          style={{ color: project.accent }}
+                        >
+                          {project.sign}
                         </span>
-                        <span className="font-poster text-2xl uppercase tracking-wide text-white">
+                        <span
+                          className="font-arch text-base font-bold uppercase leading-tight tracking-[0.06em] text-white"
+                          style={{ textShadow: `0 0 22px ${project.accentGlow}` }}
+                        >
                           {project.title}
                         </span>
-                        <span className="rounded-full border border-white/25 bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
-                          ENTER →
+                        <span
+                          className="mt-1 rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white"
+                          style={{
+                            borderColor: project.accent,
+                            backgroundColor: 'rgba(5, 5, 7, 0.7)',
+                          }}
+                        >
+                          WARP IN →
                         </span>
                       </div>
                     </div>
 
-                    {/* Physical 3D Swinging Arch Door Leaf */}
+                    {/* Heavy Brushed-Obsidian Architectural Door Leaf */}
                     <div
-                      className="arch-door-panel absolute inset-2.5 flex flex-col items-center justify-between px-4 pb-5 pt-10"
+                      className="arch-door-panel absolute inset-3 flex flex-col items-center justify-between px-4 pb-5 pt-10"
                       style={{
                         borderTopLeftRadius: '999px',
                         borderTopRightRadius: '999px',
                         borderBottomLeftRadius: '6px',
                         borderBottomRightRadius: '6px',
-                        background: project.doorColor,
-                        border: '1px solid rgba(255, 255, 255, 0.18)',
+                        background:
+                          'linear-gradient(155deg, #1A1A22 0%, #111116 55%, #09090D 100%)',
+                        border: '1px solid rgba(255, 255, 255, 0.14)',
                         boxShadow:
-                          'inset 0 2px 10px rgba(255, 255, 255, 0.16), inset 0 -10px 25px rgba(0, 0, 0, 0.45)',
+                          'inset 0 2px 12px rgba(255, 255, 255, 0.08), inset 0 -14px 28px rgba(0, 0, 0, 0.65)',
                       }}
                     >
-                      {/* Hanging Rectangular Signboard */}
+                      {/* Hanging Metallic Signboard */}
                       <div className="relative flex flex-col items-center">
-                        <div className="flex w-14 justify-between">
-                          <span className="h-3.5 w-[1px] bg-white/40" />
-                          <span className="h-3.5 w-[1px] bg-white/40" />
+                        <div className="flex w-16 justify-between">
+                          <span className="h-3 w-[1px] bg-white/30" />
+                          <span className="h-3 w-[1px] bg-white/30" />
                         </div>
-                        <div className="rounded-[3px] border border-amber-200/40 bg-[#0B0B0F]/95 px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F4F4F5]">
+                        <div
+                          className="rounded-[3px] border bg-[#07070A] px-3 py-1 shadow-[0_6px_16px_rgba(0,0,0,0.8)]"
+                          style={{ borderColor: project.accentSoft }}
+                        >
+                          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F4F4F5]">
                             {project.sign}
                           </span>
                         </div>
                       </div>
 
-                      {/* Recessed Moulded Door Panels */}
+                      {/* Beveled Recessed Door Panels + Metallic Vertical Bar Handle */}
                       <div className="my-auto flex w-full flex-col gap-3 px-2">
-                        <div className="h-24 w-full rounded-t-full border border-white/[0.14] bg-black/15 shadow-inner" />
-                        <div className="relative flex h-24 w-full items-center justify-end rounded-[4px] border border-white/[0.14] bg-black/20 px-2.5 shadow-inner">
+                        <div className="h-24 w-full rounded-t-full border border-white/[0.1] bg-black/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]" />
+                        <div className="relative flex h-24 w-full items-center justify-end rounded-[4px] border border-white/[0.1] bg-black/35 px-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">
+                          {/* Brushed Metallic Vertical Bar Handle */}
                           <div
                             aria-hidden="true"
-                            className="h-4 w-4 rounded-full border border-amber-200/60 shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
+                            className="h-12 w-1.5 rounded-full border border-white/25 shadow-[0_0_12px_rgba(0,0,0,0.9)]"
                             style={{
-                              background:
-                                'radial-gradient(circle at 35% 30%, #FFF3B0 0%, #D4AF37 55%, #7A5C12 100%)',
+                              background: `linear-gradient(180deg, #E4E4E7 0%, ${project.accent} 50%, #52525B 100%)`,
                             }}
                           />
                         </div>
                       </div>
 
-                      <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-white/75">
-                        NO. {project.number}
+                      <span className="font-hud text-[10px] font-bold tracking-[0.26em] text-white/55">
+                        {project.chapter}
                       </span>
                     </div>
                   </div>
 
-                  {/* Cast Light Beam onto the Dark Floor */}
+                  {/* Volumetric Colored Light Spill on Stage Floor */}
                   <div
                     aria-hidden="true"
-                    className="arch-floor-beam pointer-events-none mx-auto -mt-1 h-14 w-[95%] blur-md"
+                    className="arch-floor-beam pointer-events-none mx-auto -mt-1 h-16 w-[98%] blur-md"
                     style={{
                       background: `linear-gradient(180deg, ${project.beamColor} 0%, transparent 100%)`,
                       clipPath: 'polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)',
@@ -481,11 +612,11 @@ export default function ProjectsSection() {
                 </button>
 
                 {/* Project Title & Subtitle Below Door */}
-                <div className="mt-2 max-w-[260px] text-center">
-                  <h3 className="font-poster text-xl uppercase tracking-wide text-[#F4F4F5]">
+                <div className="mt-2 max-w-[270px] text-center">
+                  <h3 className="font-arch text-sm font-bold uppercase tracking-[0.06em] text-[#F4F4F5]">
                     {project.title}
                   </h3>
-                  <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#8E8E93]">
+                  <p className="mt-1.5 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#8E8E93]">
                     {project.tagline}
                   </p>
                 </div>
@@ -496,119 +627,253 @@ export default function ProjectsSection() {
       </div>
 
       {/* Bottom Stage Scroll Hint */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93] sm:px-10">
-        <span>SCROLL TO ORBIT DOORS</span>
-        <span>CLICK ANY CHAMBER TO INSPECT</span>
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93] sm:px-10">
+        <span>SCROLL TO ORBIT PORTALS</span>
+        <span>CLICK CHAMBER TO WARP IN</span>
       </div>
 
-      {/* Cinematic Zoom-Through Case-Study Modal */}
+      {/* Full-Screen Exhibition Chamber View (Techkriti-Style Warp Portal) */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-[9500] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          className={`fixed inset-0 z-[9500] overflow-y-auto bg-[#050507] text-[#F4F4F5] ${
+            isExitingChamber ? 'warp-chamber-out' : 'warp-chamber-in'
+          }`}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="case-modal-title"
-          onClick={closeModal}
+          aria-labelledby="chamber-title"
         >
+          {/* Expanding Geometric Arch Rings + Runway Light Streak on Entry */}
           <div
-            className="modal-zoom-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#FF2A2A]/35 bg-[#0D0D12] p-6 text-[#F4F4F5] shadow-[0_25px_75px_rgba(0,0,0,0.92),0_0_45px_rgba(255,42,42,0.18)] sm:p-8"
-            onClick={(e) => e.stopPropagation()}
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
           >
-            <button
-              type="button"
-              onClick={closeModal}
-              data-cursor="OPEN"
-              aria-label="Close case study"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.06] text-[#F4F4F5] transition-colors hover:border-[#FF2A2A] hover:bg-[#FF2A2A]/20"
-            >
-              ✕
-            </button>
+            <div
+              className="warp-ring h-[420px] w-[300px] rounded-t-full border-2"
+              style={{ borderColor: selectedProject.accent }}
+            />
+            <div
+              className="warp-streak absolute h-[2px] w-full"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${selectedProject.accent}, #FFFFFF, ${selectedProject.accent}, transparent)`,
+                boxShadow: `0 0 30px ${selectedProject.accentGlow}`,
+              }}
+            />
+          </div>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2.5 pr-10 font-mono text-[11px] uppercase tracking-[0.16em]">
-              <span className="font-bold text-[#FF2A2A]">DOOR {selectedProject.number}</span>
-              <span className="rounded-full border border-white/[0.12] px-2.5 py-0.5 text-[#8E8E93]">
-                {selectedProject.category}
-              </span>
-              <span className="rounded-full border border-white/[0.12] px-2.5 py-0.5 text-[#8E8E93]">
-                {selectedProject.year}
-              </span>
-            </div>
+          {/* Dark Metallic Grid + Circuit-Trace Background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 opacity-20"
+            style={{
+              backgroundImage: `
+                linear-gradient(to right, ${selectedProject.accentSoft} 1px, transparent 1px),
+                linear-gradient(to bottom, ${selectedProject.accentSoft} 1px, transparent 1px)
+              `,
+              backgroundSize: '64px 64px',
+            }}
+          />
 
-            <h3
-              id="case-modal-title"
-              className="font-poster text-4xl uppercase tracking-wide text-white sm:text-5xl"
-            >
-              {selectedProject.title}
-            </h3>
+          {/* Ambient Chamber Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed left-1/2 top-0 z-0 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-[150px]"
+            style={{ backgroundColor: selectedProject.accentSoft }}
+          />
 
-            <p className="mt-1 font-editorial text-xl italic text-[#F4F4F5]/80">
-              {selectedProject.tagline}
-            </p>
-
-            <div className="mt-3 inline-block rounded-md border border-[#FF2A2A]/30 bg-[#FF2A2A]/10 px-3 py-1 font-mono text-xs text-red-200">
-              {selectedProject.badge}
-            </div>
-
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/[0.08] bg-[#111115] p-4">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FF2A2A]">
-                  // PROBLEM
-                </p>
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">{selectedProject.problem}</p>
-              </div>
-              <div className="rounded-xl border border-white/[0.08] bg-[#111115] p-4">
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFE600]">
-                  // SOLUTION
-                </p>
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">{selectedProject.solution}</p>
-              </div>
-            </div>
-
-            <h4 className="mb-3 mt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#FF2A2A]">
-              // Architecture &amp; Impact
-            </h4>
-            <ul className="mb-6 space-y-2">
-              {selectedProject.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-[#D4D4D8]">
-                  <span className="mt-0.5 font-mono text-xs font-bold text-[#FF2A2A]">&gt;</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[#FF2A2A]">
-              // Tech Stack
-            </h4>
-            <div className="mb-7 flex flex-wrap gap-2">
-              {selectedProject.techStack.map((tech) => (
+          {/* Chamber Content */}
+          <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-6 py-8 sm:px-10 md:py-12">
+            {/* Top Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em]">
                 <span
-                  key={tech}
-                  className="rounded-md border border-white/[0.12] bg-white/[0.05] px-3 py-1 font-mono text-xs text-[#E4E4E7]"
-                >
-                  {tech}
+                  className="h-2 w-2 rounded-full"
+                  style={{
+                    backgroundColor: selectedProject.accent,
+                    boxShadow: `0 0 12px ${selectedProject.accent}`,
+                  }}
+                />
+                <span className="text-[#8E8E93]">
+                  // CHAPTER {selectedProject.number} • ARCHIVE {selectedProject.year}
                 </span>
-              ))}
+              </div>
+
+              <button
+                type="button"
+                data-cursor="OPEN"
+                onClick={closeChamber}
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#111115] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F4F4F5] transition-all hover:border-white hover:bg-white hover:text-black"
+              >
+                ← EXIT CHAMBER
+              </button>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t border-white/[0.08] pt-5">
-              <a
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF2A2A] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(255,42,42,0.4)]"
+            {/* Main Chamber Title + Split Layout */}
+            <div className="my-auto py-10">
+              <span
+                className="font-hud text-xs font-bold uppercase tracking-[0.26em]"
+                style={{ color: selectedProject.accent }}
               >
-                GitHub Repo ↗
-              </a>
-              <a
-                href={selectedProject.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.15] bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#F4F4F5] transition-colors hover:bg-white/[0.12]"
+                {selectedProject.category} // {selectedProject.sign}
+              </span>
+
+              <h3
+                id="chamber-title"
+                className="mt-3 font-arch font-bold uppercase leading-[1.04] tracking-[0.04em] text-white"
+                style={{
+                  fontSize: 'clamp(2rem, 5vw, 4.5rem)',
+                  textShadow: `0 0 40px ${selectedProject.accentSoft}`,
+                }}
               >
-                Live / Demo ↗
-              </a>
+                {selectedProject.title}
+              </h3>
+
+              <p className="mt-3 font-editorial text-2xl italic text-[#F4F4F5]/85 sm:text-3xl">
+                {selectedProject.tagline}
+              </p>
+
+              {/* Two-Column Exhibition Layout */}
+              <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+                {/* Left Framed Media / Telemetry Showcase */}
+                <div className="lg:col-span-5">
+                  <div
+                    className="relative overflow-hidden rounded-2xl border bg-[#0B0B10]/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                    style={{ borderColor: selectedProject.accentSoft }}
+                  >
+                    <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+                      <span>CHAMBER TELEMETRY</span>
+                      <span style={{ color: selectedProject.accent }}>ACTIVE // 2026</span>
+                    </div>
+
+                    {/* Architectural Portal Wireframe Visual */}
+                    <div
+                      className="relative flex h-56 flex-col items-center justify-center overflow-hidden rounded-xl border border-white/[0.08]"
+                      style={{ background: selectedProject.chamberGradient }}
+                    >
+                      <div
+                        className="h-36 w-28 rounded-t-full border-2 opacity-75"
+                        style={{
+                          borderColor: selectedProject.accent,
+                          boxShadow: `0 0 30px ${selectedProject.accentSoft}`,
+                        }}
+                      />
+                      <span className="mt-3 font-hud text-xs font-bold tracking-[0.28em] text-white">
+                        {selectedProject.chapter}
+                      </span>
+                    </div>
+
+                    {/* Key Hardware/System Specs */}
+                    <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-5">
+                      {selectedProject.specs.map((spec) => (
+                        <div key={spec.label}>
+                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E8E93]">
+                            {spec.label}
+                          </p>
+                          <p className="mt-1 font-hud text-xs font-bold text-[#F4F4F5]">
+                            {spec.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Problem / Solution, Achievements, Stack & Actions */}
+                <div className="flex flex-col justify-between lg:col-span-7">
+                  <div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-xl border border-white/[0.08] bg-[#111115]/90 p-5">
+                        <p
+                          className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                          style={{ color: selectedProject.accent }}
+                        >
+                          // PROBLEM
+                        </p>
+                        <p className="font-sans text-sm leading-relaxed text-[#A1A1AA]">
+                          {selectedProject.problem}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-white/[0.08] bg-[#111115]/90 p-5">
+                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFE600]">
+                          // SOLUTION
+                        </p>
+                        <p className="font-sans text-sm leading-relaxed text-[#A1A1AA]">
+                          {selectedProject.solution}
+                        </p>
+                      </div>
+                    </div>
+
+                    <h4
+                      className="mb-3 mt-7 font-mono text-xs uppercase tracking-[0.22em]"
+                      style={{ color: selectedProject.accent }}
+                    >
+                      // ARCHITECTURE &amp; RECOGNITION
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {selectedProject.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-sm text-[#E4E4E7]">
+                          <span
+                            className="mt-0.5 font-mono text-xs font-bold"
+                            style={{ color: selectedProject.accent }}
+                          >
+                            &gt;
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <h4
+                      className="mb-3 mt-7 font-mono text-xs uppercase tracking-[0.22em]"
+                      style={{ color: selectedProject.accent }}
+                    >
+                      // TECH STACK
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-white/[0.12] bg-white/[0.05] px-3 py-1.5 font-mono text-xs text-[#F4F4F5]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Magnetic Action Buttons */}
+                  <div className="mt-8 flex flex-wrap gap-4 border-t border-white/[0.08] pt-6">
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="OPEN"
+                      className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
+                      style={{
+                        backgroundColor: selectedProject.accent,
+                        boxShadow: `0 0 28px ${selectedProject.accentSoft}`,
+                      }}
+                    >
+                      GitHub Repo ↗
+                    </a>
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="OPEN"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-[#111115] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F4F4F5] transition-colors hover:border-white hover:bg-white/[0.1]"
+                    >
+                      Live / Demo ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Chamber Footer */}
+            <div className="flex items-center justify-between border-t border-white/[0.08] pt-5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8E93]">
+              <span>AKSHAY SHARMA // EXHIBITION HALL</span>
+              <span>PRESS ESC TO EXIT</span>
             </div>
           </div>
         </div>

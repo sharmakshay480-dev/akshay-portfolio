@@ -13,6 +13,8 @@ export default {
         caution: '#FFE600',
       },
       fontFamily: {
+        arch: ['Syncopate', 'sans-serif'],
+        hud: ['Orbitron', 'sans-serif'],
         poster: ['Anton', 'sans-serif'],
         editorial: ['Instrument Serif', 'serif'],
         display: ['Syne', 'sans-serif'],
