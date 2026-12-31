@@ -240,9 +240,11 @@ export default function ProjectsSection() {
       const waveY = Math.sin(norm * Math.PI * 0.65) * 26 + Math.abs(norm) * 16;
       const scale = 1.04 - Math.min(0.22, Math.abs(norm) * 0.14);
       const opacity = 1 - Math.min(0.45, Math.abs(norm) * 0.28);
+      const blurPx = Math.max(0, (Math.abs(norm) - 0.35) * 3.5);
 
       el.style.transform = `perspective(1400px) translate3d(0, ${waveY.toFixed(1)}px, ${translateZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       el.style.opacity = opacity.toFixed(2);
+      el.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
     });
 
     setActiveIndex(closestIdx);

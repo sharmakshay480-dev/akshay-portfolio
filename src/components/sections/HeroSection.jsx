@@ -62,10 +62,10 @@ export default function HeroSection({ revealed = true }) {
         .to(
           stageFadeRef.current,
           {
-            scale: 1.25,
-            rotateY: -18,
-            rotateX: 12,
-            z: 160,
+            scale: 1.22,
+            rotateY: -12,
+            rotateX: 8,
+            z: 140,
             opacity: 0,
             ease: 'power1.in',
           },

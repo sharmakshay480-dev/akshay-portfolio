@@ -1,181 +1,155 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DOSSIERS = [
+const SECRET_PROJECTS = [
   {
-    id: 'bennett-win',
-    code: 'VAULT-01 // IDEATHON',
-    title: 'Bennett University Ideathon',
-    badge: 'WINNER',
-    summary: 'Applied AI & hardware-software system architecture.',
-    specs: ['TRACK: AI + IoT', 'STATUS: 1ST PODIUM', 'YEAR: 2025'],
+    id: 'raksha-proto',
+    code: 'LAB-01 // AUTOMOTIVE AI',
+    title: 'Raksha Plus Prototype',
+    badge: '2ND / ~50K IDEAS',
+    summary:
+      'Early bench rig combining Raspberry Pi 4B EAR drowsiness vision with ESP-NOW V2V dense-fog beacons.',
+    specs: ['Raspberry Pi 4B', 'ESP32 V2V', 'OpenCV EAR', 'GPS + Telegram SOS'],
     notes:
-      'Designed and pitched a real-time embedded AI solution under strict sprint constraints, winning top honors.',
+      'Tested in simulated zero-visibility fog conditions; validated at AIC IIT Delhi Sonipat for real-time driver fatigue alerts and multi-hop V2V warning latency under 25ms.',
   },
   {
-    id: 'gvm-win',
-    code: 'VAULT-02 // SPRINT',
-    title: 'GVM College Hackathon',
-    badge: 'WINNER',
-    summary: '24-hour rapid full-stack + IoT telemetry prototype.',
-    specs: ['SPRINT: 24 HOURS', 'STATUS: 1ST PODIUM', 'YEAR: 2025'],
+    id: 'retail-trolley',
+    code: 'LAB-02 // EDGE VISION',
+    title: 'Smart Retail Trolley',
+    badge: 'CHECKOUT LAB',
+    summary:
+      'Overhead camera SKU recognition paired with HX711 load-cell verification and indoor aisle routing.',
+    specs: ['YOLOv8 Edge', 'HX711 Load Cell', 'WebSockets', 'Indoor Nav'],
     notes:
-      'Built an end-to-end hardware-to-cloud dashboard delivering live sensor alerts and low-latency monitoring.',
-  },
-  {
-    id: 'codeword-2',
-    code: 'VAULT-03 // ARENA',
-    title: 'CodeWord 2.0',
-    badge: 'TOP 7',
-    summary: 'Product execution and rapid engineering sprint.',
-    specs: ['RANK: TOP 7', 'FOCUS: FULL-STACK', 'YEAR: 2025'],
-    notes:
-      'Ranked among the top 7 teams out of dozens of competing engineering squads for speed and technical depth.',
-  },
-  {
-    id: 'codex-3',
-    code: 'VAULT-04 // ARENA',
-    title: 'CodeX 3.0',
-    badge: 'TOP 10',
-    summary: 'Competitive algorithmic & product build.',
-    specs: ['RANK: TOP 10', 'FOCUS: SYSTEMS', 'YEAR: 2025'],
-    notes:
-      'Placed in the top 10 for resilient architecture, clean UX, and live demo execution.',
+      'Eliminates supermarket billing queues by cross-checking camera detections against basket weight deltas and pushing live UPI totals to the handle display.',
   },
   {
     id: 'esp32-rover',
-    code: 'VAULT-05 // HARDWARE',
+    code: 'LAB-03 // ROBOTICS',
     title: 'ESP32 Autonomous Rover',
-    badge: 'R&D BUILD',
-    summary: 'L298N, FlySky 6-Ch RC & IR obstacle avoidance.',
-    specs: ['MCU: ESP32', 'DRIVE: L298N PWM', 'RC: FLYSKY + IR'],
+    badge: 'DUAL-MODE',
+    summary:
+      'Rugged L298N differential-drive chassis with 6-channel FlySky RC override and IR obstacle evasion.',
+    specs: ['ESP32', 'L298N H-Bridge', 'FlySky FS-i6', 'IR Sensor Array'],
     notes:
-      'Dual-mode robotic testbed switching seamlessly between manual RF piloting and autonomous IR evasion.',
+      'Uses hardware interrupt pulse-width reading to switch seamlessly between manual RF piloting and autonomous obstacle-avoidance routines.',
+  },
+  {
+    id: 'hackathon-builds',
+    code: 'LAB-04 // SPRINT ARCHIVE',
+    title: 'Hackathon Builds',
+    badge: 'MULTI-WINNER',
+    summary:
+      'Rapid 24-hour hardware-to-cloud prototypes built across Bennett University, GVM College, CodeWord 2.0 & CodeX 3.0.',
+    specs: ['Bennett Winner', 'GVM Winner', 'CodeWord Top 7', 'CodeX Top 10'],
+    notes:
+      'A collection of rapid-fire builds shipping working IoT telemetry, voice-first agri-tech UIs, and full-stack dashboards under 24-hour deadlines.',
   },
 ];
 
-const TAPE_TEXT =
-  'TOP SECRET // CLASSIFIED LAB VAULT // TOP SECRET // CLASSIFIED LAB VAULT // TOP SECRET // ';
+function OrbitalCard({ project, isFront, onSelect }) {
+  const glareRef = useRef(null);
 
-function MatrixRainCanvas({ active }) {
-  const canvasRef = useRef(null);
+  const handleMouseMove = (e) => {
+    const glare = glareRef.current;
+    if (!glare) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    glare.style.opacity = '1';
+    glare.style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,255,255,0.2) 0%, rgba(255,42,42,0.08) 38%, transparent 72%)`;
+  };
 
-  useEffect(() => {
-    if (!active) return undefined;
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return undefined;
-
-    const chars =
-      'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01011001';
-    const fontSize = 15;
-    let columns = 0;
-    let drops = [];
-    let rafId = null;
-    let lastTime = 0;
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      canvas.width = parent.clientWidth;
-      canvas.height = parent.clientHeight;
-      columns = Math.ceil(canvas.width / fontSize);
-      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -30));
-    };
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    const draw = (timestamp) => {
-      if (timestamp - lastTime > 42) {
-        lastTime = timestamp;
-        ctx.fillStyle = 'rgba(5, 5, 7, 0.14)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
-
-        for (let i = 0; i < drops.length; i += 1) {
-          const text = chars[Math.floor(Math.random() * chars.length)];
-          const x = i * fontSize;
-          const y = drops[i] * fontSize;
-
-          ctx.fillStyle = drops[i] % 7 === 0 ? '#B7FFCA' : '#00FF41';
-          ctx.fillText(text, x, y);
-
-          if (y > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
-          drops[i] += 1;
-        }
-      }
-      rafId = requestAnimationFrame(draw);
-    };
-
-    rafId = requestAnimationFrame(draw);
-
-    return () => {
-      window.removeEventListener('resize', resize);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [active]);
-
-  if (!active) return null;
+  const handleMouseLeave = () => {
+    if (glareRef.current) glareRef.current.style.opacity = '0';
+  };
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <canvas ref={canvasRef} className="h-full w-full opacity-60" />
+    <button
+      type="button"
+      data-cursor="OPEN"
+      onClick={onSelect}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`group relative flex h-[320px] w-[280px] flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-500 sm:h-[340px] sm:w-[320px] ${
+        isFront
+          ? 'border-[#FF2A2A]/70 bg-[#100D12]/95 shadow-[0_28px_70px_rgba(0,0,0,0.92),0_0_45px_rgba(255,42,42,0.22)]'
+          : 'border-white/[0.1] bg-[#0B0B10]/80 opacity-70 hover:opacity-95'
+      }`}
+    >
+      {/* Glossy Glare Sweep */}
       <div
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px)',
-        }}
+        ref={glareRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-200"
       />
-    </div>
+
+      {/* Crimson Rim Highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF2A2A]/70 to-transparent"
+      />
+
+      <div className="relative z-10">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#FF2A2A]">
+            {project.code}
+          </span>
+          <span className="rounded border border-[#FF2A2A]/35 bg-[#FF2A2A]/12 px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-red-200">
+            {project.badge}
+          </span>
+        </div>
+
+        <h3 className="font-arch text-lg font-bold uppercase leading-snug tracking-[0.04em] text-white sm:text-xl">
+          {project.title}
+        </h3>
+
+        <p className="mt-3 font-sans text-sm leading-relaxed text-[#A1A1AA]">
+          {project.summary}
+        </p>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
+        <span>{isFront ? 'CLICK TO EXPAND' : 'ROTATE TO FRONT'}</span>
+        <span className="text-[#FF2A2A]">INSPECT →</span>
+      </div>
+    </button>
   );
 }
 
 export default function LabSection() {
   const sectionRef = useRef(null);
-  const cylinderRef = useRef(null);
-  const [matrixMode, setMatrixMode] = useState(false);
-  const [unlockedId, setUnlockedId] = useState(null);
-  const [activeCylinderIdx, setActiveCylinderIdx] = useState(0);
-
-  const angleStep = 38;
-  const radius = 295;
+  const stageRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedProject, setExpandedProject] = useState(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const cylinder = cylinderRef.current;
-    if (!section || !cylinder) return undefined;
-
-    const totalRotation = (DOSSIERS.length - 1) * angleStep;
+    const stage = stageRef.current;
+    if (!section || !stage) return undefined;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        cylinder,
-        { rotateX: 0 },
+        stage,
+        { scale: 0.86, rotateY: -10, rotateX: 8, z: -220, opacity: 0.2 },
         {
-          rotateX: totalRotation,
-          ease: 'none',
+          scale: 1,
+          rotateY: 0,
+          rotateX: 0,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top top',
-            end: '+=1900',
-            pin: true,
+            start: 'top 92%',
+            end: 'top 25%',
             scrub: 1.2,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              const idx = Math.round(self.progress * (DOSSIERS.length - 1));
-              setActiveCylinderIdx(idx);
-            },
           },
         }
       );
@@ -184,239 +158,158 @@ export default function LabSection() {
     return () => ctx.revert();
   }, []);
 
-  const accentColor = matrixMode ? '#00FF41' : '#FFE600';
+  const angleStep = 360 / SECRET_PROJECTS.length;
+  const radius = 330;
+
+  const handleCardSelect = (idx, project) => {
+    if (idx === activeIndex) {
+      setExpandedProject(project);
+    } else {
+      setActiveIndex(idx);
+    }
+  };
 
   return (
     <section
       id="lab"
       ref={sectionRef}
       aria-labelledby="lab-heading"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] px-6 py-20 text-[#F4F4F5] sm:px-10"
+      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
+      style={{ perspective: '1800px' }}
     >
-      <style>{`
-        @keyframes cautionScrollLeft {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes cautionScrollRight {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0%); }
-        }
-        .tape-track-left {
-          animation: cautionScrollLeft 24s linear infinite;
-        }
-        .tape-track-right {
-          animation: cautionScrollRight 28s linear infinite;
-        }
-      `}</style>
-
-      {/* Live Matrix Rain Canvas */}
-      <MatrixRainCanvas active={matrixMode} />
-
-      {/* Vault Spotlight Radar / Perspective Grid Floor */}
+      {/* Volumetric Crimson Rim Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-64 opacity-40"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse at 50% 100%, ${matrixMode ? 'rgba(0,255,65,0.22)' : 'rgba(255,230,0,0.16)'} 0%, transparent 70%),
-            linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)
-          `,
-          backgroundSize: '100% 100%, 44px 44px, 44px 44px',
-          maskImage: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%)',
-        }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.1] blur-[150px]"
       />
 
-      {/* Caution Tape Bands */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-        <div
-          className="absolute left-[-5%] top-6 w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
-          style={{ opacity: matrixMode ? 0.16 : 0.28 }}
-        >
-          <div className="tape-track-left flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
-            <span>{TAPE_TEXT}</span>
-            <span>{TAPE_TEXT}</span>
-          </div>
-        </div>
-
-        <div
-          className="absolute bottom-6 left-[-5%] w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
-          style={{ opacity: matrixMode ? 0.16 : 0.24 }}
-        >
-          <div className="tape-track-right flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
-            <span>{TAPE_TEXT}</span>
-            <span>{TAPE_TEXT}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Header + Matrix Mode Toggle */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-4 pt-6">
-        <div>
-          <span
-            className={`font-mono text-[11px] font-bold uppercase tracking-[0.24em] ${
-              matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
-            }`}
-          >
-            // CLASSIFIED VAULT • 3D CYLINDER
-          </span>
-
-          <h2
-            id="lab-heading"
-            className="mt-2 font-poster text-4xl uppercase leading-[0.9] tracking-[0.02em] text-white sm:text-5xl md:text-6xl"
-          >
-            <KineticText>My</KineticText>{' '}
-            <span className="font-editorial font-normal lowercase italic text-[#FFE600]">
-              <KineticText liquid>secret</KineticText>
-            </span>{' '}
-            <KineticText>projects.</KineticText>
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <span className="hidden font-hud text-xs font-bold tracking-[0.2em] text-[#8E8E93] sm:inline">
-            0{activeCylinderIdx + 1} / 0{DOSSIERS.length}
-          </span>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={matrixMode}
-            data-cursor="OPEN"
-            onClick={() => setMatrixMode((prev) => !prev)}
-            className={`inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
-              matrixMode
-                ? 'border-[#00FF41]/70 bg-[#00FF41]/15 text-[#00FF41] shadow-[0_0_28px_rgba(0,255,65,0.28)]'
-                : 'border-[#FFE600]/40 bg-[#111115]/90 text-[#FFE600] hover:border-[#FFE600]'
-            }`}
-          >
-            <span
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                matrixMode
-                  ? 'bg-[#00FF41] shadow-[0_0_10px_#00FF41]'
-                  : 'bg-[#FFE600] shadow-[0_0_8px_#FFE600]'
-              }`}
-            />
-            <span>MATRIX MODE: {matrixMode ? 'ON' : 'OFF'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 3D Cylindrical Drum / Wheel Carousel */}
       <div
-        className="relative z-20 mx-auto my-auto flex h-[380px] w-full max-w-2xl items-center justify-center sm:h-[420px]"
-        style={{ perspective: '1400px' }}
+        ref={stageRef}
+        className="relative z-10 mx-auto max-w-6xl will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
       >
-        <div
-          ref={cylinderRef}
-          className="relative h-[250px] w-full will-change-transform sm:h-[270px]"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {DOSSIERS.map((dossier, idx) => {
-            const isActive = idx === activeCylinderIdx;
-            const isUnlocked = unlockedId === dossier.id;
-            const cardAngle = -idx * angleStep;
+        {/* Header */}
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FF2A2A]">
+              // SECRET PROJECTS • 3D ORBITAL STAGE
+            </span>
+            <h2
+              id="lab-heading"
+              className="mt-2 font-arch text-2xl font-bold uppercase tracking-[0.04em] text-white sm:text-4xl md:text-5xl"
+            >
+              <KineticText>My Secret</KineticText>{' '}
+              <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
+                <KineticText liquid>Projects.</KineticText>
+              </span>
+            </h2>
+          </div>
 
-            return (
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              data-cursor="OPEN"
+              onClick={() =>
+                setActiveIndex((prev) => (prev - 1 + SECRET_PROJECTS.length) % SECRET_PROJECTS.length)
+              }
+              aria-label="Previous secret project"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111115] font-mono text-sm text-[#F4F4F5] transition-colors hover:border-[#FF2A2A]"
+            >
+              ←
+            </button>
+            <span className="font-hud text-xs font-bold tracking-[0.2em] text-[#8E8E93]">
+              0{activeIndex + 1} / 0{SECRET_PROJECTS.length}
+            </span>
+            <button
+              type="button"
+              data-cursor="OPEN"
+              onClick={() => setActiveIndex((prev) => (prev + 1) % SECRET_PROJECTS.length)}
+              aria-label="Next secret project"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111115] font-mono text-sm text-[#F4F4F5] transition-colors hover:border-[#FF2A2A]"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        {/* 3D Cylindrical Ring / Orbital Stage */}
+        <div
+          className="relative mx-auto flex h-[380px] w-full items-center justify-center sm:h-[420px]"
+          style={{ perspective: '1600px' }}
+        >
+          <div
+            className="relative flex h-[340px] w-[320px] items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              transformStyle: 'preserve-3d',
+              transform: `rotateY(${-activeIndex * angleStep}deg)`,
+            }}
+          >
+            {SECRET_PROJECTS.map((project, idx) => (
               <div
-                key={dossier.id}
+                key={project.id}
                 className="absolute inset-0 flex items-center justify-center"
                 style={{
-                  transform: `rotateX(${cardAngle}deg) translateZ(${radius}px)`,
+                  transform: `rotateY(${idx * angleStep}deg) translateZ(${radius}px)`,
                   backfaceVisibility: 'hidden',
                 }}
               >
+                <OrbitalCard
+                  project={project}
+                  isFront={idx === activeIndex}
+                  onSelect={() => handleCardSelect(idx, project)}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Distraction-Free Expanded Showcase View */}
+        <AnimatePresence>
+          {expandedProject && (
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#FF2A2A]/40 bg-[#0D0D12]/95 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-8"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF2A2A]">
+                    {expandedProject.code} // {expandedProject.badge}
+                  </span>
+                  <h3 className="mt-2 font-arch text-xl font-bold uppercase tracking-[0.04em] text-white sm:text-2xl">
+                    {expandedProject.title}
+                  </h3>
+                </div>
+
                 <button
                   type="button"
                   data-cursor="OPEN"
-                  aria-expanded={isUnlocked}
-                  onClick={() =>
-                    setUnlockedId((prev) => (prev === dossier.id ? null : dossier.id))
-                  }
-                  className={`flex h-full w-full max-w-xl flex-col justify-between rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-300 sm:p-7 ${
-                    matrixMode
-                      ? 'border-[#00FF41]/55 bg-[#061108]/92 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
-                      : isActive
-                        ? 'border-[#FFE600]/75 bg-[#101016]/95 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(255,230,0,0.16)]'
-                        : 'border-white/[0.1] bg-[#0B0B10]/85 opacity-75'
-                  }`}
+                  onClick={() => setExpandedProject(null)}
+                  className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4F4F5] hover:border-[#FF2A2A]"
                 >
-                  <div>
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <span
-                        className="font-mono text-[10px] font-semibold tracking-[0.18em]"
-                        style={{ color: accentColor }}
-                      >
-                        {dossier.code}
-                      </span>
-                      <span
-                        className="rounded px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em]"
-                        style={{
-                          color: accentColor,
-                          backgroundColor: matrixMode
-                            ? 'rgba(0,255,65,0.12)'
-                            : 'rgba(255,230,0,0.12)',
-                          border: `1px solid ${
-                            matrixMode ? 'rgba(0,255,65,0.35)' : 'rgba(255,230,0,0.32)'
-                          }`,
-                        }}
-                      >
-                        {dossier.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="font-arch text-lg font-bold uppercase leading-snug tracking-[0.04em] text-white sm:text-xl">
-                      {dossier.title}
-                    </h3>
-
-                    {!isUnlocked ? (
-                      <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#A1A1AA]">
-                        {dossier.summary}
-                      </p>
-                    ) : (
-                      <div className="mt-2.5 space-y-2">
-                        <p
-                          className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
-                          style={{ color: accentColor }}
-                        >
-                          [ACCESS GRANTED // DECRYPTED]
-                        </p>
-                        <p className="font-sans text-xs leading-relaxed text-[#E4E4E7] sm:text-sm">
-                          {dossier.notes}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {dossier.specs.map((spec) => (
-                            <span
-                              key={spec}
-                              className="rounded border border-white/15 bg-black/45 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#D4D4D8]"
-                            >
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
-                    <span>{isUnlocked ? 'CLICK TO LOCK' : 'CLICK TO DECRYPT'}</span>
-                    <span style={{ color: accentColor }}>
-                      {isUnlocked ? 'UNLOCKED' : 'ENCRYPTED →'}
-                    </span>
-                  </div>
+                  CLOSE ✕
                 </button>
               </div>
-            );
-          })}
-        </div>
-      </div>
 
-      {/* Bottom Hint */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between pb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
-        <span>SCROLL TO ROTATE 3D CYLINDER</span>
-        <span>CLICK DOSSIER TO UNLOCK</span>
+              <p className="mt-4 font-sans text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
+                {expandedProject.notes}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {expandedProject.specs.map((spec) => (
+                  <span
+                    key={spec}
+                    className="rounded-md border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-xs text-[#E4E4E7]"
+                  >
+                    {spec}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

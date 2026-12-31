@@ -1,6 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const TIMELINE_MILESTONES = [
   {
@@ -53,6 +57,8 @@ const SKILLS = [
 ];
 
 export default function AboutSection() {
+  const sectionRef = useRef(null);
+  const stageRef = useRef(null);
   const timelineRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -60,13 +66,48 @@ export default function AboutSection() {
   });
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        stage,
+        { scale: 0.9, rotateY: 10, rotateX: -6, z: -180, opacity: 0.25 },
+        {
+          scale: 1,
+          rotateY: 0,
+          rotateX: 0,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 92%',
+            end: 'top 25%',
+            scrub: 1.2,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="about"
+      ref={sectionRef}
       aria-labelledby="about-heading"
       className="relative bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
+      style={{ perspective: '1800px' }}
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+      <div
+        ref={stageRef}
+        className="mx-auto grid max-w-6xl grid-cols-1 gap-16 will-change-transform lg:grid-cols-12 lg:gap-12"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
         {/* Left Sticky Editorial Column */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">

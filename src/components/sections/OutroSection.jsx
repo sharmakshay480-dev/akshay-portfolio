@@ -1,14 +1,48 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '../layout/SmoothScroll';
 import { portfolioData } from '../../data/portfolioData';
 import KineticText from '../ui/KineticText';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function OutroSection() {
+  const footerRef = useRef(null);
+  const stageRef = useRef(null);
   const talkBtnRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
   const [talkPressed, setTalkPressed] = useState(false);
   const lenis = useLenis();
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    const stage = stageRef.current;
+    if (!footer || !stage) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        stage,
+        { scale: 0.9, rotateX: 8, z: -200, opacity: 0.25 },
+        {
+          scale: 1,
+          rotateX: 0,
+          z: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top 95%',
+            end: 'top 30%',
+            scrub: 1.2,
+          },
+        }
+      );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const emailUrl =
     portfolioData.socials.find((s) => s.id === 'email')?.url ||
@@ -46,10 +80,16 @@ export default function OutroSection() {
   return (
     <footer
       id="contact"
+      ref={footerRef}
       aria-labelledby="outro-heading"
       className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-6 pb-10 pt-24 text-[#F4F4F5] sm:px-10 md:pt-32"
+      style={{ perspective: '1800px' }}
     >
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div
+        ref={stageRef}
+        className="relative z-10 mx-auto max-w-6xl will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
         {/* Spider-Noir Split Editorial Finale */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left / Background: Giant Red Vertical Accent Block + Monochrome /me-outro.png */}

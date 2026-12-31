@@ -5,7 +5,7 @@ import NoiseOverlay from './components/layout/NoiseOverlay';
 import SpatialRoom from './components/ui/SpatialRoom';
 import Navbar from './components/layout/Navbar';
 import StageLoader from './components/ui/StageLoader';
-import FluffyPet from './components/ui/FluffyPet';
+import MascotBot from './components/ui/MascotBot';
 import ClickBurst from './components/ui/ClickBurst';
 import IntroOverlay from './components/sections/IntroOverlay';
 import HeroSection from './components/sections/HeroSection';
@@ -44,7 +44,7 @@ export default function App() {
         </main>
 
         <OutroSection />
-        <FluffyPet />
+        <MascotBot />
       </div>
     </SmoothScroll>
   );

@@ -6,11 +6,22 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DEPTH_RINGS = [-120, -320, -540, -760];
 
+const DUST_PARTICLES = [
+  { x: '14%', y: '22%', size: 2.5, z: 75, color: '#FF2A2A', opacity: 0.4 },
+  { x: '82%', y: '26%', size: 2, z: 120, color: '#FFFFFF', opacity: 0.3 },
+  { x: '24%', y: '70%', size: 2.5, z: 95, color: '#FFFFFF', opacity: 0.25 },
+  { x: '76%', y: '66%', size: 3, z: 65, color: '#FF2A2A', opacity: 0.35 },
+  { x: '46%', y: '16%', size: 2, z: 145, color: '#FFFFFF', opacity: 0.3 },
+  { x: '88%', y: '80%', size: 2, z: 85, color: '#FFFFFF', opacity: 0.25 },
+  { x: '10%', y: '54%', size: 2, z: 130, color: '#FF2A2A', opacity: 0.3 },
+  { x: '60%', y: '84%', size: 2.5, z: 100, color: '#FFFFFF', opacity: 0.28 },
+];
+
 export default function SpatialRoom() {
   const cameraSwayRef = useRef(null);
   const corridorRef = useRef(null);
 
-  // Cursor-linked 3D camera sway
+  // Cursor-driven & gyroscope 3D room parallax tilt
   useEffect(() => {
     const target = { rx: 0, ry: 0 };
     const current = { rx: 0, ry: 0 };
@@ -21,14 +32,14 @@ export default function SpatialRoom() {
     const onMouseMove = (e) => {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      target.ry = clamp(nx * 3.2, -3.2, 3.2);
-      target.rx = clamp(-ny * 2.6, -2.6, 2.6);
+      target.ry = clamp(nx * 3, -3, 3);
+      target.rx = clamp(-ny * 2.5, -2.5, 2.5);
     };
 
     const onDeviceOrientation = (e) => {
       if (e.beta === null || e.gamma === null) return;
       target.ry = clamp((e.gamma / 45) * 3, -3, 3);
-      target.rx = clamp(((e.beta - 45) / 45) * 3, -3, 3);
+      target.rx = clamp(((e.beta - 45) / 45) * 2.5, -2.5, 2.5);
     };
 
     const tick = () => {
@@ -53,7 +64,7 @@ export default function SpatialRoom() {
     };
   }, []);
 
-  // Link room depth to overall page scroll progress
+  // Scroll-linked corridor depth pull
   useEffect(() => {
     const corridor = corridorRef.current;
     if (!corridor) return undefined;
@@ -82,7 +93,7 @@ export default function SpatialRoom() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
-      style={{ perspective: '1000px' }}
+      style={{ perspective: '1800px' }}
     >
       <div
         ref={cameraSwayRef}
@@ -94,14 +105,32 @@ export default function SpatialRoom() {
           className="relative h-full w-full will-change-transform"
           style={{ transformStyle: 'preserve-3d' }}
         >
+          {/* Soft Volumetric Spotlight Shafts */}
+          <div
+            className="absolute -left-[10%] -top-[20%] h-[135vh] w-[48vw] origin-top-left -rotate-[22deg] opacity-30 blur-3xl"
+            style={{
+              transform: 'translateZ(-160px) rotate(-22deg)',
+              background:
+                'linear-gradient(180deg, rgba(255,42,42,0.18) 0%, rgba(255,255,255,0.04) 45%, transparent 100%)',
+            }}
+          />
+          <div
+            className="absolute -right-[10%] -top-[20%] h-[135vh] w-[42vw] origin-top-right rotate-[22deg] opacity-20 blur-3xl"
+            style={{
+              transform: 'translateZ(-220px) rotate(22deg)',
+              background:
+                'linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,42,42,0.08) 45%, transparent 100%)',
+            }}
+          />
+
           {/* Receding Grid Floor (rotateX(75deg)) */}
           <div
-            className="absolute -left-[25%] bottom-[-15%] h-[130vh] w-[150%] origin-bottom opacity-35"
+            className="absolute -left-[25%] bottom-[-15%] h-[130vh] w-[150%] origin-bottom opacity-30"
             style={{
               transform: 'rotateX(75deg) translateZ(-60px)',
               backgroundImage: `
-                linear-gradient(to right, rgba(255, 42, 42, 0.28) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px)
+                linear-gradient(to right, rgba(255, 42, 42, 0.26) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px)
               `,
               backgroundSize: '80px 80px',
               maskImage: 'radial-gradient(ellipse at 50% 35%, black 15%, transparent 72%)',
@@ -109,38 +138,18 @@ export default function SpatialRoom() {
             }}
           />
 
-          {/* Receding Ceiling (rotateX(-75deg)) */}
+          {/* Receding Ceiling */}
           <div
-            className="absolute -left-[25%] top-[-15%] h-[130vh] w-[150%] origin-top opacity-25"
+            className="absolute -left-[25%] top-[-15%] h-[130vh] w-[150%] origin-top opacity-20"
             style={{
               transform: 'rotateX(-75deg) translateZ(-60px)',
               backgroundImage: `
-                linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 42, 42, 0.22) 1px, transparent 1px)
+                linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 42, 0.2) 1px, transparent 1px)
               `,
               backgroundSize: '80px 80px',
               maskImage: 'radial-gradient(ellipse at 50% 65%, black 15%, transparent 72%)',
               WebkitMaskImage: 'radial-gradient(ellipse at 50% 65%, black 15%, transparent 72%)',
-            }}
-          />
-
-          {/* Left Side Wall */}
-          <div
-            className="absolute -top-[10%] left-0 h-[120vh] w-[60vw] origin-left opacity-25"
-            style={{
-              transform: 'rotateY(78deg) translateZ(-40px)',
-              backgroundImage:
-                'linear-gradient(to bottom, transparent 48%, rgba(255, 42, 42, 0.35) 50%, transparent 52%)',
-            }}
-          />
-
-          {/* Right Side Wall */}
-          <div
-            className="absolute -top-[10%] right-0 h-[120vh] w-[60vw] origin-right opacity-25"
-            style={{
-              transform: 'rotateY(-78deg) translateZ(-40px)',
-              backgroundImage:
-                'linear-gradient(to bottom, transparent 48%, rgba(255, 42, 42, 0.35) 50%, transparent 52%)',
             }}
           />
 
@@ -151,10 +160,26 @@ export default function SpatialRoom() {
               className="absolute left-1/2 top-1/2 h-[66vh] w-[68vw] -translate-x-1/2 -translate-y-1/2 rounded-xl border"
               style={{
                 borderColor:
-                  idx % 2 === 0 ? 'rgba(255, 42, 42, 0.14)' : 'rgba(255, 255, 255, 0.06)',
+                  idx % 2 === 0 ? 'rgba(255, 42, 42, 0.12)' : 'rgba(255, 255, 255, 0.05)',
                 transform: `translate(-50%, -50%) translateZ(${zDepth}px)`,
-                boxShadow:
-                  idx % 2 === 0 ? '0 0 36px rgba(255, 42, 42, 0.08)' : undefined,
+              }}
+            />
+          ))}
+
+          {/* Floating Dust Particles at Staggered Z-Depths */}
+          {DUST_PARTICLES.map((p, idx) => (
+            <span
+              key={idx}
+              className="absolute rounded-full"
+              style={{
+                left: p.x,
+                top: p.y,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                backgroundColor: p.color,
+                opacity: p.opacity,
+                boxShadow: `0 0 10px ${p.color}`,
+                transform: `translateZ(${p.z}px)`,
               }}
             />
           ))}
