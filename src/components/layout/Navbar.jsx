@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import PerspectiveText from '../ui/PerspectiveText';
+import KineticText from '../ui/KineticText';
 import { useLenis } from '../layout/SmoothScroll';
 
 const NAV_LINKS = [
@@ -79,7 +80,8 @@ export default function Navbar() {
           data-cursor="VIEW"
           className="font-display text-base font-extrabold tracking-[-0.03em] text-[#F4F4F5] sm:text-lg"
         >
-          AKSHAY<span className="text-[#FF2A2A]">.</span>
+          <KineticText waveHeight={-3}>AKSHAY</KineticText>
+          <span className="text-[#FF2A2A]">.</span>
         </a>
 
         {/* Center: Links */}
@@ -114,7 +116,7 @@ export default function Navbar() {
             data-cursor="OPEN"
             className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
           >
-            Let&apos;s Talk
+            <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
           </a>
         </div>
       </nav>

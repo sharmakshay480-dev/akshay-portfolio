@@ -65,9 +65,11 @@ export default function StatementSection() {
         )
         .fromTo(
           zoomGroupRef.current,
-          { scale: 1, opacity: 1 },
+          { scale: 1, z: 0, rotateX: 4, opacity: 1 },
           {
             scale: 3.5,
+            z: 220,
+            rotateX: -3,
             opacity: 0,
             ease: 'power2.in',
           },
@@ -90,7 +92,10 @@ export default function StatementSection() {
         className="pointer-events-none absolute left-1/2 top-1/3 h-[360px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.1] blur-[140px]"
       />
 
-      <div className="relative z-10 flex w-full flex-col items-center">
+      <div
+        className="relative z-10 flex w-full flex-col items-center"
+        style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
+      >
         <p
           ref={introRef}
           className="mb-6 font-mono text-xs uppercase tracking-[0.26em] text-[#8E8E93] sm:text-sm"

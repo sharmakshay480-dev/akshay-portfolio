@@ -2,17 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import KineticText from '../ui/KineticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection({ revealed = true }) {
   const sectionRef = useRef(null);
   const stageFadeRef = useRef(null);
-  const spotlightSweepRef = useRef(null);
-  const spotlightMouseRef = useRef(null);
+  const beamRef = useRef(null);
   const bgTextScrollRef = useRef(null);
   const bgTextMouseRef = useRef(null);
-  const floorReflectionRef = useRef(null);
   const portraitScrollRef = useRef(null);
   const portraitMouseRef = useRef(null);
   const [imgError, setImgError] = useState(false);
@@ -37,23 +36,27 @@ export default function HeroSection({ revealed = true }) {
       tl.to(
         bgTextScrollRef.current,
         {
-          scale: 1.82,
-          yPercent: -8,
-          opacity: 0.25,
+          scale: 1.78,
+          z: -160,
+          rotateX: 4,
+          yPercent: -6,
+          opacity: 0.22,
           ease: 'none',
         },
         0
       )
         .fromTo(
           portraitScrollRef.current,
-          { scale: 1, rotateY: -6, z: 0 },
-          { scale: 1.18, rotateY: 6, yPercent: -4, ease: 'none' },
+          { scale: 1, rotateY: -5, rotateX: 2, z: 0 },
+          { scale: 1.18, rotateY: 5, rotateX: -2, z: 90, yPercent: -4, ease: 'none' },
           0
         )
-        .fromTo(
-          spotlightSweepRef.current,
-          { xPercent: -14, opacity: 0.9 },
-          { xPercent: 18, opacity: 0.4, ease: 'none' },
+        .to(
+          beamRef.current,
+          {
+            opacity: 0.25,
+            ease: 'none',
+          },
           0
         )
         .to(
@@ -69,49 +72,30 @@ export default function HeroSection({ revealed = true }) {
     return () => ctx.revert();
   }, []);
 
-  // Mouse-move inverse parallax & spotlight tracking
+  // Subtle Mouse Parallax
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return undefined;
 
-    const target = { x: 0, y: 0, clientX: 50, clientY: 22 };
-    const current = { x: 0, y: 0, clientX: 50, clientY: 22 };
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
     let rafId = null;
 
     const onMouseMove = (e) => {
       target.x = (e.clientX / window.innerWidth - 0.5) * 2;
       target.y = (e.clientY / window.innerHeight - 0.5) * 2;
-      target.clientX = (e.clientX / window.innerWidth) * 100;
-      target.clientY = Math.min(45, Math.max(8, (e.clientY / window.innerHeight) * 40));
     };
 
     const tick = () => {
       current.x += (target.x - current.x) * 0.08;
       current.y += (target.y - current.y) * 0.08;
-      current.clientX += (target.clientX - current.clientX) * 0.06;
-      current.clientY += (target.clientY - current.clientY) * 0.06;
-
-      if (spotlightMouseRef.current) {
-        spotlightMouseRef.current.style.background = `
-          radial-gradient(
-            ellipse 55% 65% at ${current.clientX}% ${current.clientY}%,
-            rgba(255, 42, 42, 0.36) 0%,
-            rgba(255, 42, 42, 0.14) 36%,
-            rgba(5, 5, 7, 0) 74%
-          )
-        `;
-      }
 
       if (bgTextMouseRef.current) {
-        bgTextMouseRef.current.style.transform = `translate3d(${current.x * -16}px, ${current.y * -10}px, 0)`;
-      }
-
-      if (floorReflectionRef.current) {
-        floorReflectionRef.current.style.transform = `translate3d(${current.x * -16}px, 0, 0) scaleY(-1)`;
+        bgTextMouseRef.current.style.transform = `translate3d(${current.x * -14}px, ${current.y * -9}px, 0)`;
       }
 
       if (portraitMouseRef.current) {
-        portraitMouseRef.current.style.transform = `translate3d(${current.x * 24}px, ${current.y * 14}px, 0)`;
+        portraitMouseRef.current.style.transform = `translate3d(${current.x * 20}px, ${current.y * 12}px, 0)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -137,81 +121,78 @@ export default function HeroSection({ revealed = true }) {
         className="relative flex flex-1 flex-col justify-between"
         style={{ perspective: '1200px' }}
       >
-        {/* Overhead Volumetric Crimson Spotlight (scroll sweep + cursor track) */}
+        {/* Dramatic Diagonal Volumetric Spotlight Beam from Top-Left Corner */}
         <div
-          ref={spotlightSweepRef}
+          ref={beamRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-24 inset-y-0 z-0 will-change-transform"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <div
-            ref={spotlightMouseRef}
-            className="h-full w-full"
+            className="absolute -left-[18%] -top-[22%] h-[145%] w-[85%] origin-top-left -rotate-[28deg] blur-2xl"
             style={{
-              background: `
-                radial-gradient(
-                  ellipse 55% 65% at 50% 22%,
-                  rgba(255, 42, 42, 0.36) 0%,
-                  rgba(255, 42, 42, 0.14) 36%,
-                  rgba(5, 5, 7, 0) 74%
-                )
-              `,
+              background:
+                'linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 42, 42, 0.22) 38%, rgba(255, 42, 42, 0.05) 70%, transparent 100%)',
+              clipPath: 'polygon(0% 0%, 24% 0%, 100% 100%, 4% 100%)',
             }}
+          />
+          <div
+            className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.12] blur-[130px]"
           />
         </div>
 
-        {/* Top-Left Quiet Floating Micro-Metadata */}
-        <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
+        {/* Top Micro-Metadata */}
+        <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-[#8E8E93]">
           <span className="flex items-center gap-2.5 text-[#F4F4F5]/90">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
-            HELLO, I&apos;M AKSHAY SHARMA
+            AKSHAY SHARMA
           </span>
-          <span className="hidden sm:inline">STAGE // ACT 01</span>
+          <span className="hidden sm:inline">SONIPAT · PIET</span>
         </div>
 
-        {/* Center Stage: Edge-to-Edge Anton PORTFOLIO + Overlapping 3D Portrait */}
-        <div className="relative z-10 my-auto flex w-full flex-col items-center justify-center pt-8 md:pt-12">
+        {/* Center Stage: Edge-to-Edge EXPLORE MY PORTFOLIO + Centered /me.png */}
+        <div className="relative z-10 my-auto flex w-full flex-col items-center justify-center pt-6 md:pt-10">
           <div ref={bgTextScrollRef} className="w-full will-change-transform">
             <div
               ref={bgTextMouseRef}
-              aria-hidden="true"
-              className="pointer-events-none relative z-10 w-full select-none text-center will-change-transform"
+              className="relative z-10 flex w-full select-none flex-col items-center text-center will-change-transform"
             >
-              <h2
-                className="font-poster uppercase leading-[0.84] tracking-[0.01em] text-transparent"
+              <span
+                className="pointer-events-auto font-arch font-bold uppercase leading-[0.95] tracking-[0.12em] text-[#F4F4F5]/90"
+                style={{ fontSize: 'clamp(1.25rem, 4.2vw, 3.8rem)' }}
+              >
+                <KineticText waveHeight={-6}>EXPLORE MY</KineticText>
+              </span>
+              <h1
+                className="pointer-events-auto mt-1 font-poster uppercase leading-[0.82] tracking-[0.02em] text-[#FF2A2A]"
                 style={{
-                  fontSize: 'clamp(4.5rem, 19.5vw, 17.5rem)',
-                  backgroundImage:
-                    'linear-gradient(180deg, #FF4D4D 0%, #FF2A2A 52%, rgba(255, 42, 42, 0.16) 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  WebkitTextStroke: '1px rgba(255, 95, 95, 0.42)',
-                  filter: 'drop-shadow(0 0 60px rgba(255, 42, 42, 0.42))',
+                  fontSize: 'clamp(4.4rem, 19vw, 17rem)',
+                  textShadow: '0 0 65px rgba(255, 42, 42, 0.4)',
                 }}
               >
-                PORTFOLIO
-              </h2>
+                <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>
+              </h1>
             </div>
           </div>
 
-          {/* Foreground Portrait Cutout */}
+          {/* Centered Cutout Portrait /me.png in front */}
           <div
             ref={portraitScrollRef}
-            className="relative z-20 -mt-[22vw] will-change-transform sm:-mt-[20vw] md:-mt-[17.5vw]"
+            className="relative z-20 -mt-[21vw] will-change-transform sm:-mt-[19vw] md:-mt-[16.5vw]"
             style={{ transformStyle: 'preserve-3d' }}
           >
             <motion.div
               ref={portraitMouseRef}
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.96 }}
-              transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               data-cursor="VIEW"
               className="flex items-end justify-center will-change-transform"
             >
               {!imgError ? (
-                <div className="relative h-[54vw] max-h-[540px] min-h-[290px] w-auto">
+                <div className="relative h-[52vw] max-h-[520px] min-h-[280px] w-auto">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/25 blur-[65px]"
+                    className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/22 blur-[65px]"
                   />
                   <img
                     src="/me.png"
@@ -221,62 +202,33 @@ export default function HeroSection({ revealed = true }) {
                   />
                 </div>
               ) : (
-                <div className="relative flex h-[300px] w-[230px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111115]/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-md">
-                  <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
-                    <span>ID // AS-01</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
-                  </div>
-                  <span className="font-poster text-6xl tracking-wide text-[#F4F4F5]">
+                <div className="relative flex h-[280px] w-[220px] flex-col items-center justify-center rounded-2xl border border-white/[0.1] bg-[#111115]/90 p-5">
+                  <span className="font-poster text-6xl text-[#F4F4F5]">
                     AS<span className="text-[#FF2A2A]">.</span>
                   </span>
-                  <div className="w-full border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
-                    AI · EMBEDDED · WEB
-                  </div>
                 </div>
               )}
             </motion.div>
           </div>
-        </div>
 
-        {/* Glossy Reflective Mirror Stage Floor */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 overflow-hidden sm:h-52"
-        >
-          <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF2A2A]/45 to-transparent" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(255, 42, 42, 0.09) 0%, rgba(12, 10, 14, 0.85) 38%, #050507 100%)',
-            }}
-          />
-          <div
-            ref={floorReflectionRef}
-            className="relative -top-2 w-full select-none text-center opacity-25 blur-[6px] will-change-transform"
-            style={{
-              transform: 'scaleY(-1)',
-              maskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
-              WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
-            }}
+          {/* Kinetic Tagline Below */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-30 mt-5 text-center font-sans text-base font-medium tracking-wide text-[#F4F4F5]/90 sm:text-lg md:text-xl"
           >
-            <span
-              className="font-poster uppercase leading-[0.84] tracking-[0.01em] text-[#FF2A2A]"
-              style={{ fontSize: 'clamp(4.5rem, 19.5vw, 17.5rem)' }}
-            >
-              PORTFOLIO
+            I build practical systems with{' '}
+            <span className="font-editorial text-xl italic text-[#FF2A2A] sm:text-2xl">
+              AI &amp; hardware.
             </span>
-          </div>
+          </motion.p>
         </div>
 
-        {/* Bottom-Left Quiet Floating Micro-Metadata */}
-        <div className="relative z-30 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-4 sm:flex-row sm:items-center">
-          <p className="font-mono text-[11px] tracking-[0.08em] text-[#8E8E93]">
-            AI Hardware &amp; Interactive Web Builder • B.Tech CSE (AI/DS) • IoT Lab Ambassador
-          </p>
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">
-            SCROLL TO ZOOM ↓
-          </span>
+        {/* Bottom Cue */}
+        <div className="relative z-30 flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
+          <span>B.TECH CSE (AI &amp; DS) • IOT LAB AMBASSADOR</span>
+          <span>SCROLL ↓</span>
         </div>
       </div>
     </section>

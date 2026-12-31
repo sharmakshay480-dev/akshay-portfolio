@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import KineticText from '../ui/KineticText';
 
 const TIMELINE_MILESTONES = [
   {
@@ -84,7 +85,7 @@ export default function AboutSection() {
               id="about-heading"
               className="mt-3 font-editorial text-3xl italic tracking-[-0.01em] text-[#F4F4F5]/90 sm:text-4xl"
             >
-              Let&apos;s go back in time.
+              <KineticText>Let&apos;s go back in time.</KineticText>
             </h2>
 
             <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-[#8E8E93]">

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { portfolioData } from '../../data/portfolioData';
 
 export default function StageLoader({ onComplete }) {
   const rootRef = useRef(null);
-  const fullNameRef = useRef(null);
-  const roleRef = useRef(null);
-  const progressBarRef = useRef(null);
+  const ringRef = useRef(null);
   const [percent, setPercent] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const counter = { value: 0 };
@@ -15,97 +13,85 @@ export default function StageLoader({ onComplete }) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: () => {
+          setDone(true);
           onComplete?.();
         },
       });
 
       tl.to(counter, {
         value: 100,
-        duration: 1.8,
+        duration: 1.5,
         ease: 'power2.inOut',
         onUpdate: () => {
           setPercent(Math.round(counter.value));
         },
       })
         .to(
-          progressBarRef.current,
+          ringRef.current,
           {
-            scaleX: 1,
-            duration: 1.8,
+            strokeDashoffset: 0,
+            duration: 1.5,
             ease: 'power2.inOut',
           },
           0
         )
-        .to(fullNameRef.current, {
-          yPercent: -100,
+        .to(rootRef.current, {
           opacity: 0,
-          duration: 0.6,
-          ease: 'power4.inOut',
-        })
-        .fromTo(
-          roleRef.current,
-          { yPercent: 100, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.6, ease: 'power4.out' },
-          '-=0.35'
-        )
-        .to(rootRef.current, {
-          scale: 0.94,
-          borderRadius: '1.25rem',
           duration: 0.45,
-          delay: 0.35,
-          ease: 'power2.inOut',
-        })
-        .to(rootRef.current, {
-          yPercent: -100,
-          duration: 0.65,
-          ease: 'power3.inOut',
+          delay: 0.15,
+          ease: 'power2.out',
         });
     }, rootRef);
 
     return () => ctx.revert();
   }, [onComplete]);
 
+  if (done) return null;
+
+  const circumference = 2 * Math.PI * 44;
+
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[9980] flex flex-col justify-between bg-[#08080A] px-6 py-8 text-[#F4F4F5] md:px-12 md:py-12"
+      className="fixed inset-0 z-[9950] flex items-center justify-center bg-[#050507] text-[#F4F4F5]"
     >
-      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#8E8E93]">
-        <span>SYS.INIT // 01</span>
-        <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A]" />
-          PORTFOLIO STAGE
+      {/* Top-Right Crisp Tabular Counter */}
+      <div className="absolute right-6 top-6 sm:right-10 sm:top-8">
+        <span className="font-mono text-sm font-medium tabular-nums tracking-[0.2em] text-[#F4F4F5] sm:text-base">
+          {String(percent).padStart(3, '0')}
         </span>
       </div>
 
-      <div className="relative overflow-hidden py-4">
-        <div ref={fullNameRef}>
-          <h2 className="font-display text-4xl font-extrabold uppercase tracking-[-0.03em] text-[#F4F4F5] sm:text-6xl md:text-7xl">
-            {portfolioData.profile.displayName}
-          </h2>
-        </div>
-        <div ref={roleRef} className="absolute inset-x-0 top-4 opacity-0">
-          <p className="font-display text-2xl font-bold uppercase tracking-[-0.02em] text-[#F4F4F5] sm:text-4xl md:text-5xl">
-            {portfolioData.profile.shortRole}
-          </p>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <div className="h-[1px] w-full overflow-hidden bg-white/[0.08]">
-          <div
-            ref={progressBarRef}
-            className="h-full w-full origin-left scale-x-0 bg-[#FF2A2A] shadow-[0_0_20px_rgba(255,42,42,0.6)]"
+      {/* Centered Thin Glowing Ring */}
+      <div className="relative flex h-28 w-28 items-center justify-center">
+        <div
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full bg-[#FF2A2A]/15 blur-xl"
+        />
+        <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+          <circle
+            cx="50"
+            cy="50"
+            r="44"
+            fill="none"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="1.25"
           />
-        </div>
-        <div className="flex items-end justify-between">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8E8E93]">
-            PIET · Embedded AI &amp; Systems
-          </span>
-          <span className="font-mono text-3xl font-semibold tabular-nums tracking-tight text-[#F4F4F5] md:text-5xl">
-            {String(percent).padStart(3, '0')}%
-          </span>
-        </div>
+          <circle
+            ref={ringRef}
+            cx="50"
+            cy="50"
+            r="44"
+            fill="none"
+            stroke="#FF2A2A"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            strokeDashoffset={circumference}
+            style={{ filter: 'drop-shadow(0 0 10px rgba(255,42,42,0.75))' }}
+          />
+        </svg>
+        <span className="absolute h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_12px_#FF2A2A]" />
       </div>
     </div>
   );

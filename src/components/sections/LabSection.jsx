@@ -1,66 +1,61 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import KineticText from '../ui/KineticText';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const LAB_FILES = [
+const DOSSIERS = [
   {
     id: 'bennett-win',
-    code: 'FILE-01 // IDEATHON',
+    code: 'VAULT-01 // IDEATHON',
     title: 'Bennett University Ideathon',
     badge: 'WINNER',
-    startX: -65,
-    startY: 110,
-    startRot: -18,
-    endRot: -2.4,
+    summary: 'Applied AI & hardware-software system architecture.',
+    specs: ['TRACK: AI + IoT', 'STATUS: 1ST PODIUM', 'YEAR: 2025'],
     notes:
-      'Built and pitched end-to-end AI + embedded architecture under tight sprint constraints, securing 1st-tier podium recognition.',
-    meta: '2025 · HARDWARE + AI PITCH',
+      'Designed and pitched a real-time embedded AI solution under strict sprint constraints, winning top honors.',
   },
   {
     id: 'gvm-win',
-    code: 'FILE-02 // SPRINT',
+    code: 'VAULT-02 // SPRINT',
     title: 'GVM College Hackathon',
     badge: 'WINNER',
-    startX: -20,
-    startY: 150,
-    startRot: 14,
-    endRot: 1.9,
+    summary: '24-hour rapid full-stack + IoT telemetry prototype.',
+    specs: ['SPRINT: 24 HOURS', 'STATUS: 1ST PODIUM', 'YEAR: 2025'],
     notes:
-      '24-hour rapid full-stack + IoT prototype build delivering live sensor telemetry and actionable edge alerts.',
-    meta: '2025 · 24H RAPID BUILD',
+      'Built an end-to-end hardware-to-cloud dashboard delivering live sensor alerts and low-latency monitoring.',
   },
   {
-    id: 'codeword-codex',
-    code: 'FILE-03 // ARENA',
-    title: 'CodeWord 2.0 & CodeX 3.0',
-    badge: 'TOP 7 / TOP 10',
-    startX: 25,
-    startY: 130,
-    startRot: -14,
-    endRot: -1.4,
+    id: 'codeword-2',
+    code: 'VAULT-03 // ARENA',
+    title: 'CodeWord 2.0',
+    badge: 'TOP 7',
+    summary: 'Product execution and rapid engineering sprint.',
+    specs: ['RANK: TOP 7', 'FOCUS: FULL-STACK', 'YEAR: 2025'],
     notes:
-      'Ranked Top 7 in CodeWord 2.0 and Top 10 in CodeX 3.0 among competing engineering teams for product execution.',
-    meta: '2025 · COMPETITIVE BUILDS',
+      'Ranked among the top 7 teams out of dozens of competing engineering squads for speed and technical depth.',
   },
   {
-    id: 'esp32-pi-notes',
-    code: 'FILE-04 // BENCH NOTES',
-    title: 'ESP32 & Raspberry Pi Notes',
-    badge: 'R&D LOGS',
-    startX: 65,
-    startY: 115,
-    startRot: 19,
-    endRot: 2.3,
+    id: 'codex-3',
+    code: 'VAULT-04 // ARENA',
+    title: 'CodeX 3.0',
+    badge: 'TOP 10',
+    summary: 'Competitive algorithmic & product build.',
+    specs: ['RANK: TOP 10', 'FOCUS: SYSTEMS', 'YEAR: 2025'],
     notes:
-      'ESP-NOW V2V dense-fog packet hopping, EAR drowsiness inference on Pi 4B, and SIH 2026 Internal Top 45 validation.',
-    meta: '2026 · EDGE HARDWARE LAB',
+      'Placed in the top 10 for resilient architecture, clean UX, and live demo execution.',
+  },
+  {
+    id: 'esp32-rover',
+    code: 'VAULT-05 // HARDWARE',
+    title: 'ESP32 Autonomous Rover',
+    badge: 'R&D BUILD',
+    summary: 'L298N, FlySky 6-Ch RC & IR obstacle avoidance.',
+    specs: ['MCU: ESP32', 'DRIVE: L298N PWM', 'RC: FLYSKY + IR'],
+    notes:
+      'Dual-mode robotic testbed switching seamlessly between manual RF piloting and autonomous IR evasion.',
   },
 ];
 
 const TAPE_TEXT =
-  'TOP SECRET // EXPERIMENTS & LAB // TOP SECRET // EXPERIMENTS & LAB // TOP SECRET // EXPERIMENTS & LAB // ';
+  'TOP SECRET // CLASSIFIED LAB VAULT // TOP SECRET // CLASSIFIED LAB VAULT // TOP SECRET // ';
 
 function MatrixRainCanvas({ active }) {
   const canvasRef = useRef(null);
@@ -142,62 +137,138 @@ function MatrixRainCanvas({ active }) {
   );
 }
 
+function HolographicDossierCard({ dossier, matrixMode, unlocked, onToggle }) {
+  const cardRef = useRef(null);
+  const glareRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const card = cardRef.current;
+    const glare = glareRef.current;
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotY = (x - 0.5) * 22;
+    const rotX = (0.5 - y) * 22;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
+
+    if (glare) {
+      glare.style.opacity = '1';
+      glare.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 40%, transparent 72%)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (cardRef.current) {
+      cardRef.current.style.transform =
+        'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = '0';
+    }
+  };
+
+  const accentColor = matrixMode ? '#00FF41' : '#FFE600';
+
+  return (
+    <button
+      ref={cardRef}
+      type="button"
+      data-cursor="OPEN"
+      aria-expanded={unlocked}
+      onClick={onToggle}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`group relative flex min-h-[270px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left backdrop-blur-md transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform ${
+        matrixMode
+          ? 'border-[#00FF41]/40 bg-[#061108]/85 hover:border-[#00FF41] hover:shadow-[0_0_32px_rgba(0,255,65,0.22)]'
+          : unlocked
+            ? 'border-[#FFE600]/80 bg-[#121218]/95 shadow-[0_0_36px_rgba(255,230,0,0.16)]'
+            : 'border-white/[0.12] bg-[#0D0D13]/90 hover:border-[#FFE600]/60 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
+      }`}
+    >
+      {/* Moving Glossy Glare Sweep */}
+      <div
+        ref={glareRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-200"
+      />
+
+      {/* Holographic Header */}
+      <div className="relative z-10 w-full">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span
+            className="font-mono text-[10px] font-semibold tracking-[0.18em]"
+            style={{ color: accentColor }}
+          >
+            {dossier.code}
+          </span>
+          <span
+            className="rounded px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em]"
+            style={{
+              color: accentColor,
+              backgroundColor: matrixMode ? 'rgba(0,255,65,0.12)' : 'rgba(255,230,0,0.12)',
+              border: `1px solid ${matrixMode ? 'rgba(0,255,65,0.35)' : 'rgba(255,230,0,0.32)'}`,
+            }}
+          >
+            {dossier.badge}
+          </span>
+        </div>
+
+        <h3 className="font-arch text-base font-bold uppercase leading-snug tracking-[0.04em] text-white sm:text-lg">
+          {dossier.title}
+        </h3>
+
+        {!unlocked ? (
+          <p className="mt-3 font-sans text-sm leading-relaxed text-[#A1A1AA]">
+            {dossier.summary}
+          </p>
+        ) : (
+          <div className="mt-3 space-y-3">
+            <p
+              className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: accentColor }}
+            >
+              [ACCESS GRANTED // DECRYPTED]
+            </p>
+            <p className="font-sans text-xs leading-relaxed text-[#E4E4E7] sm:text-sm">
+              {dossier.notes}
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {dossier.specs.map((spec) => (
+                <span
+                  key={spec}
+                  className="rounded border border-white/15 bg-black/45 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#D4D4D8]"
+                >
+                  {spec}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Footer Cue */}
+      <div className="relative z-10 mt-5 flex w-full items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
+        <span>{unlocked ? 'CLICK TO LOCK' : 'CLICK TO UNLOCK'}</span>
+        <span style={{ color: accentColor }}>{unlocked ? 'UNLOCKED' : 'ENCRYPTED →'}</span>
+      </div>
+    </button>
+  );
+}
+
 export default function LabSection() {
-  const sectionRef = useRef(null);
-  const cardRefs = useRef([]);
   const [matrixMode, setMatrixMode] = useState(false);
-
-  // Pinned / Scrubbed 3D Polaroid Desk Drift
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return undefined;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=105%',
-          pin: true,
-          scrub: 1.1,
-          anticipatePin: 1,
-        },
-      });
-
-      LAB_FILES.forEach((file, idx) => {
-        const card = cardRefs.current[idx];
-        if (!card) return;
-        tl.fromTo(
-          card,
-          {
-            x: file.startX,
-            y: file.startY,
-            rotateZ: file.startRot,
-            scale: 0.85,
-            opacity: 0.2,
-          },
-          {
-            x: 0,
-            y: 0,
-            rotateZ: file.endRot,
-            scale: 1,
-            opacity: 1,
-            ease: 'power2.out',
-          },
-          idx * 0.08
-        );
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const [unlockedId, setUnlockedId] = useState(null);
 
   return (
     <section
       id="lab"
-      ref={sectionRef}
       aria-labelledby="lab-heading"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#050507] px-6 py-24 text-[#F4F4F5] sm:px-10"
+      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
     >
       <style>{`
         @keyframes cautionScrollLeft {
@@ -216,10 +287,26 @@ export default function LabSection() {
         }
       `}</style>
 
-      {/* Live HTML5 Canvas Matrix Rain VFX */}
+      {/* Live Matrix Rain Canvas */}
       <MatrixRainCanvas active={matrixMode} />
 
-      {/* Diagonal & Horizontal Caution Tape Bands */}
+      {/* Vault Spotlight Radar / Perspective Grid Floor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-72 opacity-40"
+        style={{
+          backgroundImage: `
+            radial-gradient(ellipse at 50% 100%, ${matrixMode ? 'rgba(0,255,65,0.22)' : 'rgba(255,230,0,0.16)'} 0%, transparent 70%),
+            linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)
+          `,
+          backgroundSize: '100% 100%, 44px 44px, 44px 44px',
+          maskImage: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%)',
+        }}
+      />
+
+      {/* Caution Tape Bands */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
         <div
           className="absolute left-[-5%] top-8 w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
@@ -232,53 +319,42 @@ export default function LabSection() {
         </div>
 
         <div
-          className="absolute left-[-10%] top-[46%] w-[120%] -rotate-3 overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
-          style={{ opacity: matrixMode ? 0.12 : 0.2 }}
+          className="absolute bottom-8 left-[-5%] w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
+          style={{ opacity: matrixMode ? 0.16 : 0.24 }}
         >
           <div className="tape-track-right flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
             <span>{TAPE_TEXT}</span>
             <span>{TAPE_TEXT}</span>
           </div>
         </div>
-
-        <div
-          className="absolute bottom-8 left-[-5%] w-[110%] overflow-hidden border-y-2 border-black bg-[#FFE600] py-1.5 text-black shadow-lg"
-          style={{ opacity: matrixMode ? 0.16 : 0.26 }}
-        >
-          <div className="tape-track-left flex w-max whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.2em]">
-            <span>{TAPE_TEXT}</span>
-            <span>{TAPE_TEXT}</span>
-          </div>
-        </div>
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl">
-        <div className="mb-12 flex flex-col items-center text-center">
+      {/* Vault Content */}
+      <div className="relative z-20 mx-auto max-w-6xl">
+        <div className="mb-14 flex flex-col items-center text-center">
           <span
-            className={`mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${
+            className={`mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] ${
               matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
             }`}
           >
-            // TOP SECRET // R&amp;D ARCHIVE
+            // CLASSIFIED VAULT // LAB ARCHIVE
           </span>
 
           <h2
             id="lab-heading"
-            className="font-poster text-5xl uppercase leading-[0.9] tracking-[0.01em] text-white sm:text-6xl md:text-7xl"
+            className="font-poster text-5xl uppercase leading-[0.9] tracking-[0.02em] text-white sm:text-6xl md:text-7xl"
           >
-            My{' '}
+            <KineticText>My</KineticText>{' '}
             <span className="font-editorial font-normal lowercase italic text-[#FFE600]">
-              secret
+              <KineticText liquid>secret</KineticText>
             </span>{' '}
-            projects.
+            <KineticText>projects.</KineticText>
           </h2>
 
           <p className="mt-4 max-w-xl font-sans text-base text-[#8E8E93]">
-            Hackathon sprints, late-night hardware bench logs, and prototypes tossed onto the lab desk.
+            Hover any holographic dossier to inspect in 3D, or click to decrypt the specs.
           </p>
 
-          {/* Interactive MATRIX MODE Toggle */}
           <button
             type="button"
             role="switch"
@@ -302,57 +378,18 @@ export default function LabSection() {
           </button>
         </div>
 
-        {/* Tilted Polaroid / Lab-File Cards */}
-        <div
-          className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
-          style={{ perspective: '1200px' }}
-        >
-          {LAB_FILES.map((file, idx) => (
-            <article
-              key={file.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
-              data-cursor="VIEW"
-              className={`group flex flex-col justify-between rounded-xl border p-5 backdrop-blur-md transition-[border-color,box-shadow] duration-300 will-change-transform ${
-                matrixMode
-                  ? 'border-[#00FF41]/35 bg-[#071109]/85 hover:border-[#00FF41] hover:shadow-[0_0_30px_rgba(0,255,65,0.2)]'
-                  : 'border-white/[0.12] bg-[#111115]/95 hover:border-[#FFE600]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,0.7)]'
-              }`}
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <span
-                    className={`font-mono text-[10px] tracking-[0.16em] ${
-                      matrixMode ? 'text-[#00FF41]' : 'text-[#FFE600]'
-                    }`}
-                  >
-                    {file.code}
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.1em] ${
-                      matrixMode
-                        ? 'border border-[#00FF41]/40 bg-[#00FF41]/10 text-[#00FF41]'
-                        : 'border border-[#FFE600]/30 bg-[#FFE600]/10 text-[#FFE600]'
-                    }`}
-                  >
-                    {file.badge}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-xl font-bold leading-snug text-white">
-                  {file.title}
-                </h3>
-
-                <p className="mt-3 font-sans text-sm leading-relaxed text-[#A1A1AA]">
-                  {file.notes}
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E8E93]">
-                {file.meta}
-              </div>
-            </article>
+        {/* 5 Floating 3D Holographic Dossier Cards */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {DOSSIERS.map((dossier) => (
+            <HolographicDossierCard
+              key={dossier.id}
+              dossier={dossier}
+              matrixMode={matrixMode}
+              unlocked={unlockedId === dossier.id}
+              onToggle={() =>
+                setUnlockedId((prev) => (prev === dossier.id ? null : dossier.id))
+              }
+            />
           ))}
         </div>
       </div>
