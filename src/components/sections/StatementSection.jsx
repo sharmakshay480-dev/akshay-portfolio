@@ -43,9 +43,9 @@ export default function StatementSection() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=130%',
+          end: '+=75%',
           pin: true,
-          scrub: 1.2,
+          scrub: 1,
           anticipatePin: 1,
         },
       });
@@ -120,11 +120,43 @@ export default function StatementSection() {
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 text-center"
       style={{ perspective: '1600px' }}
     >
-      {/* Subtle overhead ambient glow */}
+      {/* Lightweight GPU Deep-Space Nebula Bridge (zero blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[360px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.1] blur-[140px]"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 60% 45% at 50% 35%, rgba(255, 42, 42, 0.12) 0%, rgba(13, 14, 31, 0.45) 45%, transparent 78%),
+            radial-gradient(ellipse 75% 50% at 50% 85%, rgba(13, 14, 31, 0.55) 0%, transparent 75%)
+          `,
+        }}
       />
+
+      {/* Faint Receding Perspective Grid + Horizon Arc */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[42vh] opacity-25"
+        style={{
+          transform: 'perspective(850px) rotateX(70deg)',
+          transformOrigin: 'bottom center',
+          backgroundImage: `
+            linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 42, 42, 0.18) 1px, transparent 1px)
+          `,
+          backgroundSize: '72px 72px',
+          maskImage: 'radial-gradient(ellipse at 50% 45%, black 15%, transparent 72%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 15%, transparent 72%)',
+        }}
+      />
+
+      {/* Crisp Static Star Dots */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-60">
+        <span className="absolute left-[14%] top-[22%] h-1 w-1 rounded-full bg-[#F2EFE9]/70" />
+        <span className="absolute left-[28%] top-[72%] h-1.5 w-1.5 rounded-full bg-[#FF2A2A]/75" />
+        <span className="absolute left-[76%] top-[26%] h-1 w-1 rounded-full bg-[#F2EFE9]/65" />
+        <span className="absolute left-[84%] top-[68%] h-1.5 w-1.5 rounded-full bg-[#FF2A2A]/65" />
+        <span className="absolute left-[46%] top-[16%] h-1 w-1 rounded-full bg-[#F2EFE9]/50" />
+      </div>
 
       <div
         ref={roomRef}
@@ -173,10 +205,10 @@ export default function StatementSection() {
         >
           <div className="mx-auto h-[1px] w-4/5 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           <div
-            className="pointer-events-none mx-auto h-24 w-full blur-[5px]"
+            className="pointer-events-none mx-auto h-24 w-full"
             style={{
               transform: 'scaleY(-1)',
-              opacity: 0.34,
+              opacity: 0.28,
               maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%)',
               WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%)',
             }}
@@ -197,6 +229,19 @@ export default function StatementSection() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Minimal Glowing Vertical Scroll Indicator -> CH. 01 */}
+      <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2">
+        <div
+          className="h-9 w-[1px]"
+          style={{
+            background: 'linear-gradient(180deg, rgba(255,42,42,0) 0%, #FF2A2A 65%, #F2EFE9 100%)',
+          }}
+        />
+        <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
+          SCROLL TO ENTER CH. 01 ↓
+        </span>
       </div>
     </section>
   );

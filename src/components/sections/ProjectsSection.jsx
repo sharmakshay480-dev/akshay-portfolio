@@ -322,7 +322,7 @@ export default function ProjectsSection() {
       // Deepened Walk-in 3D camera Z-axis push as user approaches Stage 3
       gsap.fromTo(
         stageRoomRef.current,
-        { scale: 0.72, rotateY: 18, rotateX: -12, z: -520, opacity: 0 },
+        { scale: 0.84, rotateY: 14, rotateX: -8, z: -320, opacity: 0.35 },
         {
           scale: 1,
           rotateY: 0,
@@ -334,7 +334,7 @@ export default function ProjectsSection() {
             trigger: section,
             start: 'top 96%',
             end: 'top top',
-            scrub: 1.2,
+            scrub: 1,
           },
         }
       );

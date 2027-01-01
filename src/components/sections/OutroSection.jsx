@@ -16,6 +16,7 @@ export default function OutroSection() {
   const talkBtnRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
   const [talkPressed, setTalkPressed] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -46,15 +47,27 @@ export default function OutroSection() {
     return () => ctx.revert();
   }, []);
 
-  const emailUrl =
+  const rawEmail = 'sharmakshay480@gmail.com';
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(rawEmail)}`;
+  const mailtoUrl =
     portfolioData.socials.find((s) => s.id === 'email')?.url ||
-    'mailto:sharmakshay480@gmail.com';
+    `mailto:${rawEmail}`;
   const githubUrl =
     portfolioData.socials.find((s) => s.id === 'github')?.url ||
     'https://github.com/sharmakshay480-dev';
   const linkedinUrl =
     portfolioData.socials.find((s) => s.id === 'linkedin')?.url ||
     'https://www.linkedin.com/in/akshay-sharma-7366843a5?utm_source=share_via&utm_content=profile&utm_medium=member_android';
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(rawEmail);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = mailtoUrl;
+    }
+  };
 
   const handleMagneticMove = (e) => {
     const el = talkBtnRef.current;
@@ -154,29 +167,60 @@ export default function OutroSection() {
               That&apos;s a wrap. Let&apos;s build something real.
             </p>
 
-            {/* Magnetic LET'S TALK Button */}
-            <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-4 lg:w-auto lg:justify-start">
-              <motion.a
-                ref={talkBtnRef}
-                href={emailUrl}
-                onMouseMove={handleMagneticMove}
-                onMouseLeave={handleMagneticLeave}
-                onClick={() => {
-                  setTalkPressed(true);
-                  setTimeout(() => setTalkPressed(false), 500);
-                }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.95 }}
-                data-cursor="OPEN"
-                className={`inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 font-arch text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 sm:w-auto ${
-                  talkPressed
-                    ? 'bg-[#F2EFE9] text-[#050507] shadow-[0_0_40px_rgba(242,239,233,0.65)]'
-                    : 'bg-[#FF2A2A] text-white shadow-[0_0_32px_rgba(255,42,42,0.45)] hover:rounded-xl hover:shadow-[0_0_48px_rgba(255,42,42,0.75)]'
-                }`}
-              >
-                <KineticText waveHeight={-3}>LET&apos;S TALK</KineticText>
-                <span>↗</span>
-              </motion.a>
+            {/* Magnetic LET'S TALK (Direct Gmail) + Copy Email + Mailto Fallback */}
+            <div className="mt-8 flex w-full flex-col items-center gap-3.5 lg:w-auto lg:items-start">
+              <div className="flex w-full flex-wrap items-center justify-center gap-3 lg:w-auto lg:justify-start">
+                <motion.a
+                  ref={talkBtnRef}
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseMove={handleMagneticMove}
+                  onMouseLeave={handleMagneticLeave}
+                  onClick={() => {
+                    setTalkPressed(true);
+                    setTimeout(() => setTalkPressed(false), 500);
+                  }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.95 }}
+                  data-cursor="OPEN"
+                  className={`inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 font-arch text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 sm:w-auto ${
+                    talkPressed
+                      ? 'bg-[#F2EFE9] text-[#050507] shadow-[0_0_40px_rgba(242,239,233,0.65)]'
+                      : 'bg-[#FF2A2A] text-white shadow-[0_0_32px_rgba(255,42,42,0.45)] hover:rounded-xl hover:shadow-[0_0_48px_rgba(255,42,42,0.75)]'
+                  }`}
+                >
+                  <KineticText waveHeight={-3}>LET&apos;S TALK (GMAIL)</KineticText>
+                  <span>↗</span>
+                </motion.a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-cursor="OPEN"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.16] bg-[#0C0C10] px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#F2EFE9] transition-colors hover:border-[#FF2A2A] hover:text-white sm:w-auto"
+                >
+                  <span>{copiedEmail ? 'COPIED ✓' : 'COPY EMAIL'}</span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#8E8E93] lg:justify-start">
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F2EFE9]/85 underline decoration-[#FF2A2A]/60 underline-offset-4 transition-colors hover:text-white"
+                >
+                  {rawEmail}
+                </a>
+                <span className="text-white/20">•</span>
+                <a
+                  href={mailtoUrl}
+                  className="transition-colors hover:text-[#F2EFE9]"
+                >
+                  Open Mail App ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -213,7 +257,9 @@ export default function OutroSection() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href={emailUrl}
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               data-cursor="OPEN"
               className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
             >
