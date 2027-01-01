@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Matter from 'matter-js';
 import KineticText from '../ui/KineticText';
+import { playGlassBlip } from '../../utils/soundFx';
 
 const STACK_PILLS = [
   { label: 'Python', variant: 'crimson' },
@@ -180,6 +181,7 @@ export default function ToolsGravitySection() {
 
   return (
     <section
+      id="stack"
       ref={sectionRef}
       aria-labelledby="tools-gravity-heading"
       className="relative z-20 bg-[#050507] px-6 py-20 text-[#F2EFE9] sm:px-10 md:py-24"
@@ -212,7 +214,10 @@ export default function ToolsGravitySection() {
             <button
               type="button"
               data-cursor="OPEN"
-              onClick={() => setDropKey((k) => k + 1)}
+              onClick={() => {
+                playGlassBlip();
+                setDropKey((k) => k + 1);
+              }}
               className="rounded-full border border-white/[0.14] bg-[#0C0C10] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EFE9] transition-colors hover:border-[#FF2A2A] hover:text-white"
             >
               RE-DROP ↻
@@ -223,6 +228,8 @@ export default function ToolsGravitySection() {
         {/* 2D Physics Gravity Arena (touch-action: none for full touch + mouse support) */}
         <div
           ref={arenaRef}
+          data-lenis-prevent
+          data-cursor="DRAG"
           className="relative h-[430px] w-full touch-none select-none overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08080C] shadow-[inset_0_0_80px_rgba(0,0,0,0.85)] cursor-grab active:cursor-grabbing sm:h-[480px]"
         >
           {/* Subtle architectural dot grid */}

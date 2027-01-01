@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useLenis } from '../layout/SmoothScroll';
+import { playPortalWhoosh } from '../../utils/soundFx';
 
 export default function IntroOverlay({ onLifted }) {
   const curtainRef = useRef(null);
@@ -86,6 +87,7 @@ export default function IntroOverlay({ onLifted }) {
   const triggerLift = useCallback(() => {
     if (isLifting || isDone || !curtainRef.current) return;
     setIsLifting(true);
+    playPortalWhoosh();
     onLifted?.();
 
     gsap.to(curtainRef.current, {
@@ -161,24 +163,37 @@ export default function IntroOverlay({ onLifted }) {
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* Stylized Watching Eyes */}
         <div className="mb-10 flex items-center gap-5 sm:gap-7">
-          {[leftPupilRef, rightPupilRef].map((pupilRef, idx) => (
+          <div
+            className="relative flex h-12 w-20 items-center justify-center overflow-hidden rounded-[50%] border border-white/15 bg-[#F2EFE9] shadow-[0_0_28px_rgba(255,42,42,0.16)] sm:h-14 sm:w-24"
+            style={{
+              transform: isBlinking ? 'scaleY(0.06)' : 'scaleY(1)',
+              transition: 'transform 105ms ease',
+            }}
+          >
             <div
-              key={idx}
-              className="relative flex h-12 w-20 items-center justify-center overflow-hidden rounded-[50%] border border-white/15 bg-[#F2EFE9] shadow-[0_0_28px_rgba(255,42,42,0.16)] sm:h-14 sm:w-24"
-              style={{
-                transform: isBlinking ? 'scaleY(0.06)' : 'scaleY(1)',
-                transition: 'transform 105ms ease',
-              }}
+              ref={leftPupilRef}
+              className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#050507] will-change-transform sm:h-8 sm:w-8"
             >
-              <div
-                ref={pupilRef}
-                className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#050507] will-change-transform sm:h-8 sm:w-8"
-              >
-                <div className="h-3.5 w-3.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
-              </div>
+              <div className="h-3.5 w-3.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
             </div>
-          ))}
+          </div>
+
+          <div
+            className="relative flex h-12 w-20 items-center justify-center overflow-hidden rounded-[50%] border border-white/15 bg-[#F2EFE9] shadow-[0_0_28px_rgba(255,42,42,0.16)] sm:h-14 sm:w-24"
+            style={{
+              transform: isBlinking ? 'scaleY(0.06)' : 'scaleY(1)',
+              transition: 'transform 105ms ease',
+            }}
+          >
+            <div
+              ref={rightPupilRef}
+              className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#050507] will-change-transform sm:h-8 sm:w-8"
+            >
+              <div className="h-3.5 w-3.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+            </div>
+          </div>
         </div>
 
         <span className="mb-3 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.34em] text-[#8E8E93] sm:text-xs">

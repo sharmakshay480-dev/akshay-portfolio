@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import PerspectiveText from '../ui/PerspectiveText';
 import KineticText from '../ui/KineticText';
 import { useLenis } from '../layout/SmoothScroll';
+import { isSfxEnabled, playTick, subscribeSfx, toggleSfx } from '../../utils/soundFx';
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
@@ -13,7 +14,10 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const magneticRef = useRef(null);
+  const [sfxOn, setSfxOn] = useState(() => isSfxEnabled());
   const lenis = useLenis();
+
+  useEffect(() => subscribeSfx(setSfxOn), []);
 
   const handleNavClick = (e, href) => {
     const target = document.querySelector(href);
@@ -56,12 +60,17 @@ export default function Navbar() {
         {/* Left: Brand */}
         <a
           href="#top"
+          onMouseEnter={playTick}
           onClick={(e) => {
             e.preventDefault();
-            lenis ? lenis.scrollTo(0, { duration: 1.2 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (lenis) {
+              lenis.scrollTo(0, { duration: 1.2 });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }}
           data-cursor="VIEW"
-          className="whitespace-nowrap font-display text-base font-extrabold tracking-[-0.03em] text-[#F4F4F5] sm:text-lg"
+          className="whitespace-nowrap font-display text-base font-extrabold tracking-[-0.03em] text-[#F2EFE9] sm:text-lg"
         >
           <KineticText waveHeight={-3}>AKSHAY</KineticText>
           <span className="text-[#FF2A2A]">.</span>
@@ -73,9 +82,10 @@ export default function Navbar() {
             <li key={item.label}>
               <a
                 href={item.href}
+                onMouseEnter={playTick}
                 onClick={(e) => handleNavClick(e, item.href)}
                 data-cursor="OPEN"
-                className="font-mono text-xs tracking-[0.14em] text-[#F4F4F5]/85 transition-colors hover:text-[#F4F4F5]"
+                className="font-mono text-xs tracking-[0.14em] text-[#F2EFE9]/85 transition-colors hover:text-[#F2EFE9]"
               >
                 <PerspectiveText label={item.label} cursorLabel="OPEN" />
               </a>
@@ -83,18 +93,54 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right: Magnetic CTA */}
-        <a
-          ref={magneticRef}
-          href="#contact"
-          onClick={(e) => handleNavClick(e, '#contact')}
-          onMouseMove={handleMagneticMove}
-          onMouseLeave={handleMagneticLeave}
-          data-cursor="OPEN"
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F4F4F5] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
-        >
-          <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
-        </a>
+        {/* Right: SFX Equalizer Toggle + Magnetic CTA */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleSfx}
+            data-cursor="OPEN"
+            aria-pressed={sfxOn}
+            aria-label="Toggle sound effects"
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+              sfxOn
+                ? 'border-[#FF2A2A]/60 bg-[#FF2A2A]/15 text-[#F2EFE9]'
+                : 'border-white/[0.1] bg-transparent text-[#8E8E93] hover:text-[#F2EFE9]'
+            }`}
+          >
+            {/* Equalizer-wave bars */}
+            <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
+              <span
+                className={`w-[2px] rounded-full transition-all duration-200 ${
+                  sfxOn ? 'h-3 animate-pulse bg-[#FF2A2A]' : 'h-1 bg-[#8E8E93]'
+                }`}
+              />
+              <span
+                className={`w-[2px] rounded-full transition-all duration-200 ${
+                  sfxOn ? 'h-2 animate-pulse bg-[#FF2A2A]' : 'h-1.5 bg-[#8E8E93]'
+                }`}
+              />
+              <span
+                className={`w-[2px] rounded-full transition-all duration-200 ${
+                  sfxOn ? 'h-2.5 animate-pulse bg-[#FF2A2A]' : 'h-1 bg-[#8E8E93]'
+                }`}
+              />
+            </span>
+            <span>SFX: {sfxOn ? 'ON' : 'OFF'}</span>
+          </button>
+
+          <a
+            ref={magneticRef}
+            href="#contact"
+            onMouseEnter={playTick}
+            onClick={(e) => handleNavClick(e, '#contact')}
+            onMouseMove={handleMagneticMove}
+            onMouseLeave={handleMagneticLeave}
+            data-cursor="OPEN"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F2EFE9] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
+          >
+            <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
+          </a>
+        </div>
       </nav>
     </motion.header>
   );

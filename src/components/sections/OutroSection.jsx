@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '../layout/SmoothScroll';
 import { portfolioData } from '../../data/portfolioData';
 import KineticText from '../ui/KineticText';
+import ChromaticText from '../ui/ChromaticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,9 +141,11 @@ export default function OutroSection() {
                 textShadow: '0 0 55px rgba(255, 42, 42, 0.28)',
               }}
             >
-              <KineticText liquid waveHeight={-10}>
-                THANK YOU
-              </KineticText>
+              <ChromaticText>
+                <KineticText liquid waveHeight={-10}>
+                  THANK YOU
+                </KineticText>
+              </ChromaticText>
             </h2>
 
             <p className="mt-4 max-w-lg font-editorial text-2xl italic text-[#F2EFE9]/85 sm:text-3xl">

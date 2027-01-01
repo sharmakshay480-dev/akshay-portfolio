@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ChromaticText from '../ui/ChromaticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -113,6 +114,7 @@ export default function StatementSection() {
 
   return (
     <section
+      id="statement"
       ref={sectionRef}
       aria-label="Creative statement"
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 text-center"
@@ -149,7 +151,7 @@ export default function StatementSection() {
               textShadow: '0 0 65px rgba(255, 42, 42, 0.45)',
             }}
           >
-            BAD
+            <ChromaticText scrollReactive>BAD</ChromaticText>
           </span>
           <span
             ref={ideasWordRef}

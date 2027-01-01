@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
+import ChromaticText from '../ui/ChromaticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,7 +172,9 @@ export default function HeroSection({ revealed = true }) {
                   filter: 'drop-shadow(0 0 50px rgba(255, 42, 42, 0.38))',
                 }}
               >
-                <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>
+                <ChromaticText scrollReactive>
+                  <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>
+                </ChromaticText>
               </h1>
             </div>
           </div>

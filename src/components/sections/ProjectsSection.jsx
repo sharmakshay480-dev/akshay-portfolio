@@ -2,6 +2,10 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
+import ChromaticText from '../ui/ChromaticText';
+import IrisTransition from '../ui/IrisTransition';
+import HoloTiltFrame from '../ui/HoloTiltFrame';
+import { playPortalWhoosh, playTick } from '../../utils/soundFx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -188,13 +192,22 @@ export default function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isExitingChamber, setIsExitingChamber] = useState(false);
+  const [chamberIris, setChamberIris] = useState({ key: 0, mode: 'open' });
+
+  const openChamber = useCallback((project) => {
+    playPortalWhoosh();
+    setSelectedProject(project);
+    setChamberIris((prev) => ({ key: prev.key + 1, mode: 'open' }));
+  }, []);
 
   const closeChamber = useCallback(() => {
+    playPortalWhoosh();
     setIsExitingChamber(true);
+    setChamberIris((prev) => ({ key: prev.key + 1, mode: 'close' }));
     setTimeout(() => {
       setSelectedProject(null);
       setIsExitingChamber(false);
-    }, 280);
+    }, 320);
   }, []);
 
   useEffect(() => {
@@ -486,7 +499,7 @@ export default function ProjectsSection() {
                       className="font-mono text-[11px] font-medium tracking-[0.24em]"
                       style={{ color: isActive ? project.accent : '#8E8E93' }}
                     >
-                      {project.chapter}
+                      <ChromaticText>{project.chapter}</ChromaticText>
                     </span>
                     <span className="h-[1px] w-6 bg-white/15" />
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
@@ -498,7 +511,8 @@ export default function ProjectsSection() {
                     type="button"
                     data-cursor="OPEN"
                     aria-label={`Enter chamber for ${project.title}`}
-                    onClick={() => setSelectedProject(project)}
+                    onMouseEnter={playTick}
+                    onClick={() => openChamber(project)}
                     className={`arch-portal group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
                       isActive ? 'is-active' : ''
                     }`}
@@ -663,6 +677,9 @@ export default function ProjectsSection() {
         </div>
       </div>
 
+      {/* Mechanical Iris Shutter for Project Chambers */}
+      <IrisTransition triggerKey={chamberIris.key} mode={chamberIris.mode} />
+
       {/* Full-Screen Dark Exhibition Chamber View */}
       {selectedProject && (
         <div
@@ -758,7 +775,8 @@ export default function ProjectsSection() {
 
               <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <div
+                  <HoloTiltFrame
+                    accent={selectedProject.accent}
                     className="relative overflow-hidden rounded-2xl border bg-[#0A0A0E]/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
                     style={{ borderColor: selectedProject.accentSoft }}
                   >
@@ -795,7 +813,7 @@ export default function ProjectsSection() {
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </HoloTiltFrame>
                 </div>
 
                 <div className="flex flex-col justify-between lg:col-span-7">

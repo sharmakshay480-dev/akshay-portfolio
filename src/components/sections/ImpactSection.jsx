@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { playGlassBlip } from '../../utils/soundFx';
 
 const HIGHLIGHTS = [
   {
@@ -127,7 +128,10 @@ export default function ImpactSection() {
                 role="switch"
                 aria-checked={blueprintMode}
                 data-cursor="OPEN"
-                onClick={() => setBlueprintMode((prev) => !prev)}
+                onClick={() => {
+                  playGlassBlip();
+                  setBlueprintMode((prev) => !prev);
+                }}
                 className={`pointer-events-auto relative z-30 flex h-14 w-28 cursor-pointer items-center rounded-full border p-1.5 transition-all duration-300 ${
                   blueprintMode
                     ? 'border-sky-400 bg-sky-500/20 shadow-[0_0_28px_rgba(56,189,248,0.28)]'

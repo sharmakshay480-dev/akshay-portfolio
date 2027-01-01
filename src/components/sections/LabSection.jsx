@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
+import HoloTiltFrame from '../ui/HoloTiltFrame';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -316,21 +317,25 @@ export default function LabSection() {
                   backfaceVisibility: 'hidden',
                 }}
               >
-                <button
-                  type="button"
-                  data-cursor="OPEN"
-                  aria-expanded={isUnlocked}
-                  onClick={() =>
-                    setUnlockedId((prev) => (prev === card.id ? null : card.id))
-                  }
-                  className={`flex h-full w-full max-w-xl flex-col justify-between rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-300 sm:p-7 ${
-                    matrixMode
-                      ? 'border-[#00FF41]/55 bg-[#061108]/92 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
-                      : isActive
-                        ? 'border-[#EAB308]/70 bg-[#0E0E13]/95 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(234,179,8,0.14)]'
-                        : 'border-white/[0.1] bg-[#0A0A0E]/85 opacity-75'
-                  }`}
+                <HoloTiltFrame
+                  accent={accentColor}
+                  className="h-full w-full max-w-xl rounded-2xl"
                 >
+                  <button
+                    type="button"
+                    data-cursor="OPEN"
+                    aria-expanded={isUnlocked}
+                    onClick={() =>
+                      setUnlockedId((prev) => (prev === card.id ? null : card.id))
+                    }
+                    className={`flex h-full w-full flex-col justify-between rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-300 sm:p-7 ${
+                      matrixMode
+                        ? 'border-[#00FF41]/55 bg-[#061108]/92 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
+                        : isActive
+                          ? 'border-[#EAB308]/70 bg-[#0E0E13]/95 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(234,179,8,0.14)]'
+                          : 'border-white/[0.1] bg-[#0A0A0E]/85 opacity-75'
+                    }`}
+                  >
                   <div>
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span
@@ -389,6 +394,7 @@ export default function LabSection() {
                     </span>
                   </div>
                 </button>
+                </HoloTiltFrame>
               </div>
             );
           })}
