@@ -120,7 +120,7 @@ export default function StatementSection() {
       className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#050507] px-6 text-center"
       style={{ perspective: '1600px' }}
     >
-      {/* Lightweight GPU Deep-Space Nebula Bridge (zero blur) */}
+      {/* Lightweight Static Deep-Space Bridge (pure CSS radial-gradient, zero 3D mask/blur) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -129,23 +129,6 @@ export default function StatementSection() {
             radial-gradient(ellipse 60% 45% at 50% 35%, rgba(255, 42, 42, 0.12) 0%, rgba(13, 14, 31, 0.45) 45%, transparent 78%),
             radial-gradient(ellipse 75% 50% at 50% 85%, rgba(13, 14, 31, 0.55) 0%, transparent 75%)
           `,
-        }}
-      />
-
-      {/* Faint Receding Perspective Grid + Horizon Arc */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[42vh] opacity-25"
-        style={{
-          transform: 'perspective(850px) rotateX(70deg)',
-          transformOrigin: 'bottom center',
-          backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 42, 42, 0.18) 1px, transparent 1px)
-          `,
-          backgroundSize: '72px 72px',
-          maskImage: 'radial-gradient(ellipse at 50% 45%, black 15%, transparent 72%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 15%, transparent 72%)',
         }}
       />
 
@@ -232,7 +215,7 @@ export default function StatementSection() {
       </div>
 
       {/* Minimal Glowing Vertical Scroll Indicator -> CH. 01 */}
-      <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2">
+      <div className="pointer-events-none absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 opacity-85">
         <div
           className="h-9 w-[1px]"
           style={{
