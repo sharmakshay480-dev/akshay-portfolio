@@ -104,7 +104,7 @@ export default function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F2EFE9] sm:px-10 md:py-36"
+      className="relative overflow-hidden bg-[#050507] px-5 py-20 text-[#F2EFE9] sm:px-10 md:py-36"
       style={{ perspective: '1800px' }}
     >
       {/* Subtle Floating 3D Orbital Core Behind Section */}
@@ -162,16 +162,16 @@ export default function AboutSection() {
             className="absolute bottom-2 left-2.5 top-2 w-[2px] bg-[#FF2A2A] shadow-[0_0_18px_rgba(255,42,42,0.9)] sm:left-4"
           />
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {FLIGHT_LOG.map((entry, idx) => {
               const isOpen = hoveredIdx === idx;
               return (
                 <motion.article
                   key={entry.code}
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-8%' }}
-                  transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.48, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   onClick={() => setHoveredIdx((prev) => (prev === idx ? null : idx))}

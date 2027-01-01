@@ -87,7 +87,7 @@ export default function App() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen w-full bg-[#050507] text-[#F2EFE9]">
+      <div className="relative min-h-screen w-full overflow-x-hidden bg-[#050507] text-[#F2EFE9]">
         <CyberCursor />
         <CursorSpotlight />
         <NoiseOverlay />

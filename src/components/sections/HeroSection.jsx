@@ -177,7 +177,7 @@ export default function HeroSection({ revealed = true }) {
                 className="pointer-events-auto whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-transparent will-change-transform"
                 style={{
                   transformPerspective: 1200,
-                  fontSize: 'clamp(3.6rem, 15vw, 13.5rem)',
+                  fontSize: 'clamp(3.2rem, 15vw, 13.5rem)',
                   backgroundImage:
                     'linear-gradient(180deg, rgba(255, 65, 65, 0.72) 0%, rgba(255, 42, 42, 0.35) 55%, rgba(255, 42, 42, 0.08) 100%)',
                   WebkitBackgroundClip: 'text',
@@ -207,7 +207,7 @@ export default function HeroSection({ revealed = true }) {
               className="flex items-end justify-center will-change-transform"
             >
               {!imgError ? (
-                <div className="relative h-[52vw] max-h-[520px] min-h-[280px] w-auto">
+                <div className="relative h-[58vw] max-h-[520px] min-h-[260px] w-auto max-w-[88vw]">
                   <div
                     aria-hidden="true"
                     className="portrait-aura-glow pointer-events-none absolute inset-x-4 bottom-2 top-10 rounded-full"
@@ -259,7 +259,7 @@ export default function HeroSection({ revealed = true }) {
           >
             <span
               className="whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-[#FF2A2A]"
-              style={{ fontSize: 'clamp(3.6rem, 15vw, 13.5rem)' }}
+              style={{ fontSize: 'clamp(3.2rem, 15vw, 13.5rem)' }}
             >
               PORTFOLIO
             </span>

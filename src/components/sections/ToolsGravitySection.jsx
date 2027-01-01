@@ -114,7 +114,8 @@ export default function ToolsGravitySection() {
       const baseX = pad + ((col + 0.5) / cols) * usableW;
       const jitterX = (Math.random() - 0.5) * Math.min(36, usableW / cols);
       const spawnX = Math.max(pad, Math.min(width - pad, baseX + jitterX));
-      const spawnY = 30 + row * 46 + (Math.random() - 0.5) * 10;
+      const rowStep = width < 640 ? 36 : 46;
+      const spawnY = 26 + row * rowStep + (Math.random() - 0.5) * 8;
 
       const body = Bodies.rectangle(spawnX, spawnY, w, h, {
         chamfer: { radius: h / 2 },
@@ -217,7 +218,8 @@ export default function ToolsGravitySection() {
       id="stack"
       ref={sectionRef}
       aria-labelledby="tools-gravity-heading"
-      className="relative z-20 bg-[#050507] px-6 py-20 text-[#F2EFE9] sm:px-10 md:py-24"
+      style={{ touchAction: 'pan-y' }}
+      className="relative z-20 bg-[#050507] px-5 py-16 text-[#F2EFE9] sm:px-10 md:py-24"
     >
       <div className="mx-auto max-w-6xl">
         {/* Heading with Thin Crimson Vertical Bar */}
@@ -263,7 +265,7 @@ export default function ToolsGravitySection() {
           ref={arenaRef}
           data-lenis-prevent
           data-cursor="DRAG"
-          className="relative h-[430px] w-full touch-none select-none overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08080C] shadow-[inset_0_0_80px_rgba(0,0,0,0.85)] cursor-grab active:cursor-grabbing sm:h-[480px]"
+          className="relative h-[62vh] max-h-[460px] min-h-[340px] w-full touch-none select-none overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08080C] shadow-[inset_0_0_80px_rgba(0,0,0,0.85)] cursor-grab active:cursor-grabbing md:h-[480px] md:max-h-none"
         >
           {/* Subtle architectural dot grid */}
           <div
@@ -283,7 +285,7 @@ export default function ToolsGravitySection() {
                 pillRefs.current[idx] = el;
               }}
               style={{ opacity: 0 }}
-              className={`pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full border px-5 py-2.5 font-mono text-xs font-medium tracking-[0.06em] sm:px-6 sm:py-3 sm:text-sm ${VARIANT_STYLES[pill.variant]}`}
+              className={`pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full border px-3.5 py-2 font-mono text-[11px] font-medium tracking-[0.05em] md:px-6 md:py-3 md:text-sm md:tracking-[0.06em] ${VARIANT_STYLES[pill.variant]}`}
             >
               {pill.label}
             </div>

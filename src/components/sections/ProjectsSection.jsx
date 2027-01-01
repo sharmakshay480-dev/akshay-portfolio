@@ -195,6 +195,7 @@ export default function ProjectsSection() {
   const doorRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const [swungId, setSwungId] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
@@ -217,6 +218,21 @@ export default function ProjectsSection() {
     setSelectedProject(project);
     setChamberIris((prev) => ({ key: prev.key + 1, mode: 'open' }));
   }, []);
+
+  const handleDoorActivate = useCallback(
+    (project, event) => {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        setSwungId(project.id);
+        setTimeout(() => {
+          setSwungId(null);
+          openChamber(project, event);
+        }, 260);
+        return;
+      }
+      openChamber(project, event);
+    },
+    [openChamber]
+  );
 
   const closeChamber = useCallback(() => {
     playPortalWhoosh();
@@ -245,13 +261,15 @@ export default function ProjectsSection() {
     };
   }, [selectedProject, closeChamber]);
 
-  // GSAP Pinned 3D Orbit / Architectural Portal Stage
+  // GSAP Pinned 3D Orbit (Desktop >= 768px) + Native Snap-Swipe Carousel (Mobile < 768px)
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return undefined;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
       const getTravelDistance = () => {
         const cards = doorRefs.current.filter(Boolean);
         if (cards.length < 2) return 0;
@@ -364,9 +382,38 @@ export default function ProjectsSection() {
           onRefresh: setInitialOffset,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    // Reset inline transforms on mobile resize
+    mm.add('(max-width: 767px)', () => {
+      gsap.set(track, { clearProps: 'transform' });
+      doorRefs.current.forEach((el) => {
+        if (el) {
+          el.style.transform = '';
+          el.style.opacity = '';
+        }
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const handleMobileCarouselScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track || window.innerWidth >= 768) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let minDiff = Infinity;
+    doorRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const elCenter = el.offsetLeft + el.offsetWidth / 2;
+      const diff = Math.abs(elCenter - center);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    setActiveIndex(closest);
   }, []);
 
   return (
@@ -409,6 +456,10 @@ export default function ProjectsSection() {
         .arch-portal:hover .arch-door-panel,
         .arch-portal:focus-visible .arch-door-panel {
           transform: rotateY(-65deg);
+        }
+
+        .arch-portal.is-swung .arch-door-panel {
+          transform: rotateY(-45deg);
         }
 
         .arch-floor-beam {
@@ -528,21 +579,24 @@ export default function ProjectsSection() {
           </div>
         </header>
 
-        {/* Horizontal 3D Orbit Doors */}
+        {/* Horizontal 3D Orbit Doors (Desktop) / Snap-Swipe Carousel (Mobile) */}
         <div className="relative z-10 my-auto w-full overflow-visible py-6">
           <div
             ref={trackRef}
-            className="flex w-max items-center gap-12 will-change-transform sm:gap-20 md:gap-28"
+            onScroll={handleMobileCarouselScroll}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 will-change-transform md:w-max md:snap-none md:items-center md:gap-28 md:overflow-visible md:px-0 md:pb-0"
+            style={{ scrollbarWidth: 'none' }}
           >
             {PROJECTS.map((project, idx) => {
               const isActive = idx === activeIndex;
+              const isSwung = swungId === project.id;
               return (
                 <div
                   key={project.id}
                   ref={(el) => {
                     doorRefs.current[idx] = el;
                   }}
-                  className="flex w-[265px] shrink-0 flex-col items-center will-change-transform sm:w-[295px]"
+                  className="flex w-[78vw] max-w-[305px] shrink-0 snap-center flex-col items-center will-change-transform md:w-[295px] md:max-w-none md:snap-align-none"
                 >
                   {/* Chapter Plate Above Door */}
                   <div className="mb-3 flex items-center gap-2.5">
@@ -563,11 +617,11 @@ export default function ProjectsSection() {
                     data-cursor="OPEN"
                     aria-label={`Enter chamber for ${project.title}`}
                     onMouseEnter={playTick}
-                    onClick={(e) => openChamber(project, e)}
+                    onClick={(e) => handleDoorActivate(project, e)}
                     style={{ animationDelay: `${idx * 0.65}s` }}
                     className={`arch-portal zero-g-float group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
                       isActive ? 'is-active' : ''
-                    }`}
+                    } ${isSwung ? 'is-swung' : ''}`}
                   >
                     {/* Recessed Obsidian/Metallic Arch Frame with LED Perimeter Trim */}
                     <div
@@ -722,8 +776,36 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Bottom Hint */}
-        <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93] sm:px-10">
+        {/* Mobile Dot Indicators + SWIPE • CH. 01 / 04 */}
+        <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-6 md:hidden">
+          <div className="flex items-center gap-2.5">
+            {PROJECTS.map((project, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  aria-label={`Jump to ${project.title}`}
+                  onClick={() => {
+                    const el = doorRefs.current[idx];
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                  }}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    active ? 'w-7 bg-[#FF2A2A]' : 'w-2 bg-white/25'
+                  }`}
+                />
+              );
+            })}
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+            SWIPE • {PROJECTS[activeIndex]?.chapter} / 04
+          </span>
+        </div>
+
+        {/* Bottom Hint (Desktop) */}
+        <div className="relative z-20 mx-auto hidden w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93] sm:px-10 md:flex">
           <span>SCROLL TO ORBIT PORTALS</span>
           <span>CLICK DOOR TO ENTER CHAMBER</span>
         </div>
@@ -777,7 +859,18 @@ export default function ProjectsSection() {
             style={{ backgroundColor: selectedProject.accentSoft }}
           />
 
-          <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-6 py-8 sm:px-10 md:py-12">
+          {/* Thumb-Friendly Sticky Mobile Exit Pill */}
+          <div className="fixed bottom-5 left-1/2 z-30 -translate-x-1/2 md:hidden">
+            <button
+              type="button"
+              onClick={closeChamber}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0C0C10]/95 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F2EFE9] shadow-[0_12px_36px_rgba(0,0,0,0.85)]"
+            >
+              ← EXIT
+            </button>
+          </div>
+
+          <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-6 pb-24 pt-8 sm:px-10 md:py-12">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
                 <span

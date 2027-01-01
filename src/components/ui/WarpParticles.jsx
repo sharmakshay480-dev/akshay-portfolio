@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLenis } from '../layout/SmoothScroll';
 
 const getStarCount = () =>
-  typeof window !== 'undefined' && window.innerWidth < 768 ? 55 : 75;
+  typeof window !== 'undefined' && window.innerWidth < 768 ? 45 : 75;
 
 export default function WarpParticles() {
   const canvasRef = useRef(null);

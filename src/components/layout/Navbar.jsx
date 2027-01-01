@@ -57,7 +57,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111115]/80 px-5 py-2.5 backdrop-blur-md sm:px-7"
+        className="flex items-center justify-between gap-2 rounded-full border border-white/[0.08] bg-[#111115]/80 px-3.5 py-2 backdrop-blur-md sm:px-7 sm:py-2.5"
       >
         {/* Left: Brand */}
         <a
@@ -96,14 +96,14 @@ export default function Navbar() {
         </ul>
 
         {/* Right: SFX Equalizer Toggle + Magnetic CTA */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={toggleSfx}
             data-cursor="OPEN"
             aria-pressed={sfxOn}
             aria-label="Toggle sound effects"
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors sm:gap-2 sm:px-3 sm:tracking-[0.16em] ${
               sfxOn
                 ? 'border-[#FF2A2A]/60 bg-[#FF2A2A]/15 text-[#F2EFE9]'
                 : 'border-white/[0.1] bg-transparent text-[#8E8E93] hover:text-[#F2EFE9]'
@@ -127,7 +127,8 @@ export default function Navbar() {
                 }`}
               />
             </span>
-            <span>AUDIO: {sfxOn ? 'ON' : 'OFF'}</span>
+            <span className="hidden sm:inline">AUDIO: </span>
+            <span>{sfxOn ? 'ON' : 'OFF'}</span>
           </button>
 
           <a
@@ -138,7 +139,7 @@ export default function Navbar() {
             onMouseMove={handleMagneticMove}
             onMouseLeave={handleMagneticLeave}
             data-cursor="OPEN"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#08080A]/90 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#F2EFE9] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)]"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#08080A]/90 px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#F2EFE9] transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#FF2A2A] hover:bg-[#FF2A2A] hover:text-white hover:shadow-[0_0_25px_rgba(255,42,42,0.4)] sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
           >
             <KineticText waveHeight={-3}>Let&apos;s Talk</KineticText>
           </a>

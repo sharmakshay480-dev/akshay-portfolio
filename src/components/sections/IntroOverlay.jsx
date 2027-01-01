@@ -29,22 +29,31 @@ export default function IntroOverlay({ onLifted }) {
     };
   }, [isDone, lenis]);
 
-  // Smooth cursor-tracking pupils
+  // Smooth cursor-tracking pupils (with gentle idle gaze on touch/mobile)
   useEffect(() => {
     if (isDone) return undefined;
 
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let rafId = null;
+    let lastMouseTime = 0;
 
     const onMouseMove = (e) => {
+      lastMouseTime = performance.now();
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       target.x = Math.max(-1, Math.min(1, nx)) * 12;
       target.y = Math.max(-1, Math.min(1, ny)) * 7;
     };
 
-    const tick = () => {
+    const tick = (now = 0) => {
+      // Gentle idle gaze drift when no recent mouse movement (mobile / idle)
+      if (now - lastMouseTime > 1600) {
+        const t = now * 0.0012;
+        target.x = Math.sin(t * 0.9) * 6.5;
+        target.y = Math.cos(t * 0.65) * 3;
+      }
+
       current.x += (target.x - current.x) * 0.14;
       current.y += (target.y - current.y) * 0.14;
 
@@ -240,7 +249,7 @@ export default function IntroOverlay({ onLifted }) {
             onMouseLeave={handleWordmarkLeave}
             className="wordmark-shimmer relative z-10 flex flex-nowrap items-baseline justify-center whitespace-nowrap font-poster uppercase leading-[0.86] tracking-[-0.02em] text-[#F2EFE9] transition-transform duration-200 ease-out will-change-transform"
             style={{
-              fontSize: 'clamp(3.2rem, 11vw, 9.5rem)',
+              fontSize: 'clamp(2.25rem, 10.6vw, 9.5rem)',
               transformStyle: 'preserve-3d',
             }}
           >
@@ -324,8 +333,8 @@ export default function IntroOverlay({ onLifted }) {
         </div>
       </div>
 
-      {/* Right-Edge Interactive Cue */}
-      <div className="pointer-events-none fixed right-5 top-1/2 z-20 -translate-y-1/2 sm:right-9">
+      {/* Right-Edge Interactive Cue (Desktop) */}
+      <div className="pointer-events-none fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 md:block md:right-9">
         <div className="flex animate-bounce items-center gap-2 rounded-full border border-white/15 bg-[#0C0C10]/95 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE9]">
           <span className="text-[#FF2A2A]">↑</span>
           <span>LIFT STAGE</span>
@@ -333,9 +342,16 @@ export default function IntroOverlay({ onLifted }) {
       </div>
 
       {/* Bottom Cue */}
-      <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
-        <span>CLICK OR SCROLL TO ENTER</span>
-        <span>ACT 01</span>
+      <div className="flex w-full flex-col items-center gap-4">
+        <div className="flex animate-bounce items-center gap-2 rounded-full border border-[#FF2A2A]/45 bg-[#0C0C10]/95 px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#F2EFE9] md:hidden">
+          <span>TAP TO ENTER</span>
+          <span className="text-[#FF2A2A]">↑</span>
+        </div>
+
+        <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93] sm:text-[11px] sm:tracking-[0.22em]">
+          <span>CLICK OR SCROLL TO ENTER</span>
+          <span>ACT 01</span>
+        </div>
       </div>
     </div>
   );

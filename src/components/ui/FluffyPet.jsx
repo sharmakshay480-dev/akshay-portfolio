@@ -6,9 +6,21 @@ export default function FluffyPet() {
   const leftPupilRef = useRef(null);
   const rightPupilRef = useRef(null);
   const [isBlinking, setIsBlinking] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
 
-  // Periodic natural blink
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  // Periodic natural blink (desktop only)
+  useEffect(() => {
+    if (!isDesktop) return undefined;
     let timeoutId = null;
     const scheduleBlink = () => {
       const delay = 2600 + Math.random() * 2600;
@@ -24,10 +36,11 @@ export default function FluffyPet() {
     return () => {
       if (timeoutId) clearTimeout(timeoutId);
     };
-  }, []);
+  }, [isDesktop]);
 
-  // Lazy ~0.9s-lagging physics, glowing light trail, minimal target dot & puff loop
+  // Lazy ~0.9s-lagging physics, glowing light trail, minimal target dot & puff loop (desktop only)
   useEffect(() => {
+    if (!isDesktop) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
@@ -206,7 +219,21 @@ export default function FluffyPet() {
       window.removeEventListener('pointerdown', onPointerDown);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isDesktop]);
+
+  if (!isDesktop) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-4 right-4 z-40 flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0A0E]/65 px-2.5 py-1 opacity-55"
+      >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF2A2A]" />
+        <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-[#F2EFE9]/80">
+          LIVE
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div

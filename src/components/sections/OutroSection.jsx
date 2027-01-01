@@ -84,7 +84,7 @@ export default function OutroSection() {
       id="contact"
       ref={footerRef}
       aria-labelledby="outro-heading"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-6 pb-10 pt-24 text-[#F2EFE9] sm:px-10 md:pt-32"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-5 pb-12 pt-20 text-[#F2EFE9] sm:px-10 md:pt-32"
       style={{ perspective: '1800px' }}
     >
       <div
@@ -110,13 +110,13 @@ export default function OutroSection() {
             </div>
 
             {!imgFailed ? (
-              <div className="relative z-10 h-[360px] w-auto sm:h-[420px]">
+              <div className="relative z-10 h-[300px] w-auto max-w-[82vw] sm:h-[420px]">
                 <PortraitEmbers className="z-20" />
                 <img
                   src="/me-outro.png"
                   alt="Akshay Sharma"
                   onError={() => setImgFailed(true)}
-                  className="relative z-20 h-full w-auto object-contain object-bottom opacity-100 grayscale contrast-125"
+                  className="relative z-20 mx-auto h-full w-auto object-contain object-bottom opacity-100 grayscale contrast-125"
                 />
               </div>
             ) : (
@@ -130,7 +130,7 @@ export default function OutroSection() {
           </div>
 
           {/* Right: Single-Line THANK YOU + Magnetic LET'S TALK */}
-          <div className="flex flex-col items-start text-left lg:col-span-7">
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#FF2A2A]">
               // FINALE // CURTAIN CALL
             </span>
@@ -139,7 +139,7 @@ export default function OutroSection() {
               id="outro-heading"
               className="mt-4 whitespace-nowrap font-poster uppercase leading-[0.86] tracking-[0.02em] text-[#F2EFE9]"
               style={{
-                fontSize: 'clamp(3.2rem, 10.5vw, 8.8rem)',
+                fontSize: 'clamp(2.85rem, 11.2vw, 8.8rem)',
                 textShadow: '0 0 55px rgba(255, 42, 42, 0.28)',
               }}
             >
@@ -155,7 +155,7 @@ export default function OutroSection() {
             </p>
 
             {/* Magnetic LET'S TALK Button */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-4 lg:w-auto lg:justify-start">
               <motion.a
                 ref={talkBtnRef}
                 href={emailUrl}
@@ -168,7 +168,7 @@ export default function OutroSection() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.95 }}
                 data-cursor="OPEN"
-                className={`inline-flex items-center gap-3 rounded-full px-8 py-4 font-arch text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
+                className={`inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 font-arch text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 sm:w-auto ${
                   talkPressed
                     ? 'bg-[#F2EFE9] text-[#050507] shadow-[0_0_40px_rgba(242,239,233,0.65)]'
                     : 'bg-[#FF2A2A] text-white shadow-[0_0_32px_rgba(255,42,42,0.45)] hover:rounded-xl hover:shadow-[0_0_48px_rgba(255,42,42,0.75)]'
@@ -215,7 +215,7 @@ export default function OutroSection() {
             <a
               href={emailUrl}
               data-cursor="OPEN"
-              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
             >
               sharmakshay480@gmail.com
             </a>
@@ -224,7 +224,7 @@ export default function OutroSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="OPEN"
-              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
             >
               GitHub ↗
             </a>
@@ -233,7 +233,7 @@ export default function OutroSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="OPEN"
-              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
             >
               LinkedIn ↗
             </a>

@@ -160,6 +160,17 @@ export default function LabSection() {
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [unlockedId, setUnlockedId] = useState(null);
   const [activeCylinderIdx, setActiveCylinderIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -173,7 +184,7 @@ export default function LabSection() {
   }, []);
 
   const angleStep = 38;
-  const radius = 295;
+  const radius = isMobile ? 215 : 295;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -284,8 +295,8 @@ export default function LabSection() {
           </h2>
         </div>
 
-        <div className="flex items-center gap-4">
-          <span className="hidden font-mono text-xs font-medium tracking-[0.2em] text-[#8E8E93] sm:inline">
+        <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
+          <span className="font-mono text-xs font-medium tracking-[0.2em] text-[#8E8E93]">
             0{activeCylinderIdx + 1} / 0{LAB_CARDS.length}
           </span>
 
@@ -295,7 +306,7 @@ export default function LabSection() {
             aria-checked={matrixMode}
             data-cursor="OPEN"
             onClick={() => setMatrixMode((prev) => !prev)}
-            className={`inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] transition-all duration-300 ${
+            className={`inline-flex items-center gap-3 rounded-full border px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] transition-all duration-300 sm:py-2.5 ${
               matrixMode
                 ? 'border-[#00FF41]/70 bg-[#00FF41]/15 text-[#00FF41] shadow-[0_0_28px_rgba(0,255,65,0.28)]'
                 : 'border-[#EAB308]/40 bg-[#0C0C10]/90 text-[#EAB308] hover:border-[#EAB308]'
@@ -338,7 +349,7 @@ export default function LabSection() {
                 }}
               >
                 <div
-                  className="zero-g-float h-full w-full max-w-xl"
+                  className="zero-g-float h-full w-[82vw] max-w-[310px] md:w-full md:max-w-xl"
                   style={{ animationDelay: `${idx * 0.6}s` }}
                 >
                   <HoloTiltFrame
