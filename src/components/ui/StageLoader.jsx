@@ -18,8 +18,13 @@ function getTelemetryIndex(pct) {
 export default function StageLoader({ onComplete }) {
   const rootRef = useRef(null);
   const barRef = useRef(null);
+  const onCompleteRef = useRef(onComplete);
   const [percent, setPercent] = useState(0);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const counter = { value: 0 };
@@ -28,7 +33,7 @@ export default function StageLoader({ onComplete }) {
       const tl = gsap.timeline({
         onComplete: () => {
           setDone(true);
-          onComplete?.();
+          onCompleteRef.current?.();
         },
       });
 
@@ -58,7 +63,7 @@ export default function StageLoader({ onComplete }) {
     }, rootRef);
 
     return () => ctx.revert();
-  }, [onComplete]);
+  }, []);
 
   if (done) return null;
 

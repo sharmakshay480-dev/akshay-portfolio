@@ -57,7 +57,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111115]/75 px-5 py-2.5 backdrop-blur-xl sm:px-7"
+        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111115]/80 px-5 py-2.5 backdrop-blur-md sm:px-7"
       >
         {/* Left: Brand */}
         <a

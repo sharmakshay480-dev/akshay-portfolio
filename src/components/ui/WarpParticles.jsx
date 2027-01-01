@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useLenis } from '../layout/SmoothScroll';
 
-const STAR_COUNT = 140;
+const getStarCount = () =>
+  typeof window !== 'undefined' && window.innerWidth < 768 ? 55 : 75;
 
 export default function WarpParticles() {
   const canvasRef = useRef(null);
@@ -51,17 +52,22 @@ export default function WarpParticles() {
     const depth = 1000;
 
     const resize = () => {
+      const dpr = 1;
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = width / 2;
       cy = height / 2;
     };
     resize();
     window.addEventListener('resize', resize);
 
-    const stars = Array.from({ length: STAR_COUNT }, (_, i) => ({
+    const starCount = getStarCount();
+    const stars = Array.from({ length: starCount }, (_, i) => ({
       x: (Math.random() - 0.5) * width * 1.8,
       y: (Math.random() - 0.5) * height * 1.8,
       z: Math.random() * depth + 1,
@@ -72,8 +78,13 @@ export default function WarpParticles() {
 
     let smoothedVel = 0;
     let rafId = null;
+    let lastDraw = 0;
 
-    const tick = () => {
+    const tick = (now = 0) => {
+      rafId = requestAnimationFrame(tick);
+      if (now - lastDraw < 32) return;
+      lastDraw = now;
+
       const inOverdrive = Date.now() < overdriveUntilRef.current;
       if (inOverdrive) {
         velocityRef.current = Math.max(velocityRef.current, 42);
@@ -132,8 +143,6 @@ export default function WarpParticles() {
           ctx.fill();
         }
       }
-
-      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);

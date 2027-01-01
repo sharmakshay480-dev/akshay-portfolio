@@ -89,9 +89,15 @@ function MatrixRainCanvas({ active }) {
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      canvas.width = parent.clientWidth;
-      canvas.height = parent.clientHeight;
-      columns = Math.ceil(canvas.width / fontSize);
+      const dpr = 1;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      columns = Math.ceil(w / fontSize);
       drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -30));
     };
 
@@ -151,8 +157,20 @@ export default function LabSection() {
   const sectionRef = useRef(null);
   const cylinderRef = useRef(null);
   const [matrixMode, setMatrixMode] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [unlockedId, setUnlockedId] = useState(null);
   const [activeCylinderIdx, setActiveCylinderIdx] = useState(0);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.02 }
+    );
+    obs.observe(section);
+    return () => obs.disconnect();
+  }, []);
 
   const angleStep = 38;
   const radius = 295;
@@ -176,7 +194,7 @@ export default function LabSection() {
             start: 'top top',
             end: '+=1850',
             pin: true,
-            scrub: 1.2,
+            scrub: 1,
             anticipatePin: 1,
             onUpdate: (self) => {
               const idx = Math.round(self.progress * (LAB_CARDS.length - 1));
@@ -197,7 +215,9 @@ export default function LabSection() {
       id="lab"
       ref={sectionRef}
       aria-labelledby="lab-heading"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] px-6 py-20 text-[#F2EFE9] sm:px-10"
+      className={`relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] px-6 py-20 text-[#F2EFE9] sm:px-10 ${
+        isSectionVisible ? '' : 'pause-offscreen'
+      }`}
     >
       <style>{`
         @keyframes cautionScrollLeft {
@@ -217,7 +237,7 @@ export default function LabSection() {
       `}</style>
 
       {/* Live Matrix Rain Canvas */}
-      <MatrixRainCanvas active={matrixMode} />
+      <MatrixRainCanvas active={matrixMode && isSectionVisible} />
 
       {/* Top & Bottom Diagonal Scrolling Caution Tape Bands */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
@@ -332,12 +352,12 @@ export default function LabSection() {
                     onClick={() =>
                       setUnlockedId((prev) => (prev === card.id ? null : card.id))
                     }
-                    className={`flex h-full w-full flex-col justify-between rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-300 sm:p-7 ${
+                    className={`flex h-full w-full flex-col justify-between rounded-2xl border p-6 text-left transition-[transform,opacity,border-color] duration-300 sm:p-7 ${
                       matrixMode
-                        ? 'border-[#00FF41]/55 bg-[#061108]/92 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
+                        ? 'border-[#00FF41]/55 bg-[#061108]/95 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
                         : isActive
-                          ? 'border-[#EAB308]/70 bg-[#0E0E13]/95 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(234,179,8,0.14)]'
-                          : 'border-white/[0.1] bg-[#0A0A0E]/85 opacity-75'
+                          ? 'border-[#EAB308]/70 bg-[#0E0E13]/96 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(234,179,8,0.14)]'
+                          : 'border-white/[0.1] bg-[#0A0A0E]/92 opacity-75'
                     }`}
                   >
                   <div>

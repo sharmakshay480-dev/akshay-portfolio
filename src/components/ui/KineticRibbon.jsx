@@ -70,7 +70,7 @@ export default function KineticRibbon({
       className="relative z-20 -mx-6 my-4 overflow-hidden py-4 select-none sm:-mx-10"
     >
       <div
-        className={`w-[112%] -ml-[6%] border-y py-3 backdrop-blur-sm ${
+        className={`w-[112%] -ml-[6%] border-y py-3 ${
           accent
             ? 'border-[#FF2A2A]/45 bg-[#FF2A2A]/12 text-[#F2EFE9]'
             : 'border-white/[0.1] bg-[#0B0B10]/90 text-[#F2EFE9]'

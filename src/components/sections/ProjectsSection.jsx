@@ -194,7 +194,19 @@ export default function ProjectsSection() {
   const trackRef = useRef(null);
   const doorRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.02 }
+    );
+    obs.observe(section);
+    return () => obs.disconnect();
+  }, []);
   const [isExitingChamber, setIsExitingChamber] = useState(false);
   const [chamberIris, setChamberIris] = useState({ key: 0, mode: 'open' });
 
@@ -362,7 +374,9 @@ export default function ProjectsSection() {
       id="work"
       ref={sectionRef}
       aria-labelledby="selected-work-heading"
-      className="relative flex min-h-[115vh] w-full flex-col justify-between overflow-hidden bg-[#050507] py-24 text-[#F2EFE9] md:py-32"
+      className={`relative flex min-h-[115vh] w-full flex-col justify-between overflow-hidden bg-[#050507] py-24 text-[#F2EFE9] md:py-32 ${
+        isSectionVisible ? '' : 'pause-offscreen'
+      }`}
     >
       {/* Prominent 3D Orbital Core / Spaceship Silhouette in Stage 3 */}
       <div
@@ -373,26 +387,28 @@ export default function ProjectsSection() {
       </div>
       <style>{`
         .arch-portal {
-          perspective: 1800px;
+          perspective: 1400px;
         }
 
         .arch-chamber {
           transform-style: preserve-3d;
+          transform: translateZ(0);
+          backface-visibility: hidden;
         }
 
         .arch-door-panel {
           transform-origin: left center;
           transform: rotateY(0deg);
-          transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+          transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
           transform-style: preserve-3d;
           backface-visibility: hidden;
+          will-change: transform;
         }
 
         .arch-portal.is-active .arch-door-panel,
         .arch-portal:hover .arch-door-panel,
         .arch-portal:focus-visible .arch-door-panel {
-          transform: rotateY(-66deg);
-          box-shadow: 28px 14px 55px rgba(0, 0, 0, 0.92);
+          transform: rotateY(-65deg);
         }
 
         .arch-floor-beam {
@@ -548,7 +564,7 @@ export default function ProjectsSection() {
                     aria-label={`Enter chamber for ${project.title}`}
                     onMouseEnter={playTick}
                     onClick={(e) => openChamber(project, e)}
-                    style={{ animationDelay: `${index * 0.65}s` }}
+                    style={{ animationDelay: `${idx * 0.65}s` }}
                     className={`arch-portal zero-g-float group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
                       isActive ? 'is-active' : ''
                     }`}

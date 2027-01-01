@@ -116,7 +116,7 @@ export default function OutroSection() {
                   src="/me-outro.png"
                   alt="Akshay Sharma"
                   onError={() => setImgFailed(true)}
-                  className="portrait-rim-pulse relative z-10 h-full w-auto object-contain object-bottom grayscale contrast-125"
+                  className="relative z-20 h-full w-auto object-contain object-bottom opacity-100 grayscale contrast-125"
                 />
               </div>
             ) : (

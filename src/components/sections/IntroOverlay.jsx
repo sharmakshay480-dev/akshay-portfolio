@@ -175,11 +175,12 @@ export default function IntroOverlay({ onLifted }) {
     >
       <style>{`
         @keyframes crimsonShimmer {
-          0%, 100% { filter: drop-shadow(0 0 18px rgba(255,42,42,0.45)); }
-          50% { filter: drop-shadow(0 0 38px rgba(255,42,42,0.85)); }
+          0%, 100% { opacity: 0.92; }
+          50% { opacity: 1; }
         }
         .wordmark-shimmer {
           animation: crimsonShimmer 3.2s ease-in-out infinite;
+          text-shadow: 0 0 28px rgba(255, 42, 42, 0.42);
         }
       `}</style>
 
@@ -245,8 +246,8 @@ export default function IntroOverlay({ onLifted }) {
           >
             <span className="inline-flex items-baseline" style={{ transformStyle: 'preserve-3d' }}>
               <motion.span
-                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -180, rotateX: 25, scale: 0.92 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.62, delay: 0.03, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block text-[1.28em] font-bold will-change-transform"
@@ -254,8 +255,8 @@ export default function IntroOverlay({ onLifted }) {
                 A
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -90, rotateX: 14, scale: 0.96 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.58, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block will-change-transform"
@@ -263,8 +264,8 @@ export default function IntroOverlay({ onLifted }) {
                 KS
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -180, rotateX: 25, scale: 0.92 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.62, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block text-[1.12em] will-change-transform"
@@ -272,8 +273,8 @@ export default function IntroOverlay({ onLifted }) {
                 H
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -90, rotateX: 14, scale: 0.96 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.58, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="mr-[0.22em] inline-block will-change-transform"
@@ -283,8 +284,8 @@ export default function IntroOverlay({ onLifted }) {
             </span>
             <span className="inline-flex items-baseline" style={{ transformStyle: 'preserve-3d' }}>
               <motion.span
-                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -180, rotateX: 25, scale: 0.92 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block text-[1.28em] font-bold will-change-transform"
@@ -292,8 +293,8 @@ export default function IntroOverlay({ onLifted }) {
                 S
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -90, rotateX: 14, scale: 0.96 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.58, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block will-change-transform"
@@ -301,8 +302,8 @@ export default function IntroOverlay({ onLifted }) {
                 HA
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -180, rotateX: 25, scale: 0.92 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.62, delay: 0.13, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block text-[1.1em] will-change-transform"
@@ -310,8 +311,8 @@ export default function IntroOverlay({ onLifted }) {
                 R
               </motion.span>
               <motion.span
-                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
-                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, z: -90, rotateX: 14, scale: 0.96 }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, scale: 1 }}
                 transition={{ duration: 0.58, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 1000 }}
                 className="inline-block will-change-transform"
@@ -325,7 +326,7 @@ export default function IntroOverlay({ onLifted }) {
 
       {/* Right-Edge Interactive Cue */}
       <div className="pointer-events-none fixed right-5 top-1/2 z-20 -translate-y-1/2 sm:right-9">
-        <div className="flex animate-bounce items-center gap-2 rounded-full border border-white/15 bg-[#0C0C10]/90 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE9] backdrop-blur-md">
+        <div className="flex animate-bounce items-center gap-2 rounded-full border border-white/15 bg-[#0C0C10]/95 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE9]">
           <span className="text-[#FF2A2A]">↑</span>
           <span>LIFT STAGE</span>
         </div>

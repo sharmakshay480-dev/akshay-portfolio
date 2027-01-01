@@ -106,9 +106,15 @@ export default function ToolsGravitySection() {
       const w = el ? el.offsetWidth : 120;
       const h = el ? el.offsetHeight : 44;
 
-      const pad = Math.max(w / 2 + 16, 60);
-      const spawnX = pad + Math.random() * Math.max(40, width - pad * 2);
-      const spawnY = -40 - idx * 38;
+      const cols = width < 640 ? 3 : 6;
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const pad = Math.max(w / 2 + 12, 58);
+      const usableW = Math.max(40, width - pad * 2);
+      const baseX = pad + ((col + 0.5) / cols) * usableW;
+      const jitterX = (Math.random() - 0.5) * Math.min(36, usableW / cols);
+      const spawnX = Math.max(pad, Math.min(width - pad, baseX + jitterX));
+      const spawnY = 30 + row * 46 + (Math.random() - 0.5) * 10;
 
       const body = Bodies.rectangle(spawnX, spawnY, w, h, {
         chamfer: { radius: h / 2 },
@@ -122,21 +128,18 @@ export default function ToolsGravitySection() {
       return { body, w, h, el };
     });
 
-    World.add(
-      engine.world,
-      pillBodies.map((p) => p.body)
+    const ceiling = Bodies.rectangle(
+      width / 2,
+      -wallThickness / 2,
+      width + 200,
+      wallThickness,
+      { isStatic: true }
     );
 
-    const ceilingTimer = setTimeout(() => {
-      const ceiling = Bodies.rectangle(
-        width / 2,
-        -wallThickness / 2,
-        width + 200,
-        wallThickness,
-        { isStatic: true }
-      );
-      World.add(engine.world, ceiling);
-    }, 1800);
+    World.add(engine.world, [
+      ceiling,
+      ...pillBodies.map((p) => p.body),
+    ]);
 
     const mouse = Mouse.create(arena);
     mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
@@ -153,9 +156,9 @@ export default function ToolsGravitySection() {
     World.add(engine.world, mouseConstraint);
 
     const runner = Runner.create();
-    Runner.run(runner, engine);
-
     let rafId = null;
+    let isRunning = false;
+
     const syncDom = () => {
       for (let i = 0; i < pillBodies.length; i += 1) {
         const { body, w, h, el } = pillBodies[i];
@@ -165,15 +168,45 @@ export default function ToolsGravitySection() {
         el.style.opacity = '1';
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${body.angle.toFixed(3)}rad)`;
       }
+      if (isRunning) {
+        rafId = requestAnimationFrame(syncDom);
+      }
+    };
+
+    const startPhysics = () => {
+      if (isRunning) return;
+      isRunning = true;
+      Runner.run(runner, engine);
       rafId = requestAnimationFrame(syncDom);
     };
 
-    rafId = requestAnimationFrame(syncDom);
+    const stopPhysics = () => {
+      if (!isRunning) return;
+      isRunning = false;
+      Runner.stop(runner);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    startPhysics();
+
+    const visObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startPhysics();
+        } else {
+          stopPhysics();
+        }
+      },
+      { threshold: 0.02 }
+    );
+    visObserver.observe(arena);
 
     return () => {
-      clearTimeout(ceilingTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-      Runner.stop(runner);
+      visObserver.disconnect();
+      stopPhysics();
       World.clear(engine.world, false);
       Engine.clear(engine);
     };

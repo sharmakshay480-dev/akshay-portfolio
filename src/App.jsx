@@ -75,6 +75,16 @@ export default function App() {
     };
   }, [curtainLifted, engageHyperJump]);
 
+  const handlePreloaderComplete = useCallback(() => {
+    setPreloaderDone(true);
+    setIrisTrigger((k) => k + 1);
+  }, []);
+
+  const handleCurtainLifted = useCallback(() => {
+    setCurtainLifted(true);
+    setIrisTrigger((k) => k + 1);
+  }, []);
+
   return (
     <SmoothScroll>
       <div className="relative min-h-screen w-full bg-[#050507] text-[#F2EFE9]">
@@ -86,20 +96,8 @@ export default function App() {
         <WormholeOverlay />
         <IrisTransition triggerKey={irisTrigger} mode="open" />
 
-        {!preloaderDone && (
-          <StageLoader
-            onComplete={() => {
-              setPreloaderDone(true);
-              setIrisTrigger((k) => k + 1);
-            }}
-          />
-        )}
-        <IntroOverlay
-          onLifted={() => {
-            setCurtainLifted(true);
-            setIrisTrigger((k) => k + 1);
-          }}
-        />
+        {!preloaderDone && <StageLoader onComplete={handlePreloaderComplete} />}
+        <IntroOverlay onLifted={handleCurtainLifted} />
         <Navbar />
         <DepthNav />
         <WarpParticles />

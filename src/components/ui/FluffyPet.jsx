@@ -34,8 +34,14 @@ export default function FluffyPet() {
     if (!ctx) return undefined;
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = 1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener('resize', resize);
@@ -53,6 +59,7 @@ export default function FluffyPet() {
     const puffs = [];
     let rafId = null;
     let time = 0;
+    let lastDraw = 0;
 
     const spawnPuff = (x, y, count = 6) => {
       const symbols = ['★', '♥', '✦'];
@@ -86,8 +93,12 @@ export default function FluffyPet() {
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
 
-    const tick = () => {
-      time += 0.045;
+    const tick = (now = 0) => {
+      rafId = requestAnimationFrame(tick);
+      if (now - lastDraw < 32) return;
+      lastDraw = now;
+
+      time += 0.08;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Lazy ~0.8-1.0s spring-lerp lag toward cursor/click target
@@ -111,14 +122,14 @@ export default function FluffyPet() {
           beacon = null;
         } else {
           const r = 3.5 + Math.sin(beacon.pulse) * 1.4;
-          ctx.save();
+          ctx.beginPath();
+          ctx.arc(beacon.x, beacon.y, r + 4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 42, 42, 0.28)';
+          ctx.fill();
           ctx.beginPath();
           ctx.arc(beacon.x, beacon.y, r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(255, 244, 210, 0.95)';
-          ctx.shadowColor = '#FF2A2A';
-          ctx.shadowBlur = 14;
           ctx.fill();
-          ctx.restore();
         }
       }
 
@@ -126,10 +137,10 @@ export default function FluffyPet() {
       if (speed > 0.35 || trail.length > 0) {
         if (speed > 0.35) {
           trail.push({ x: pos.x, y: pos.y, alpha: 0.72 });
-          if (trail.length > 26) trail.shift();
+          if (trail.length > 22) trail.shift();
         }
         for (let i = trail.length - 1; i >= 0; i -= 1) {
-          trail[i].alpha -= 0.026;
+          trail[i].alpha -= 0.03;
           if (trail[i].alpha <= 0) trail.splice(i, 1);
         }
 
@@ -142,13 +153,10 @@ export default function FluffyPet() {
             ctx.moveTo(prev.x, prev.y);
             ctx.lineTo(curr.x, curr.y);
             ctx.strokeStyle = `rgba(255, 236, 179, ${(curr.alpha * ratio * 0.5).toFixed(3)})`;
-            ctx.lineWidth = Math.max(1.5, ratio * 6);
+            ctx.lineWidth = Math.max(1.5, ratio * 5.5);
             ctx.lineCap = 'round';
-            ctx.shadowColor = 'rgba(255, 190, 120, 0.6)';
-            ctx.shadowBlur = 10;
             ctx.stroke();
           }
-          ctx.shadowBlur = 0;
         }
       }
 
@@ -188,8 +196,6 @@ export default function FluffyPet() {
       const eyeTransform = `translate3d(${lookX.toFixed(2)}px, ${lookY.toFixed(2)}px, 0)`;
       if (leftPupilRef.current) leftPupilRef.current.style.transform = eyeTransform;
       if (rightPupilRef.current) rightPupilRef.current.style.transform = eyeTransform;
-
-      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
@@ -213,11 +219,19 @@ export default function FluffyPet() {
       <div
         ref={petWrapRef}
         className="pointer-events-none absolute left-0 top-0 h-[68px] w-[68px] select-none will-change-transform"
+        style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-3 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255, 244, 214, 0.24) 0%, transparent 70%)',
+          }}
+        />
         <svg
           viewBox="0 0 100 100"
-          className="h-full w-full overflow-visible"
-          style={{ filter: 'drop-shadow(0 0 16px rgba(255, 244, 214, 0.36))' }}
+          className="relative h-full w-full overflow-visible"
         >
           <ellipse cx="14" cy="56" rx="8" ry="5.5" fill="#FFF7EB" transform="rotate(-18 14 56)" />
           <ellipse cx="86" cy="56" rx="8" ry="5.5" fill="#FFF7EB" transform="rotate(18 86 56)" />

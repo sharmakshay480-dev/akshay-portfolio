@@ -126,7 +126,6 @@ export default function HeroSection({ revealed = true }) {
       <div
         ref={stageFadeRef}
         className="relative flex flex-1 flex-col justify-between will-change-transform"
-        style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
       >
         {/* Diagonal Volumetric Spotlight Beam from Top-Left */}
         <div
@@ -135,14 +134,19 @@ export default function HeroSection({ revealed = true }) {
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           <div
-            className="absolute -left-[18%] -top-[22%] h-[145%] w-[85%] origin-top-left -rotate-[28deg] blur-2xl"
+            className="absolute -left-[18%] -top-[22%] h-[145%] w-[85%] origin-top-left -rotate-[28deg]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(242, 239, 233, 0.18) 0%, rgba(255, 42, 42, 0.22) 38%, rgba(255, 42, 42, 0.05) 70%, transparent 100%)',
-              clipPath: 'polygon(0% 0%, 24% 0%, 100% 100%, 4% 100%)',
+                'radial-gradient(ellipse 65% 85% at 50% 45%, rgba(255, 42, 42, 0.16) 0%, rgba(242, 239, 233, 0.08) 32%, transparent 72%)',
             }}
           />
-          <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.12] blur-[130px]" />
+          <div
+            className="absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(255,42,42,0.14) 0%, rgba(255,42,42,0.04) 45%, transparent 72%)',
+            }}
+          />
         </div>
 
         {/* Top Micro-Metadata */}
@@ -163,11 +167,11 @@ export default function HeroSection({ revealed = true }) {
             >
               <div aria-hidden="true" className="specular-sweep-beam z-20" />
               <motion.h1
-                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                initial={{ opacity: 0, z: -180, rotateX: 25, scale: 0.92 }}
                 animate={
                   revealed
-                    ? { opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }
-                    : { opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }
+                    ? { opacity: 1, z: 0, rotateX: 0, scale: 1 }
+                    : { opacity: 0, z: -180, rotateX: 25, scale: 0.92 }
                 }
                 transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="pointer-events-auto whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-transparent will-change-transform"
@@ -179,7 +183,7 @@ export default function HeroSection({ revealed = true }) {
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   WebkitTextStroke: '1.5px rgba(255, 65, 65, 0.72)',
-                  filter: 'drop-shadow(0 0 50px rgba(255, 42, 42, 0.38))',
+                  textShadow: '0 0 42px rgba(255, 42, 42, 0.35)',
                 }}
               >
                 <ChromaticText scrollReactive>
@@ -192,14 +196,13 @@ export default function HeroSection({ revealed = true }) {
           {/* Foreground Cutout Portrait /me.png */}
           <div
             ref={portraitScrollRef}
-            className="relative z-20 -mt-[19vw] will-change-transform sm:-mt-[17vw] md:-mt-[14.5vw]"
-            style={{ transformStyle: 'preserve-3d' }}
+            className="relative z-20 -mt-[19vw] opacity-100 will-change-transform sm:-mt-[17vw] md:-mt-[14.5vw]"
           >
             <motion.div
               ref={portraitMouseRef}
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.96 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 1, y: 0, scale: 1 }}
+              animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               data-cursor="VIEW"
               className="flex items-end justify-center will-change-transform"
             >
@@ -207,14 +210,18 @@ export default function HeroSection({ revealed = true }) {
                 <div className="relative h-[52vw] max-h-[520px] min-h-[280px] w-auto">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/25 blur-[65px]"
+                    className="portrait-aura-glow pointer-events-none absolute inset-x-4 bottom-2 top-10 rounded-full"
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(255,42,42,0.28) 0%, rgba(255,42,42,0.08) 55%, transparent 75%)',
+                    }}
                   />
                   <PortraitEmbers className="z-20" />
                   <img
                     src="/me.png"
                     alt="Akshay Sharma"
                     onError={() => setImgError(true)}
-                    className="portrait-rim-pulse relative z-10 h-full w-auto object-contain object-bottom"
+                    className="relative z-20 h-full w-auto object-contain object-bottom opacity-100"
                   />
                 </div>
               ) : (

@@ -175,13 +175,11 @@ html.blueprint-active footer {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 42, 42, 0.24) 32%,
-    rgba(242, 239, 233, 0.55) 50%,
-    rgba(255, 42, 42, 0.2) 68%,
+    rgba(255, 42, 42, 0.18) 32%,
+    rgba(242, 239, 233, 0.35) 50%,
+    rgba(255, 42, 42, 0.16) 68%,
     transparent 100%
   );
-  mix-blend-mode: screen;
-  filter: blur(6px);
   animation: specularSweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform, opacity;
 }
@@ -223,19 +221,25 @@ html.blueprint-active footer {
   will-change: transform, opacity;
 }
 
-/* Portrait Crimson Rim Aura & Floating Embers */
-@keyframes portraitRimPulse {
+/* Portrait Hardware Layer & Lightweight Aura Pulse */
+@keyframes portraitAuraPulse {
   0%, 100% {
-    filter: drop-shadow(0 0 18px rgba(255, 42, 42, 0.34)) drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92));
+    opacity: 0.72;
   }
   50% {
-    filter: drop-shadow(0 0 34px rgba(255, 42, 42, 0.62)) drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92));
+    opacity: 1;
   }
 }
 
 .portrait-rim-pulse {
-  animation: portraitRimPulse 3.6s ease-in-out infinite;
-  will-change: filter;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.portrait-aura-glow {
+  animation: portraitAuraPulse 3.6s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes emberDriftUp {
@@ -271,5 +275,13 @@ html.blueprint-active footer {
 
 .zero-g-float {
   animation: zeroGFloat 5.4s ease-in-out infinite;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   will-change: transform;
+}
+
+.pause-offscreen .zero-g-float,
+.pause-offscreen .tape-track-left,
+.pause-offscreen .tape-track-right {
+  animation-play-state: paused !important;
 }

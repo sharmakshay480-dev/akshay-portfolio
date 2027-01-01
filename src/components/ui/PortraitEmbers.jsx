@@ -22,7 +22,7 @@ export default function PortraitEmbers({ className = '' }) {
     >
       {/* Subtle Energy Scanline Overlay */}
       <div
-        className="energy-scanlines absolute inset-x-4 bottom-0 top-6 opacity-25 mix-blend-screen"
+        className="energy-scanlines absolute inset-x-4 bottom-0 top-6 opacity-20"
         style={{
           backgroundImage:
             'repeating-linear-gradient(180deg, rgba(255, 42, 42, 0.22) 0px, rgba(255, 42, 42, 0.22) 1px, transparent 1px, transparent 5px)',
