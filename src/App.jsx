@@ -10,6 +10,7 @@ import Navbar from './components/layout/Navbar';
 import StageLoader from './components/ui/StageLoader';
 import IrisTransition from './components/ui/IrisTransition';
 import WormholeOverlay from './components/ui/WormholeOverlay';
+import ShockwaveLayer from './components/ui/ShockwaveLayer';
 import FluffyPet from './components/ui/FluffyPet';
 import ClickBurst from './components/ui/ClickBurst';
 import VelocitySkew from './components/ui/VelocitySkew';
@@ -81,6 +82,7 @@ export default function App() {
         <CursorSpotlight />
         <NoiseOverlay />
         <ClickBurst />
+        <ShockwaveLayer />
         <WormholeOverlay />
         <IrisTransition triggerKey={irisTrigger} mode="open" />
 

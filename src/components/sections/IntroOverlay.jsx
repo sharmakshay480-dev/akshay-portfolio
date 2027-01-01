@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { useLenis } from '../layout/SmoothScroll';
 import { playPortalWhoosh, startAmbientAudio } from '../../utils/soundFx';
+import { triggerShockwave } from '../ui/ShockwaveLayer';
 
 export default function IntroOverlay({ onLifted }) {
   const curtainRef = useRef(null);
@@ -85,11 +86,12 @@ export default function IntroOverlay({ onLifted }) {
     };
   }, [isDone]);
 
-  const triggerLift = useCallback(() => {
+  const triggerLift = useCallback((event) => {
     if (isLifting || isDone || !curtainRef.current) return;
     setIsLifting(true);
     startAmbientAudio();
     playPortalWhoosh();
+    triggerShockwave(event?.clientX, event?.clientY);
     onLifted?.();
 
     gsap.to(curtainRef.current, {
@@ -228,78 +230,97 @@ export default function IntroOverlay({ onLifted }) {
           THE ARCHIVE OF
         </span>
 
-        {/* Bespoke Single-Line Mixed-Typography Wordmark */}
-        <h1
-          ref={wordmarkRef}
-          onMouseMove={handleWordmarkMove}
-          onMouseLeave={handleWordmarkLeave}
-          className="wordmark-shimmer flex flex-nowrap items-baseline justify-center whitespace-nowrap leading-[0.86] transition-transform duration-200 ease-out will-change-transform"
-          style={{
-            fontSize: 'clamp(2.1rem, 8.6vw, 7.2rem)',
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          {/* A — oversized bold Anton crimson gradient */}
-          <motion.span
-            initial={{ opacity: 0, rotateX: 35, z: -80, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block font-poster text-[1.18em] text-transparent"
+        {/* Cohesive Luxury Poster Wordmark */}
+        <div className="specular-sweep-host px-3 py-2">
+          <div aria-hidden="true" className="specular-sweep-beam z-20" />
+          <h1
+            ref={wordmarkRef}
+            onMouseMove={handleWordmarkMove}
+            onMouseLeave={handleWordmarkLeave}
+            className="wordmark-shimmer relative z-10 flex flex-nowrap items-baseline justify-center whitespace-nowrap font-poster uppercase leading-[0.86] tracking-[-0.02em] text-[#F2EFE9] transition-transform duration-200 ease-out will-change-transform"
             style={{
-              backgroundImage: 'linear-gradient(180deg, #FF6262 0%, #FF2A2A 65%, #9B0A0A 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
+              fontSize: 'clamp(3.2rem, 11vw, 9.5rem)',
+              transformStyle: 'preserve-3d',
             }}
           >
-            A
-          </motion.span>
-
-          {/* K — elevated Syncopate with crisp white outline contrast */}
-          <motion.span
-            initial={{ opacity: 0, rotateX: -30, y: 12, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, rotateX: 0, y: -4, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block font-arch text-[0.78em] font-bold tracking-[0.04em] text-transparent"
-            style={{ WebkitTextStroke: '1.5px #F2EFE9' }}
-          >
-            K
-          </motion.span>
-
-          {/* shay — sleek tight-tracked Instrument Serif italic */}
-          <motion.span
-            initial={{ opacity: 0, rotateX: 25, z: -60, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mr-[0.22em] inline-block font-editorial text-[1.06em] italic tracking-[-0.03em] text-[#F2EFE9]"
-          >
-            shay
-          </motion.span>
-
-          {/* S — oversized architectural bold Anton slightly angled */}
-          <motion.span
-            initial={{ opacity: 0, rotateX: -35, rotateZ: -8, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, rotateX: 0, rotateZ: -3, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block font-poster text-[1.14em] text-transparent"
-            style={{
-              backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #D4D0C8 65%, #7A7670 100%)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-            }}
-          >
-            S
-          </motion.span>
-
-          {/* harma — wide-tracked Syncopate */}
-          <motion.span
-            initial={{ opacity: 0, rotateX: 30, z: -60, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block font-arch text-[0.68em] font-bold uppercase tracking-[0.12em] text-[#F2EFE9]/90"
-          >
-            harma
-          </motion.span>
-        </h1>
+            <span className="inline-flex items-baseline" style={{ transformStyle: 'preserve-3d' }}>
+              <motion.span
+                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.62, delay: 0.03, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block text-[1.28em] font-bold will-change-transform"
+              >
+                A
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.58, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block will-change-transform"
+              >
+                KS
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.62, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block text-[1.12em] will-change-transform"
+              >
+                H
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.58, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="mr-[0.22em] inline-block will-change-transform"
+              >
+                AY
+              </motion.span>
+            </span>
+            <span className="inline-flex items-baseline" style={{ transformStyle: 'preserve-3d' }}>
+              <motion.span
+                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block text-[1.28em] font-bold will-change-transform"
+              >
+                S
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.58, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block will-change-transform"
+              >
+                HA
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.62, delay: 0.13, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block text-[1.1em] will-change-transform"
+              >
+                R
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, z: -90, rotateX: 14, filter: 'blur(5px)' }}
+                animate={{ opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.58, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1000 }}
+                className="inline-block will-change-transform"
+              >
+                MA
+              </motion.span>
+            </span>
+          </h1>
+        </div>
       </div>
 
       {/* Right-Edge Interactive Cue */}

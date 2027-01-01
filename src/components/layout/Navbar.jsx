@@ -4,6 +4,7 @@ import PerspectiveText from '../ui/PerspectiveText';
 import KineticText from '../ui/KineticText';
 import { useLenis } from '../layout/SmoothScroll';
 import { isSfxEnabled, playTick, subscribeSfx, toggleSfx } from '../../utils/soundFx';
+import { triggerShockwave } from '../ui/ShockwaveLayer';
 
 const NAV_LINKS = [
   { label: 'Work', href: '#work' },
@@ -23,6 +24,7 @@ export default function Navbar() {
     const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
+      triggerShockwave(e.clientX, e.clientY);
       if (lenis) {
         lenis.scrollTo(target, { duration: 1.2 });
       } else {

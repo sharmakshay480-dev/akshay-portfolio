@@ -6,6 +6,7 @@ import { useLenis } from '../layout/SmoothScroll';
 import { portfolioData } from '../../data/portfolioData';
 import KineticText from '../ui/KineticText';
 import ChromaticText from '../ui/ChromaticText';
+import PortraitEmbers from '../ui/PortraitEmbers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,11 +111,12 @@ export default function OutroSection() {
 
             {!imgFailed ? (
               <div className="relative z-10 h-[360px] w-auto sm:h-[420px]">
+                <PortraitEmbers className="z-20" />
                 <img
                   src="/me-outro.png"
                   alt="Akshay Sharma"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-auto object-contain object-bottom grayscale contrast-125 drop-shadow-[0_24px_45px_rgba(0,0,0,0.95)]"
+                  className="portrait-rim-pulse relative z-10 h-full w-auto object-contain object-bottom grayscale contrast-125"
                 />
               </div>
             ) : (

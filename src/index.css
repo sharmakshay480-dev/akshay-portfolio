@@ -128,3 +128,148 @@ html.blueprint-active footer {
   outline: 1px dashed rgba(56, 189, 248, 0.22);
   outline-offset: -8px;
 }
+
+/* Volumetric Specular Light-Sweep Sheen */
+@keyframes specularSweep {
+  0%, 58% {
+    transform: translate3d(-140%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(160%, 0, 0) skewX(-24deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(160%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes specularHoverSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(160%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.specular-sweep-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.specular-sweep-beam {
+  position: absolute;
+  inset: -20% 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 42, 42, 0.24) 32%,
+    rgba(242, 239, 233, 0.55) 50%,
+    rgba(255, 42, 42, 0.2) 68%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  filter: blur(6px);
+  animation: specularSweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.specular-sweep-host:hover .specular-sweep-beam {
+  animation: specularHoverSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Shockwave Ring Pulse */
+@keyframes shockwaveExpandOuter {
+  0% {
+    transform: scale(0.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+@keyframes shockwaveExpandInner {
+  0% {
+    transform: scale(0.04);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.shockwave-ring-outer {
+  animation: shockwaveExpandOuter 0.54s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.shockwave-ring-inner {
+  animation: shockwaveExpandInner 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  will-change: transform, opacity;
+}
+
+/* Portrait Crimson Rim Aura & Floating Embers */
+@keyframes portraitRimPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px rgba(255, 42, 42, 0.34)) drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(255, 42, 42, 0.62)) drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92));
+  }
+}
+
+.portrait-rim-pulse {
+  animation: portraitRimPulse 3.6s ease-in-out infinite;
+  will-change: filter;
+}
+
+@keyframes emberDriftUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(10px, -190px, 60px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: emberDriftUp 5s ease-out infinite;
+}
+
+/* Continuous Zero-Gravity Drift for 3D Doors & Cylinder Cards */
+@keyframes zeroGFloat {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.zero-g-float {
+  animation: zeroGFloat 5.4s ease-in-out infinite;
+  will-change: transform;
+}

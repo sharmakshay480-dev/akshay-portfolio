@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
 import ChromaticText from '../ui/ChromaticText';
+import PortraitEmbers from '../ui/PortraitEmbers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -158,11 +159,20 @@ export default function HeroSection({ revealed = true }) {
           <div ref={bgTextScrollRef} className="w-full will-change-transform">
             <div
               ref={bgTextMouseRef}
-              className="relative z-10 flex w-full select-none flex-col items-center text-center will-change-transform"
+              className="specular-sweep-host relative z-10 flex w-full select-none flex-col items-center px-2 py-2 text-center will-change-transform"
             >
-              <h1
-                className="pointer-events-auto whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-transparent"
+              <div aria-hidden="true" className="specular-sweep-beam z-20" />
+              <motion.h1
+                initial={{ opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }}
+                animate={
+                  revealed
+                    ? { opacity: 1, z: 0, rotateX: 0, filter: 'blur(0px)' }
+                    : { opacity: 0, z: -180, rotateX: 25, filter: 'blur(8px)' }
+                }
+                transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-transparent will-change-transform"
                 style={{
+                  transformPerspective: 1200,
                   fontSize: 'clamp(3.6rem, 15vw, 13.5rem)',
                   backgroundImage:
                     'linear-gradient(180deg, rgba(255, 65, 65, 0.72) 0%, rgba(255, 42, 42, 0.35) 55%, rgba(255, 42, 42, 0.08) 100%)',
@@ -175,7 +185,7 @@ export default function HeroSection({ revealed = true }) {
                 <ChromaticText scrollReactive>
                   <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>
                 </ChromaticText>
-              </h1>
+              </motion.h1>
             </div>
           </div>
 
@@ -197,13 +207,14 @@ export default function HeroSection({ revealed = true }) {
                 <div className="relative h-[52vw] max-h-[520px] min-h-[280px] w-auto">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/22 blur-[65px]"
+                    className="pointer-events-none absolute inset-x-10 bottom-4 top-16 rounded-full bg-[#FF2A2A]/25 blur-[65px]"
                   />
+                  <PortraitEmbers className="z-20" />
                   <img
                     src="/me.png"
                     alt="Akshay Sharma"
                     onError={() => setImgError(true)}
-                    className="relative z-10 h-full w-auto object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.92)]"
+                    className="portrait-rim-pulse relative z-10 h-full w-auto object-contain object-bottom"
                   />
                 </div>
               ) : (

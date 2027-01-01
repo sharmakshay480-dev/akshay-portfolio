@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLenis } from '../layout/SmoothScroll';
 import { playTick } from '../../utils/soundFx';
 import { triggerWormholeJump } from './WormholeOverlay';
+import { triggerShockwave } from './ShockwaveLayer';
 
 const ROOM_NODES = [
   { id: 'top', label: '01 HERO' },
@@ -54,8 +55,9 @@ export default function DepthNav() {
     };
   }, [lenis]);
 
-  const handleWarp = (id) => {
+  const handleWarp = (id, event) => {
     playTick();
+    triggerShockwave(event?.clientX, event?.clientY);
     triggerWormholeJump();
     const target = document.getElementById(id);
     if (!target) return;
@@ -85,7 +87,7 @@ export default function DepthNav() {
               key={node.id}
               type="button"
               onMouseEnter={playTick}
-              onClick={() => handleWarp(node.id)}
+              onClick={(e) => handleWarp(node.id, e)}
               data-cursor="OPEN"
               aria-label={`Jump to ${node.label}`}
               className="group flex items-center gap-2.5 bg-transparent py-0.5 text-right outline-none"

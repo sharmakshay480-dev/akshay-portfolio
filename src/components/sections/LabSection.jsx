@@ -317,10 +317,14 @@ export default function LabSection() {
                   backfaceVisibility: 'hidden',
                 }}
               >
-                <HoloTiltFrame
-                  accent={accentColor}
-                  className="h-full w-full max-w-xl rounded-2xl"
+                <div
+                  className="zero-g-float h-full w-full max-w-xl"
+                  style={{ animationDelay: `${idx * 0.6}s` }}
                 >
+                  <HoloTiltFrame
+                    accent={accentColor}
+                    className="h-full w-full rounded-2xl"
+                  >
                   <button
                     type="button"
                     data-cursor="OPEN"
@@ -394,7 +398,8 @@ export default function LabSection() {
                     </span>
                   </div>
                 </button>
-                </HoloTiltFrame>
+                  </HoloTiltFrame>
+                </div>
               </div>
             );
           })}

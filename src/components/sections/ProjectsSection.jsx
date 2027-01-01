@@ -6,6 +6,7 @@ import ChromaticText from '../ui/ChromaticText';
 import IrisTransition from '../ui/IrisTransition';
 import HoloTiltFrame from '../ui/HoloTiltFrame';
 import OrbitalCore from '../ui/OrbitalCore';
+import { triggerShockwave } from '../ui/ShockwaveLayer';
 import { playPortalWhoosh, playTick } from '../../utils/soundFx';
 import { triggerWormholeJump } from '../ui/WormholeOverlay';
 
@@ -189,6 +190,7 @@ const PROJECTS = [
 export default function ProjectsSection() {
   const sectionRef = useRef(null);
   const stageRoomRef = useRef(null);
+  const orbitalParallaxRef = useRef(null);
   const trackRef = useRef(null);
   const doorRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -196,8 +198,9 @@ export default function ProjectsSection() {
   const [isExitingChamber, setIsExitingChamber] = useState(false);
   const [chamberIris, setChamberIris] = useState({ key: 0, mode: 'open' });
 
-  const openChamber = useCallback((project) => {
+  const openChamber = useCallback((project, event) => {
     playPortalWhoosh();
+    triggerShockwave(event?.clientX, event?.clientY);
     triggerWormholeJump();
     setSelectedProject(project);
     setChamberIris((prev) => ({ key: prev.key + 1, mode: 'open' }));
@@ -286,10 +289,10 @@ export default function ProjectsSection() {
 
       setInitialOffset();
 
-      // Walk-in 3D camera rotation as user approaches Projects hall
+      // Deepened Walk-in 3D camera Z-axis push as user approaches Stage 3
       gsap.fromTo(
         stageRoomRef.current,
-        { scale: 0.85, rotateY: 16, rotateX: -10, z: -320, opacity: 0 },
+        { scale: 0.72, rotateY: 18, rotateX: -12, z: -520, opacity: 0 },
         {
           scale: 1,
           rotateY: 0,
@@ -299,12 +302,34 @@ export default function ProjectsSection() {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 95%',
+            start: 'top 96%',
             end: 'top top',
             scrub: 1.2,
           },
         }
       );
+
+      // Distinct parallax glide for the Orbital Core / Spaceship layer
+      if (orbitalParallaxRef.current) {
+        gsap.fromTo(
+          orbitalParallaxRef.current,
+          { scale: 0.68, xPercent: 18, yPercent: 14, rotateZ: -12, opacity: 0.15 },
+          {
+            scale: 1.06,
+            xPercent: 0,
+            yPercent: -6,
+            rotateZ: 10,
+            opacity: 0.75,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 95%',
+              end: 'bottom top',
+              scrub: 1.1,
+            },
+          }
+        );
+      }
 
       gsap.to(track, {
         x: () => {
@@ -340,7 +365,12 @@ export default function ProjectsSection() {
       className="relative flex min-h-[115vh] w-full flex-col justify-between overflow-hidden bg-[#050507] py-24 text-[#F2EFE9] md:py-32"
     >
       {/* Prominent 3D Orbital Core / Spaceship Silhouette in Stage 3 */}
-      <OrbitalCore className="pointer-events-none absolute -right-12 top-12 z-0 opacity-55 sm:right-10 sm:top-16" />
+      <div
+        ref={orbitalParallaxRef}
+        className="pointer-events-none absolute -right-12 top-12 z-0 will-change-transform sm:right-10 sm:top-16"
+      >
+        <OrbitalCore />
+      </div>
       <style>{`
         .arch-portal {
           perspective: 1800px;
@@ -517,8 +547,9 @@ export default function ProjectsSection() {
                     data-cursor="OPEN"
                     aria-label={`Enter chamber for ${project.title}`}
                     onMouseEnter={playTick}
-                    onClick={() => openChamber(project)}
-                    className={`arch-portal group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
+                    onClick={(e) => openChamber(project, e)}
+                    style={{ animationDelay: `${index * 0.65}s` }}
+                    className={`arch-portal zero-g-float group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
                       isActive ? 'is-active' : ''
                     }`}
                   >
