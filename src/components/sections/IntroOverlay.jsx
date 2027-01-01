@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { useLenis } from '../layout/SmoothScroll';
-import { playPortalWhoosh } from '../../utils/soundFx';
+import { playPortalWhoosh, startAmbientAudio } from '../../utils/soundFx';
 
 export default function IntroOverlay({ onLifted }) {
   const curtainRef = useRef(null);
+  const wordmarkRef = useRef(null);
   const leftPupilRef = useRef(null);
   const rightPupilRef = useRef(null);
   const [isLifting, setIsLifting] = useState(false);
@@ -13,7 +15,6 @@ export default function IntroOverlay({ onLifted }) {
   const touchStartY = useRef(null);
   const lenis = useLenis();
 
-  // Lock scroll while curtain is down
   useEffect(() => {
     if (!isDone) {
       lenis?.stop();
@@ -87,6 +88,7 @@ export default function IntroOverlay({ onLifted }) {
   const triggerLift = useCallback(() => {
     if (isLifting || isDone || !curtainRef.current) return;
     setIsLifting(true);
+    startAmbientAudio();
     playPortalWhoosh();
     onLifted?.();
 
@@ -137,6 +139,22 @@ export default function IntroOverlay({ onLifted }) {
     };
   }, [isLifting, isDone, triggerLift]);
 
+  const handleWordmarkMove = (e) => {
+    const el = wordmarkRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) scale(1.02)`;
+  };
+
+  const handleWordmarkLeave = () => {
+    if (wordmarkRef.current) {
+      wordmarkRef.current.style.transform =
+        'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+    }
+  };
+
   if (isDone) return null;
 
   return (
@@ -153,13 +171,23 @@ export default function IntroOverlay({ onLifted }) {
           'repeating-linear-gradient(90deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 16.66%)',
       }}
     >
+      <style>{`
+        @keyframes crimsonShimmer {
+          0%, 100% { filter: drop-shadow(0 0 18px rgba(255,42,42,0.45)); }
+          50% { filter: drop-shadow(0 0 38px rgba(255,42,42,0.85)); }
+        }
+        .wordmark-shimmer {
+          animation: crimsonShimmer 3.2s ease-in-out infinite;
+        }
+      `}</style>
+
       {/* Top Stamp */}
       <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
         <span>BACKSTAGE // 01</span>
         <span>EXHIBITION HALL</span>
       </div>
 
-      {/* Center Watching Eyes + Single-Line Typography */}
+      {/* Center Watching Eyes + Bespoke Mixed-Typography AKSHAY SHARMA */}
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* Stylized Watching Eyes */}
         <div className="mb-10 flex items-center gap-5 sm:gap-7">
@@ -196,15 +224,81 @@ export default function IntroOverlay({ onLifted }) {
           </div>
         </div>
 
-        <span className="mb-3 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.34em] text-[#8E8E93] sm:text-xs">
+        <span className="mb-4 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.34em] text-[#8E8E93] sm:text-xs">
           THE ARCHIVE OF
         </span>
 
+        {/* Bespoke Single-Line Mixed-Typography Wordmark */}
         <h1
-          className="whitespace-nowrap font-poster uppercase leading-[0.88] tracking-[0.02em] text-[#F2EFE9]"
-          style={{ fontSize: 'clamp(2.4rem, 9.5vw, 8rem)' }}
+          ref={wordmarkRef}
+          onMouseMove={handleWordmarkMove}
+          onMouseLeave={handleWordmarkLeave}
+          className="wordmark-shimmer flex flex-nowrap items-baseline justify-center whitespace-nowrap leading-[0.86] transition-transform duration-200 ease-out will-change-transform"
+          style={{
+            fontSize: 'clamp(2.1rem, 8.6vw, 7.2rem)',
+            transformStyle: 'preserve-3d',
+          }}
         >
-          AKSHAY SHARMA
+          {/* A — oversized bold Anton crimson gradient */}
+          <motion.span
+            initial={{ opacity: 0, rotateX: 35, z: -80, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-block font-poster text-[1.18em] text-transparent"
+            style={{
+              backgroundImage: 'linear-gradient(180deg, #FF6262 0%, #FF2A2A 65%, #9B0A0A 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+            }}
+          >
+            A
+          </motion.span>
+
+          {/* K — elevated Syncopate with crisp white outline contrast */}
+          <motion.span
+            initial={{ opacity: 0, rotateX: -30, y: 12, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, rotateX: 0, y: -4, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-block font-arch text-[0.78em] font-bold tracking-[0.04em] text-transparent"
+            style={{ WebkitTextStroke: '1.5px #F2EFE9' }}
+          >
+            K
+          </motion.span>
+
+          {/* shay — sleek tight-tracked Instrument Serif italic */}
+          <motion.span
+            initial={{ opacity: 0, rotateX: 25, z: -60, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="mr-[0.22em] inline-block font-editorial text-[1.06em] italic tracking-[-0.03em] text-[#F2EFE9]"
+          >
+            shay
+          </motion.span>
+
+          {/* S — oversized architectural bold Anton slightly angled */}
+          <motion.span
+            initial={{ opacity: 0, rotateX: -35, rotateZ: -8, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, rotateX: 0, rotateZ: -3, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-block font-poster text-[1.14em] text-transparent"
+            style={{
+              backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #D4D0C8 65%, #7A7670 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+            }}
+          >
+            S
+          </motion.span>
+
+          {/* harma — wide-tracked Syncopate */}
+          <motion.span
+            initial={{ opacity: 0, rotateX: 30, z: -60, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, rotateX: 0, z: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-block font-arch text-[0.68em] font-bold uppercase tracking-[0.12em] text-[#F2EFE9]/90"
+          >
+            harma
+          </motion.span>
         </h1>
       </div>
 

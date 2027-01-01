@@ -93,8 +93,11 @@ export default function OrbitalCore({ className = '' }) {
         className="relative flex h-[320px] w-[320px] items-center justify-center will-change-transform sm:h-[420px] sm:w-[420px]"
         style={{ transformStyle: 'preserve-3d' }}
       >
-        {/* Geodesic Core Glow */}
-        <div className="h-16 w-16 rounded-full border border-[#FF2A2A]/35 bg-[#FF2A2A]/[0.08] shadow-[0_0_45px_rgba(255,42,42,0.22)]" />
+        {/* Geodesic Core + Engine Thruster Glow Pulse */}
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#FF2A2A]/50 bg-[#FF2A2A]/10 shadow-[0_0_55px_rgba(255,42,42,0.35)]">
+          <div className="h-7 w-7 animate-pulse rounded-full bg-[#FF2A2A]/60 blur-sm" />
+          <div className="absolute h-3 w-3 rounded-full bg-[#F2EFE9] shadow-[0_0_16px_#FF2A2A]" />
+        </div>
 
         {/* Orbital Ring 1 */}
         <div

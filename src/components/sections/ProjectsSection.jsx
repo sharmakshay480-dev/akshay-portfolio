@@ -5,6 +5,7 @@ import KineticText from '../ui/KineticText';
 import ChromaticText from '../ui/ChromaticText';
 import IrisTransition from '../ui/IrisTransition';
 import HoloTiltFrame from '../ui/HoloTiltFrame';
+import OrbitalCore from '../ui/OrbitalCore';
 import { playPortalWhoosh, playTick } from '../../utils/soundFx';
 import { triggerWormholeJump } from '../ui/WormholeOverlay';
 
@@ -336,8 +337,10 @@ export default function ProjectsSection() {
       id="work"
       ref={sectionRef}
       aria-labelledby="selected-work-heading"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#050507] py-20 text-[#F2EFE9] md:py-24"
+      className="relative flex min-h-[115vh] w-full flex-col justify-between overflow-hidden bg-[#050507] py-24 text-[#F2EFE9] md:py-32"
     >
+      {/* Prominent 3D Orbital Core / Spaceship Silhouette in Stage 3 */}
+      <OrbitalCore className="pointer-events-none absolute -right-12 top-12 z-0 opacity-55 sm:right-10 sm:top-16" />
       <style>{`
         .arch-portal {
           perspective: 1800px;
@@ -444,7 +447,7 @@ export default function ProjectsSection() {
       <div
         ref={stageRoomRef}
         className="relative z-10 flex flex-1 flex-col justify-between will-change-transform"
-        style={{ perspective: '1800px', transformStyle: 'preserve-3d' }}
+        style={{ perspective: '2000px', transformStyle: 'preserve-3d' }}
       >
         {/* Section Header */}
         <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">

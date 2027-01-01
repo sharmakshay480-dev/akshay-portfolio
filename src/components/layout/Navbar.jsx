@@ -125,7 +125,7 @@ export default function Navbar() {
                 }`}
               />
             </span>
-            <span>SFX: {sfxOn ? 'ON' : 'OFF'}</span>
+            <span>AUDIO: {sfxOn ? 'ON' : 'OFF'}</span>
           </button>
 
           <a

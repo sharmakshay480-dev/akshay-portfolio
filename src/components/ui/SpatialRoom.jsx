@@ -154,10 +154,30 @@ export default function SpatialRoom() {
           style={{
             transform: 'translateZ(-340px) scale(1.22)',
             background: `
-              radial-gradient(ellipse 65% 50% at 24% 30%, rgba(13, 14, 31, 0.85) 0%, transparent 70%),
-              radial-gradient(ellipse 52% 45% at 76% 42%, rgba(58, 8, 8, 0.55) 0%, transparent 68%),
-              radial-gradient(ellipse 70% 55% at 50% 78%, rgba(13, 14, 31, 0.6) 0%, #050507 80%)
+              radial-gradient(ellipse 65% 50% at 24% 30%, rgba(13, 14, 31, 0.88) 0%, transparent 70%),
+              radial-gradient(ellipse 52% 45% at 76% 42%, rgba(58, 8, 8, 0.62) 0%, transparent 68%),
+              radial-gradient(ellipse 70% 55% at 50% 78%, rgba(13, 14, 31, 0.65) 0%, #050507 80%)
             `,
+          }}
+        />
+
+        {/* Passing Lens-Flare Light Streaks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[28%] h-[1px] opacity-35 blur-[1px]"
+          style={{
+            transform: 'translateZ(-190px) rotate(-6deg)',
+            background:
+              'linear-gradient(90deg, transparent 5%, rgba(255,42,42,0.55) 35%, rgba(242,239,233,0.75) 50%, rgba(255,42,42,0.45) 65%, transparent 95%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[68%] h-[1px] opacity-25 blur-[1px]"
+          style={{
+            transform: 'translateZ(-240px) rotate(4deg)',
+            background:
+              'linear-gradient(90deg, transparent 12%, rgba(242,239,233,0.5) 50%, transparent 88%)',
           }}
         />
 
