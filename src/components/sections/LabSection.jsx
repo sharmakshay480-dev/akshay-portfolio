@@ -30,26 +30,26 @@ const LAB_CARDS = [
       'Granted lab access and mentorship to test V2V dense-fog beacon range and edge computer vision latency on embedded hardware.',
   },
   {
-    id: 'bennett-gvm',
+    id: 'gvm-hackathon',
     code: 'ARCHIVE-03 // PODIUM',
-    title: 'Bennett & GVM Hackathons',
-    badge: 'WINNER',
+    title: 'GVM College Hackathon',
+    badge: 'WINNER · SONIPAT',
     summary:
-      'Hackathon wins at Bennett University Ideathon and GVM College Hackathon.',
-    specs: ['BENNETT UNIV.', 'GVM COLLEGE', '24H SPRINTS'],
+      'Winner at GVM College Hackathon (Sonipat), shipping a full-stack + IoT prototype in a 24-hour sprint.',
+    specs: ['GVM COLLEGE', 'SONIPAT', '24H SPRINT'],
     notes:
-      'Shipped working AI + IoT hardware-to-cloud prototypes under tight 24-hour sprint deadlines.',
+      'Built and pitched a working AI + IoT hardware-to-cloud prototype under tight 24-hour sprint deadlines.',
   },
   {
     id: 'codeword-codex',
     code: 'ARCHIVE-04 // ARENA',
-    title: 'CodeWord 2.0 & CodeX 3.0',
-    badge: 'TOP 7 / TOP 10',
+    title: 'SIH, CodeWord 2.0 & CodeX 3.0',
+    badge: 'TOP 45 · TOP 7 · TOP 10',
     summary:
-      'CodeWord 2.0 Top 7 and CodeX 3.0 Top 10 finishes among competing engineering teams.',
-    specs: ['CODEWORD TOP 7', 'CODEX TOP 10', 'SYSTEMS'],
+      'SIH 2026 Top 45 Internal (Team Leader, NODEVERSE), CodeWord 2.0 Top 7 (Neogen Innovators) & CodeX 3.0 Top 10.',
+    specs: ['SIH TOP 45', 'CODEWORD TOP 7', 'CODEX TOP 10'],
     notes:
-      'Recognized for clean product architecture, fast execution, and reliable live demos.',
+      'Led team NODEVERSE in SIH 2026 Internal, competed with Neogen Innovators in CodeWord 2.0, and placed Top 10 at CodeX 3.0 Hack Arena.',
   },
   {
     id: 'bench-notes',

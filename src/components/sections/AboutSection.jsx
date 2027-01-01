@@ -5,34 +5,45 @@ import KineticText from '../ui/KineticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TIMELINE_CHAPTERS = [
+const SPRINT_2026 = [
   {
-    year: '2026',
-    role: 'Haryana Ideathon 2nd Place · AIC IIT Delhi Lab Access',
+    numeral: '01',
+    phase: '2026 // STATEWIDE',
+    role: 'Haryana Ideathon 2026 — 2nd Place (₹50,000 Prize)',
     detail:
-      'Awarded 2nd Place (₹50K Prize) for Raksha Plus in Smart Infrastructure & Mobility, and granted hardware prototyping & testing access at AIC IIT Delhi (Sonipat Campus). Selected Top 45 in SIH 2026 Internal.',
-    tags: ['Raksha Plus', '₹50K Prize', 'AIC IIT Delhi'],
+      'Awarded 2nd Place for Raksha Plus in Smart Infrastructure & Mobility, followed by prototyping & testing access at AIC IIT Delhi (Sonipat Campus).',
+    tags: ['Raksha Plus', '₹50,000 Prize', 'AIC IIT Delhi Sonipat'],
   },
   {
-    year: '2025',
-    role: 'IoT Lab Ambassador (PIET) · Multi-Hackathon Winner',
+    numeral: '02',
+    phase: '2026 // PODIUM',
+    role: 'GVM College Hackathon Winner (Sonipat)',
     detail:
-      'Leading hardware prototyping initiatives as IoT Lab Ambassador at PIET and outreach as Campus Ambassador at UrbanScholar. Won Bennett University Ideathon & GVM College Hackathon; Top 7 at CodeWord 2.0 and Top 10 at CodeX 3.0.',
-    tags: ['PIET IoT Lab', 'UrbanScholar', 'Hackathon Wins'],
+      'Built and shipped an applied AI + IoT hardware-to-cloud prototype during an intensive 24-hour sprint.',
+    tags: ['1st Place', 'Sonipat', '24H Sprint'],
   },
   {
-    year: '2024',
-    role: 'B.Tech CSE (AI & Data Science) — PIET Panipat',
+    numeral: '03',
+    phase: '2026 // HACK ARENAS',
+    role: 'SIH 2026 Top 45 · CodeWord 2.0 Top 7 · CodeX 3.0 Top 10',
     detail:
-      'Started engineering journey bridging embedded microcontrollers (ESP32, Raspberry Pi 4B) with applied computer vision and interactive React/Vite web systems.',
-    tags: ['AI & Data Science', 'Embedded Systems', 'Full-Stack'],
+      'Led team NODEVERSE to Top 45 internal selection at Smart India Hackathon 2026, placed Top 7 Finalist at CodeWord 2.0 (Neogen Innovators), and Top 10 Finalist at CodeX 3.0 Hack Arena.',
+    tags: ['Team Leader · NODEVERSE', 'Neogen Innovators', 'CodeX 3.0'],
+  },
+  {
+    numeral: '04',
+    phase: '2026 // CAMPUS & LABS',
+    role: '1st-Year B.Tech CSE (AI & DS) · IoT Lab & UrbanScholar Ambassador',
+    detail:
+      '1st-Year, 1st-Semester B.Tech CSE (AI & Data Science) student at PIET, Panipat — serving as IoT Lab Ambassador (PIET) and Campus Ambassador at UrbanScholar.',
+    tags: ['PIET Panipat', 'IoT Lab Ambassador', 'UrbanScholar'],
   },
 ];
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
-  const yearRefs = useRef([]);
+  const numeralRefs = useRef([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -59,14 +70,14 @@ export default function AboutSection() {
         }
       );
 
-      // Parallax on giant background year numerals (2024, 2025, 2026)
-      yearRefs.current.forEach((el, idx) => {
+      // Parallax on giant background milestone numerals
+      numeralRefs.current.forEach((el, idx) => {
         if (!el) return;
         gsap.fromTo(
           el,
-          { y: 40 + idx * 10 },
+          { y: 36 + idx * 8 },
           {
-            y: -45 - idx * 10,
+            y: -42 - idx * 8,
             ease: 'none',
             scrollTrigger: {
               trigger: el.parentElement,
@@ -97,46 +108,46 @@ export default function AboutSection() {
       >
         <header className="mb-16">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#FF2A2A]">
-            // TIMELINE &amp; BIO
+            // 2026 SPRINT • TIMELINE &amp; BIO
           </span>
           <h2
             id="about-heading"
             className="mt-2 font-arch text-2xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#F2EFE9] sm:text-4xl md:text-5xl"
           >
-            <KineticText>Let&apos;s Go</KineticText>{' '}
+            <KineticText>2026</KineticText>{' '}
             <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
-              <KineticText liquid>Back in Time.</KineticText>
+              <KineticText liquid>Sprint.</KineticText>
             </span>
           </h2>
           <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#8E8E93]">
-            I&apos;m <span className="text-[#F2EFE9]">Akshay Sharma</span> — B.Tech CSE (AI &amp; Data Science) student at PIET Panipat, IoT Lab Ambassador, and UrbanScholar Campus Ambassador building AI hardware and interactive web systems.
+            I&apos;m <span className="text-[#F2EFE9]">Akshay Sharma</span> — a 1st-Year, 1st-Semester B.Tech CSE (AI &amp; Data Science) student at <span className="text-[#F2EFE9]">PIET, Panipat</span>, IoT Lab Ambassador (PIET), and UrbanScholar Campus Ambassador.
           </p>
         </header>
 
-        {/* Parallax Year Chapters (2026, 2025, 2024) */}
-        <div className="space-y-12 sm:space-y-16">
-          {TIMELINE_CHAPTERS.map((item, idx) => (
+        {/* 2026 Milestone-by-Milestone Parallax Cards */}
+        <div className="space-y-10 sm:space-y-14">
+          {SPRINT_2026.map((item, idx) => (
             <article
-              key={item.year}
+              key={item.numeral}
               className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B10]/90 p-7 sm:p-10"
             >
-              {/* Giant Low-Opacity Parallax Year Numeral */}
+              {/* Giant Low-Opacity Parallax Numeral */}
               <div
                 ref={(el) => {
-                  yearRefs.current[idx] = el;
+                  numeralRefs.current[idx] = el;
                 }}
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-2 -top-4 select-none font-poster leading-none tracking-[0.02em] text-[#F2EFE9]/[0.05] will-change-transform sm:right-6"
                 style={{ fontSize: 'clamp(5.5rem, 16vw, 12.5rem)' }}
               >
-                {item.year}
+                {item.numeral}
               </div>
 
               <div className="relative z-10 max-w-3xl">
                 <div className="mb-3 flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
                   <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#FF2A2A]">
-                    {item.year}
+                    {item.phase}
                   </span>
                 </div>
 

@@ -7,6 +7,7 @@ import WarpParticles from './components/ui/WarpParticles';
 import Navbar from './components/layout/Navbar';
 import StageLoader from './components/ui/StageLoader';
 import IrisTransition from './components/ui/IrisTransition';
+import WormholeOverlay from './components/ui/WormholeOverlay';
 import FluffyPet from './components/ui/FluffyPet';
 import ClickBurst from './components/ui/ClickBurst';
 import VelocitySkew from './components/ui/VelocitySkew';
@@ -32,6 +33,7 @@ export default function App() {
         <CyberCursor />
         <NoiseOverlay />
         <ClickBurst />
+        <WormholeOverlay />
         <IrisTransition triggerKey={irisTrigger} mode="open" />
 
         {!preloaderDone && <StageLoader onComplete={() => setPreloaderDone(true)} />}

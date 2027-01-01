@@ -3,10 +3,10 @@ export const portfolioData = {
     name: 'Akshay Sharma',
     displayName: 'AKSHAY SHARMA',
     tagline:
-      'B.Tech CSE (AI & Data Science) Student at PIET | IoT Lab Ambassador | Embedded AI & Full-Stack Builder',
+      '1st-Year, 1st-Semester B.Tech CSE (AI & Data Science) Student at PIET, Panipat | IoT Lab Ambassador | Embedded AI & Full-Stack Builder',
     shortRole: 'Embedded AI & Full-Stack Builder',
-    institution: 'PIET (Panipat Institute of Engineering & Technology)',
-    degree: 'B.Tech CSE (AI & Data Science)',
+    institution: 'PIET, Panipat',
+    degree: '1st-Year, 1st-Semester B.Tech CSE (AI & Data Science)',
     location: 'India',
     availability: 'Open to R&D collaborations & high-impact builds',
     stageStatus: 'STAGE INITIALIZED — 01 / FOUNDATION',
@@ -15,7 +15,7 @@ export const portfolioData = {
   statBadges: [
     {
       id: 'haryana-rank',
-      value: '2nd / ~50K Ideas',
+      value: '2nd Place',
       label: 'Haryana Ideathon 2026',
     },
     {
@@ -33,7 +33,7 @@ export const portfolioData = {
   leadership: [
     {
       role: 'IoT Lab Ambassador',
-      organization: 'PIET',
+      organization: 'PIET, Panipat',
       focus: 'Hardware prototyping, embedded systems mentorship & lab initiatives',
     },
     {
@@ -76,7 +76,7 @@ export const portfolioData = {
       index: '01',
       title: 'Raksha Plus',
       category: 'Embedded AI / Automotive Safety',
-      highlight: '2nd / ~50K Ideas · ₹50K Prize · AIC IIT Delhi Testing',
+      highlight: '2nd Place · ₹50K Prize · AIC IIT Delhi Testing',
       summary:
         'AI-driven automotive safety suite combining Driver Monitoring System (DMS), V2V dense-fog alerts, and automated GPS/Telegram emergency dispatch on edge hardware.',
       stack: ['Raspberry Pi 4B', 'ESP32', 'Computer Vision', 'V2V', 'GPS / Telegram API'],
@@ -121,8 +121,8 @@ export const portfolioData = {
     {
       id: 'haryana-ideathon-2026',
       year: '2026',
-      title: 'Haryana Ideathon 2026 — 2nd Position',
-      metric: 'Top 2 / ~50,000 Ideas · ₹50,000 Prize',
+      title: 'Haryana Ideathon 2026 — 2nd Place',
+      metric: '₹50,000 Prize',
       detail: 'Awarded in Smart Infrastructure & Mobility for Raksha Plus.',
     },
     {
@@ -130,42 +130,35 @@ export const portfolioData = {
       year: '2026',
       title: 'AIC IIT Delhi (Sonipat Campus) Collaboration',
       metric: 'Lab Access & Testing',
-      detail: 'Prototyping and hardware validation collaboration for Raksha Plus.',
+      detail: 'Prototyping and hardware validation access for Raksha Plus.',
+    },
+    {
+      id: 'gvm-hackathon',
+      year: '2026',
+      title: 'GVM College Hackathon (Sonipat)',
+      metric: 'Winner',
+      detail: 'Built and pitched rapid full-stack + IoT prototype under 24-hour sprint.',
     },
     {
       id: 'sih-2026-internal',
       year: '2026',
-      title: 'Smart India Hackathon (SIH) 2026 Internal',
-      metric: 'Top 45',
-      detail: 'Selected among top internal teams for national innovation track.',
-    },
-    {
-      id: 'bennett-ideathon',
-      year: '2025',
-      title: 'Bennett University Ideathon',
-      metric: 'Winner / Finalist',
-      detail: 'Recognized for applied AI & hardware-software system architecture.',
-    },
-    {
-      id: 'gvm-hackathon',
-      year: '2025',
-      title: 'GVM College Hackathon',
-      metric: 'Winner / Finalist',
-      detail: 'Built and pitched rapid full-stack + IoT prototype under 24-hour sprint.',
-    },
-    {
-      id: 'codex-3',
-      year: '2025',
-      title: 'CodeX 3.0',
-      metric: 'Top 10',
-      detail: 'Placed in top 10 among competing engineering teams.',
+      title: 'Smart India Hackathon (SIH) 2026',
+      metric: 'Top 45 Internal Selection · Team Leader, NODEVERSE',
+      detail: 'Led team NODEVERSE to Top 45 internal selection at PIET.',
     },
     {
       id: 'codeword-2',
-      year: '2025',
+      year: '2026',
       title: 'CodeWord 2.0',
-      metric: 'Top 7',
-      detail: 'Ranked in top 7 for product execution and technical depth.',
+      metric: 'Top 7 Finalist · Neogen Innovators',
+      detail: 'Ranked Top 7 finalist with team Neogen Innovators.',
+    },
+    {
+      id: 'codex-3',
+      year: '2026',
+      title: 'CodeX 3.0 Hack Arena',
+      metric: 'Top 10 Finalist',
+      detail: 'Placed in Top 10 among competing engineering teams.',
     },
   ],
 };

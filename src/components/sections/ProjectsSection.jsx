@@ -6,6 +6,7 @@ import ChromaticText from '../ui/ChromaticText';
 import IrisTransition from '../ui/IrisTransition';
 import HoloTiltFrame from '../ui/HoloTiltFrame';
 import { playPortalWhoosh, playTick } from '../../utils/soundFx';
+import { triggerWormholeJump } from '../ui/WormholeOverlay';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -149,7 +150,7 @@ const PROJECTS = [
     tagline: 'Robotics, L298N & IR Obstacle Avoidance',
     badge: 'ROBOTICS • TELEMETRY',
     category: 'ROBOTICS / FIRMWARE',
-    year: '2025',
+    year: '2026',
     accent: '#06B6D4',
     accentSoft: 'rgba(6, 182, 212, 0.28)',
     accentGlow: 'rgba(6, 182, 212, 0.55)',
@@ -196,6 +197,7 @@ export default function ProjectsSection() {
 
   const openChamber = useCallback((project) => {
     playPortalWhoosh();
+    triggerWormholeJump();
     setSelectedProject(project);
     setChamberIris((prev) => ({ key: prev.key + 1, mode: 'open' }));
   }, []);

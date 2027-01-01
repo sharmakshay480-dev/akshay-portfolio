@@ -10,6 +10,8 @@ export default function SpatialRoom() {
   const swayRef = useRef(null);
   const corridorRef = useRef(null);
   const spotlightRef = useRef(null);
+  const nebulaRef = useRef(null);
+  const horizonRef = useRef(null);
 
   // Desktop mousemove + mobile deviceorientation camera sway
   useEffect(() => {
@@ -93,6 +95,42 @@ export default function SpatialRoom() {
           }
         );
       }
+
+      if (nebulaRef.current) {
+        gsap.fromTo(
+          nebulaRef.current,
+          { yPercent: 6, scale: 1 },
+          {
+            yPercent: -10,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1.2,
+            },
+          }
+        );
+      }
+
+      if (horizonRef.current) {
+        gsap.fromTo(
+          horizonRef.current,
+          { yPercent: 14, opacity: 0.75 },
+          {
+            yPercent: -8,
+            opacity: 0.35,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1.2,
+            },
+          }
+        );
+      }
     });
 
     return () => ctx.revert();
@@ -109,6 +147,34 @@ export default function SpatialRoom() {
         className="relative h-full w-full will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
+        {/* Deep-Space Layered Radial Nebula Clouds */}
+        <div
+          ref={nebulaRef}
+          className="pointer-events-none absolute -inset-24 will-change-transform"
+          style={{
+            transform: 'translateZ(-340px) scale(1.22)',
+            background: `
+              radial-gradient(ellipse 65% 50% at 24% 30%, rgba(13, 14, 31, 0.85) 0%, transparent 70%),
+              radial-gradient(ellipse 52% 45% at 76% 42%, rgba(58, 8, 8, 0.55) 0%, transparent 68%),
+              radial-gradient(ellipse 70% 55% at 50% 78%, rgba(13, 14, 31, 0.6) 0%, #050507 80%)
+            `,
+          }}
+        />
+
+        {/* Faint Curved Glowing Orbital Horizon Arc */}
+        <div
+          ref={horizonRef}
+          className="pointer-events-none absolute left-1/2 top-[56vh] h-[160vw] w-[160vw] -translate-x-1/2 rounded-full will-change-transform"
+          style={{
+            transform: 'translateX(-50%) translateZ(-260px)',
+            borderTop: '1px solid rgba(255, 42, 42, 0.28)',
+            boxShadow:
+              '0 -18px 80px rgba(255, 42, 42, 0.12), inset 0 24px 90px rgba(13, 14, 31, 0.85)',
+            background:
+              'radial-gradient(ellipse at 50% 0%, rgba(58, 8, 8, 0.22) 0%, rgba(13, 14, 31, 0.35) 18%, rgba(5, 5, 7, 0.96) 55%)',
+          }}
+        />
+
         {/* Volumetric Overhead Spotlight Cone */}
         <div
           ref={spotlightRef}

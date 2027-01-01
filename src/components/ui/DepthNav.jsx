@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLenis } from '../layout/SmoothScroll';
 import { playTick } from '../../utils/soundFx';
+import { triggerWormholeJump } from './WormholeOverlay';
 
 const ROOM_NODES = [
   { id: 'top', label: '01 HERO' },
@@ -55,6 +56,7 @@ export default function DepthNav() {
 
   const handleWarp = (id) => {
     playTick();
+    triggerWormholeJump();
     const target = document.getElementById(id);
     if (!target) return;
     if (lenis) {

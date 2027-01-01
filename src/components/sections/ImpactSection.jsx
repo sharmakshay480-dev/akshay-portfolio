@@ -11,8 +11,8 @@ const HIGHLIGHTS = [
     detail: 'Hardware Prototyping & Lab Access',
   },
   {
-    title: 'Hackathon Track Record',
-    detail: 'Bennett University & GVM College Wins · CodeWord 2.0 Top 7 · CodeX 3.0 Top 10',
+    title: '2026 Hackathon Track',
+    detail: 'GVM College Winner (Sonipat) · CodeWord 2.0 Top 7 · CodeX 3.0 Top 10 · SIH 2026 Top 45',
   },
 ];
 
