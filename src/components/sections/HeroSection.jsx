@@ -12,6 +12,7 @@ export default function HeroSection({ revealed = true }) {
   const beamRef = useRef(null);
   const bgTextScrollRef = useRef(null);
   const bgTextMouseRef = useRef(null);
+  const floorReflectionRef = useRef(null);
   const portraitScrollRef = useRef(null);
   const portraitMouseRef = useRef(null);
   const [imgError, setImgError] = useState(false);
@@ -26,7 +27,7 @@ export default function HeroSection({ revealed = true }) {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=115%',
+          end: '+=110%',
           pin: true,
           scrub: 1.2,
           anticipatePin: 1,
@@ -36,19 +37,17 @@ export default function HeroSection({ revealed = true }) {
       tl.to(
         bgTextScrollRef.current,
         {
-          scale: 1.78,
-          z: -160,
-          rotateX: 4,
-          yPercent: -6,
-          opacity: 0.22,
+          scale: 1.75,
+          z: 180,
+          opacity: 0.15,
           ease: 'none',
         },
         0
       )
         .fromTo(
           portraitScrollRef.current,
-          { scale: 1, rotateY: -5, rotateX: 2, z: 0 },
-          { scale: 1.18, rotateY: 5, rotateX: -2, z: 90, yPercent: -4, ease: 'none' },
+          { scale: 1, rotateY: -4, z: 0 },
+          { scale: 1.16, rotateY: 4, z: 90, yPercent: -5, ease: 'none' },
           0
         )
         .to(
@@ -62,14 +61,12 @@ export default function HeroSection({ revealed = true }) {
         .to(
           stageFadeRef.current,
           {
-            scale: 1.22,
-            rotateY: -12,
-            rotateX: 8,
-            z: 140,
+            scale: 1.18,
+            rotateY: -10,
             opacity: 0,
             ease: 'power1.in',
           },
-          0.65
+          0.68
         );
     }, sectionRef);
 
@@ -95,7 +92,11 @@ export default function HeroSection({ revealed = true }) {
       current.y += (target.y - current.y) * 0.08;
 
       if (bgTextMouseRef.current) {
-        bgTextMouseRef.current.style.transform = `translate3d(${current.x * -14}px, ${current.y * -9}px, 0)`;
+        bgTextMouseRef.current.style.transform = `translate3d(${current.x * -14}px, ${current.y * -8}px, 0)`;
+      }
+
+      if (floorReflectionRef.current) {
+        floorReflectionRef.current.style.transform = `translate3d(${current.x * -14}px, 0, 0) scaleY(-1)`;
       }
 
       if (portraitMouseRef.current) {
@@ -125,7 +126,7 @@ export default function HeroSection({ revealed = true }) {
         className="relative flex flex-1 flex-col justify-between will-change-transform"
         style={{ perspective: '1600px', transformStyle: 'preserve-3d' }}
       >
-        {/* Dramatic Diagonal Volumetric Spotlight Beam from Top-Left Corner */}
+        {/* Diagonal Volumetric Spotlight Beam from Top-Left */}
         <div
           ref={beamRef}
           aria-hidden="true"
@@ -135,47 +136,39 @@ export default function HeroSection({ revealed = true }) {
             className="absolute -left-[18%] -top-[22%] h-[145%] w-[85%] origin-top-left -rotate-[28deg] blur-2xl"
             style={{
               background:
-                'linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 42, 42, 0.22) 38%, rgba(255, 42, 42, 0.05) 70%, transparent 100%)',
+                'linear-gradient(180deg, rgba(242, 239, 233, 0.18) 0%, rgba(255, 42, 42, 0.22) 38%, rgba(255, 42, 42, 0.05) 70%, transparent 100%)',
               clipPath: 'polygon(0% 0%, 24% 0%, 100% 100%, 4% 100%)',
             }}
           />
-          <div
-            className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.12] blur-[130px]"
-          />
+          <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.12] blur-[130px]" />
         </div>
 
         {/* Top Micro-Metadata */}
-        <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-[#8E8E93]">
-          <span className="flex items-center gap-2.5 whitespace-nowrap text-[#F4F4F5]/90">
+        <div className="relative z-30 flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
+          <span className="flex items-center gap-2.5 whitespace-nowrap text-[#F2EFE9]/90">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
             AKSHAY SHARMA
           </span>
-          <span className="hidden whitespace-nowrap sm:inline">PIET · EMBEDDED AI</span>
+          <span className="hidden whitespace-nowrap sm:inline">ACT 01 // STAGE</span>
         </div>
 
-        {/* Center Stage: Edge-to-Edge EXPLORE MY PORTFOLIO + Centered /me.png */}
+        {/* Center Stage: Edge-to-Edge PORTFOLIO + Foreground /me.png */}
         <div className="relative z-10 my-auto flex w-full flex-col items-center justify-center pt-6 md:pt-10">
           <div ref={bgTextScrollRef} className="w-full will-change-transform">
             <div
               ref={bgTextMouseRef}
               className="relative z-10 flex w-full select-none flex-col items-center text-center will-change-transform"
             >
-              <span
-                className="pointer-events-auto whitespace-nowrap font-arch font-bold uppercase leading-[0.95] tracking-[0.14em] text-[#F4F4F5]/85"
-                style={{ fontSize: 'clamp(1rem, 3.4vw, 3rem)' }}
-              >
-                <KineticText waveHeight={-6}>EXPLORE MY</KineticText>
-              </span>
               <h1
-                className="pointer-events-auto mt-1 whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.02em] text-transparent"
+                className="pointer-events-auto whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-transparent"
                 style={{
-                  fontSize: 'clamp(3.2rem, 16vw, 14.5rem)',
+                  fontSize: 'clamp(3.6rem, 15vw, 13.5rem)',
                   backgroundImage:
-                    'linear-gradient(180deg, #FF5757 0%, #FF2A2A 46%, rgba(255, 42, 42, 0.22) 100%)',
+                    'linear-gradient(180deg, rgba(255, 65, 65, 0.72) 0%, rgba(255, 42, 42, 0.35) 55%, rgba(255, 42, 42, 0.08) 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
-                  WebkitTextStroke: '1.5px rgba(255, 85, 85, 0.6)',
-                  filter: 'drop-shadow(0 0 55px rgba(255, 42, 42, 0.42))',
+                  WebkitTextStroke: '1.5px rgba(255, 65, 65, 0.72)',
+                  filter: 'drop-shadow(0 0 50px rgba(255, 42, 42, 0.38))',
                 }}
               >
                 <KineticText liquid waveHeight={-10}>PORTFOLIO</KineticText>
@@ -183,10 +176,10 @@ export default function HeroSection({ revealed = true }) {
             </div>
           </div>
 
-          {/* Centered Cutout Portrait /me.png in front */}
+          {/* Foreground Cutout Portrait /me.png */}
           <div
             ref={portraitScrollRef}
-            className="relative z-20 -mt-[21vw] will-change-transform sm:-mt-[19vw] md:-mt-[16.5vw]"
+            className="relative z-20 -mt-[19vw] will-change-transform sm:-mt-[17vw] md:-mt-[14.5vw]"
             style={{ transformStyle: 'preserve-3d' }}
           >
             <motion.div
@@ -211,33 +204,53 @@ export default function HeroSection({ revealed = true }) {
                   />
                 </div>
               ) : (
-                <div className="relative flex h-[280px] w-[220px] flex-col items-center justify-center rounded-2xl border border-white/[0.1] bg-[#111115]/90 p-5">
-                  <span className="font-poster text-6xl text-[#F4F4F5]">
+                <div className="relative flex h-[280px] w-[220px] flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0C0C10]/90 p-5">
+                  <span className="font-poster text-6xl text-[#F2EFE9]">
                     AS<span className="text-[#FF2A2A]">.</span>
                   </span>
                 </div>
               )}
             </motion.div>
           </div>
-
-          {/* Kinetic Tagline Below */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-30 mt-5 text-center font-sans text-base font-medium tracking-wide text-[#F4F4F5]/90 sm:text-lg md:text-xl"
-          >
-            I build practical systems with{' '}
-            <span className="font-editorial text-xl italic text-[#FF2A2A] sm:text-2xl">
-              AI &amp; hardware.
-            </span>
-          </motion.p>
         </div>
 
-        {/* Bottom Cue */}
-        <div className="relative z-30 flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93]">
-          <span>B.TECH CSE (AI &amp; DS) • IOT LAB AMBASSADOR</span>
-          <span>SCROLL ↓</span>
+        {/* Reflective Mirror Floor Glow along Bottom Edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 overflow-hidden sm:h-48"
+        >
+          <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF2A2A]/45 to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(255, 42, 42, 0.08) 0%, rgba(10, 8, 12, 0.88) 42%, #050507 100%)',
+            }}
+          />
+          <div
+            ref={floorReflectionRef}
+            className="relative -top-2 w-full select-none text-center opacity-22 blur-[6px] will-change-transform"
+            style={{
+              transform: 'scaleY(-1)',
+              maskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
+              WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 75%)',
+            }}
+          >
+            <span
+              className="whitespace-nowrap font-poster uppercase leading-[0.84] tracking-[-0.01em] text-[#FF2A2A]"
+              style={{ fontSize: 'clamp(3.6rem, 15vw, 13.5rem)' }}
+            >
+              PORTFOLIO
+            </span>
+          </div>
+        </div>
+
+        {/* Quiet Confident Micro-Copy */}
+        <div className="relative z-30 flex flex-col items-start justify-between gap-2 border-t border-white/[0.08] pt-4 font-mono text-[11px] tracking-[0.12em] text-[#8E8E93] sm:flex-row sm:items-center">
+          <p className="text-[#F2EFE9]/80">
+            AI Hardware &amp; Interactive Web Builder • B.Tech CSE (AI/DS) • IoT Lab Ambassador
+          </p>
+          <span className="uppercase tracking-[0.22em]">SCROLL ↓</span>
         </div>
       </div>
     </section>

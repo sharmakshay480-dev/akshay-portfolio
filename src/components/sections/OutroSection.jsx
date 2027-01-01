@@ -82,7 +82,7 @@ export default function OutroSection() {
       id="contact"
       ref={footerRef}
       aria-labelledby="outro-heading"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-6 pb-10 pt-24 text-[#F4F4F5] sm:px-10 md:pt-32"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#050507] px-6 pb-10 pt-24 text-[#F2EFE9] sm:px-10 md:pt-32"
       style={{ perspective: '1800px' }}
     >
       <div
@@ -90,16 +90,14 @@ export default function OutroSection() {
         className="relative z-10 mx-auto max-w-6xl will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
-        {/* Spider-Noir Split Editorial Finale */}
+        {/* High-Contrast Crimson & Obsidian Cinema Finale */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left / Background: Giant Red Vertical Accent Block + Monochrome /me-outro.png */}
+          {/* Left: Vertical Glowing #FF2A2A Architectural Slab + /me-outro.png */}
           <div className="relative flex items-end justify-center lg:col-span-5">
-            {/* Bold Glowing Red Vertical Block */}
             <div
               aria-hidden="true"
               className="absolute bottom-0 left-1/2 h-[88%] w-56 -translate-x-1/2 rounded-t-2xl bg-[#FF2A2A] shadow-[0_0_90px_rgba(255,42,42,0.45)] sm:w-64"
             >
-              {/* Subtle Noir Halftone Texture */}
               <div
                 className="h-full w-full opacity-20"
                 style={{
@@ -109,7 +107,6 @@ export default function OutroSection() {
               />
             </div>
 
-            {/* Sharp Monochrome / High-Contrast Portrait */}
             {!imgFailed ? (
               <div className="relative z-10 h-[360px] w-auto sm:h-[420px]">
                 <img
@@ -121,25 +118,25 @@ export default function OutroSection() {
               </div>
             ) : (
               <div className="relative z-10 flex h-80 w-56 flex-col items-center justify-center rounded-t-2xl border border-white/20 bg-[#0A0A0E]/90">
-                <span className="font-poster text-7xl text-white">AS.</span>
-                <span className="mt-2 font-mono text-[10px] tracking-[0.24em] text-[#FF2A2A]">
+                <span className="font-poster text-7xl text-[#F2EFE9]">AS.</span>
+                <span className="mt-2 font-mono text-[10px] tracking-[0.22em] text-[#FF2A2A]">
                   AKSHAY SHARMA
                 </span>
               </div>
             )}
           </div>
 
-          {/* Right / Foreground: Giant Kinetic THANK YOU + Morphing LET'S TALK */}
+          {/* Right: Single-Line THANK YOU + Magnetic LET'S TALK */}
           <div className="flex flex-col items-start text-left lg:col-span-7">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#FF2A2A]">
-              // FINALE // SPIDER-NOIR EDITION
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#FF2A2A]">
+              // FINALE // CURTAIN CALL
             </span>
 
             <h2
               id="outro-heading"
-              className="mt-4 font-poster uppercase leading-[0.84] tracking-[0.02em] text-white"
+              className="mt-4 whitespace-nowrap font-poster uppercase leading-[0.86] tracking-[0.02em] text-[#F2EFE9]"
               style={{
-                fontSize: 'clamp(4.4rem, 11.5vw, 9.8rem)',
+                fontSize: 'clamp(3.2rem, 10.5vw, 8.8rem)',
                 textShadow: '0 0 55px rgba(255, 42, 42, 0.28)',
               }}
             >
@@ -148,11 +145,11 @@ export default function OutroSection() {
               </KineticText>
             </h2>
 
-            <p className="mt-4 max-w-lg font-editorial text-2xl italic text-[#F4F4F5]/85 sm:text-3xl">
-              That&apos;s a wrap. Let&apos;s build something unforgettable.
+            <p className="mt-4 max-w-lg font-editorial text-2xl italic text-[#F2EFE9]/85 sm:text-3xl">
+              That&apos;s a wrap. Let&apos;s build something real.
             </p>
 
-            {/* Magnetic Morphing LET'S TALK CTA */}
+            {/* Magnetic LET'S TALK Button */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <motion.a
                 ref={talkBtnRef}
@@ -168,7 +165,7 @@ export default function OutroSection() {
                 data-cursor="OPEN"
                 className={`inline-flex items-center gap-3 rounded-full px-8 py-4 font-arch text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 ${
                   talkPressed
-                    ? 'bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.65)]'
+                    ? 'bg-[#F2EFE9] text-[#050507] shadow-[0_0_40px_rgba(242,239,233,0.65)]'
                     : 'bg-[#FF2A2A] text-white shadow-[0_0_32px_rgba(255,42,42,0.45)] hover:rounded-xl hover:shadow-[0_0_48px_rgba(255,42,42,0.75)]'
                 }`}
               >
@@ -176,51 +173,46 @@ export default function OutroSection() {
                 <span>↗</span>
               </motion.a>
             </div>
-
-            {/* Floating Social & Contact Pills */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={emailUrl}
-                data-cursor="OPEN"
-                className="rounded-full border border-white/[0.14] bg-[#111115] px-4 py-2 font-mono text-xs text-[#E4E4E7] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
-              >
-                sharmakshay480@gmail.com
-              </a>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="rounded-full border border-white/[0.14] bg-[#111115] px-4 py-2 font-mono text-xs text-[#E4E4E7] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-                className="rounded-full border border-white/[0.14] bg-[#111115] px-4 py-2 font-mono text-xs text-[#E4E4E7] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Dock */}
+        {/* Clean Bottom Bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
-          <span className="font-mono text-xs text-[#8E8E93]">
-            © {new Date().getFullYear()} Akshay Sharma // Built with React, GSAP &amp; Matter.js
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={emailUrl}
+              data-cursor="OPEN"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+            >
+              sharmakshay480@gmail.com
+            </a>
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="OPEN"
+              className="rounded-full border border-white/[0.12] bg-[#0C0C10] px-4 py-2 font-mono text-xs text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A]"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
 
           <button
             type="button"
             data-cursor="TOP"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#111115] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F4F5] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#0C0C10] px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#F2EFE9] transition-all hover:-translate-y-0.5 hover:border-[#FF2A2A] hover:text-white"
           >
-            ↑ RETURN TO TOP
+            ↑ BACK TO TOP
           </button>
         </div>
       </div>

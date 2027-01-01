@@ -153,10 +153,10 @@ export default function StatementSection() {
           </span>
           <span
             ref={ideasWordRef}
-            className="inline-block font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F4F4F5] will-change-transform"
+            className="inline-block font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F2EFE9] will-change-transform"
             style={{
               fontSize: 'clamp(4.5rem, 16vw, 13.5rem)',
-              textShadow: '0 0 42px rgba(244, 244, 245, 0.28)',
+              textShadow: '0 0 42px rgba(242, 239, 233, 0.28)',
             }}
           >
             ideas
@@ -187,7 +187,7 @@ export default function StatementSection() {
                 BAD
               </span>
               <span
-                className="font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F4F4F5]"
+                className="font-editorial italic leading-[0.86] tracking-[-0.02em] text-[#F2EFE9]"
                 style={{ fontSize: 'clamp(4.5rem, 16vw, 13.5rem)' }}
               >
                 ideas

@@ -12,14 +12,24 @@ export default function NoiseOverlay() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9990] overflow-hidden"
-      style={{ mixBlendMode: 'overlay' }}
     >
+      {/* Animated SVG Film Grain */}
       <div
         className="animate-film-grain absolute -inset-[8%] h-[116%] w-[116%]"
         style={{
-          opacity: 0.04,
+          opacity: 0.035,
+          mixBlendMode: 'overlay',
           backgroundImage: `url("data:image/svg+xml,${noiseSvg}")`,
           backgroundRepeat: 'repeat',
+        }}
+      />
+
+      {/* Soft Viewport Edge Vignette */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 50%, rgba(5,5,7,0) 58%, rgba(5,5,7,0.55) 100%)',
         }}
       />
     </div>

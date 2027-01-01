@@ -4,20 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        stage: '#08080A',
-        surface: '#111115',
+        stage: '#050507',
+        surface: '#0C0C10',
         subtle: 'rgba(255, 255, 255, 0.08)',
-        ink: '#F4F4F5',
+        ink: '#F2EFE9',
         muted: '#8E8E93',
         crimson: '#FF2A2A',
-        caution: '#FFE600',
+        tungsten: '#D9A441',
       },
       fontFamily: {
         arch: ['Syncopate', 'sans-serif'],
-        hud: ['Orbitron', 'sans-serif'],
         poster: ['Anton', 'sans-serif'],
         editorial: ['Instrument Serif', 'serif'],
-        display: ['Syne', 'sans-serif'],
         sans: ['Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },

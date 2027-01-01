@@ -2,17 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-obsidian: #050507;
+  --text-warm: #F2EFE9;
+  --accent-crimson: #FF2A2A;
+  --accent-tungsten: #D9A441;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+}
+
 @layer base {
   html {
     background-color: #050507;
-    color: #F4F4F5;
+    color: #F2EFE9;
     font-family: 'Space Grotesk', sans-serif;
     scroll-behavior: auto;
   }
 
   body {
     background-color: #050507;
-    color: #F4F4F5;
+    color: #F2EFE9;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -58,7 +66,6 @@
   background: #FF2A2A;
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.12) #050507;

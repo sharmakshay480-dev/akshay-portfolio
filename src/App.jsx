@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import SmoothScroll from './components/layout/SmoothScroll';
 import CustomCursor from './components/layout/CustomCursor';
-import NoiseOverlay from './components/layout/NoiseOverlay';
+import NoiseOverlay from './components/ui/NoiseOverlay';
 import SpatialRoom from './components/ui/SpatialRoom';
 import Navbar from './components/layout/Navbar';
 import StageLoader from './components/ui/StageLoader';
-import MascotBot from './components/ui/MascotBot';
+import FluffyPet from './components/ui/FluffyPet';
 import ClickBurst from './components/ui/ClickBurst';
 import IntroOverlay from './components/sections/IntroOverlay';
 import HeroSection from './components/sections/HeroSection';
-import ToolsGravitySection from './components/sections/ToolsGravitySection';
 import StatementSection from './components/sections/StatementSection';
 import ProjectsSection from './components/sections/ProjectsSection';
-import ImpactSection from './components/sections/ImpactSection';
+import ToolsGravitySection from './components/sections/ToolsGravitySection';
 import LabSection from './components/sections/LabSection';
 import AboutSection from './components/sections/AboutSection';
 import OutroSection from './components/sections/OutroSection';
@@ -23,28 +22,27 @@ export default function App() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen w-full bg-[#050507] text-[#F4F4F5]">
+      <div className="relative min-h-screen w-full bg-[#050507] text-[#F2EFE9]">
         <CustomCursor />
         <NoiseOverlay />
-        <SpatialRoom />
         <ClickBurst />
 
         {!preloaderDone && <StageLoader onComplete={() => setPreloaderDone(true)} />}
         <IntroOverlay onLifted={() => setCurtainLifted(true)} />
         <Navbar />
+        <SpatialRoom />
 
         <main>
           <HeroSection revealed={curtainLifted} />
-          <ToolsGravitySection />
           <StatementSection />
           <ProjectsSection />
-          <ImpactSection />
+          <ToolsGravitySection />
           <LabSection />
           <AboutSection />
         </main>
 
         <OutroSection />
-        <MascotBot />
+        <FluffyPet />
       </div>
     </SmoothScroll>
   );

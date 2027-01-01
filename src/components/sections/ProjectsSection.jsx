@@ -12,25 +12,25 @@ const PROJECTS = [
     number: '01',
     sign: 'AI / AUTOMOTIVE SAFETY',
     title: 'Raksha Plus',
-    tagline:
-      'AI Automotive Safety, DMS & V2V Fog Alerts (ESP32 + Raspberry Pi 4B) • 2nd / ~50K Ideas, AIC IIT Delhi Lab Access',
-    badge: '2nd / ~50K Ideas • Haryana Ideathon ₹50K • AIC IIT Delhi Sonipat Lab Access',
+    tagline: 'AI Automotive Safety, DMS & V2V Fog Alerts',
+    badge: '2nd Place • Haryana Ideathon ₹50K • AIC IIT Delhi Sonipat Lab Access',
     category: 'EMBEDDED AI / IOT',
     year: '2026',
-    accent: '#FF3B1F',
-    accentSoft: 'rgba(255, 59, 31, 0.28)',
-    accentGlow: 'rgba(255, 59, 31, 0.55)',
+    accent: '#FF2A2A',
+    accentSoft: 'rgba(255, 42, 42, 0.28)',
+    accentGlow: 'rgba(255, 42, 42, 0.55)',
     chamberGradient:
-      'radial-gradient(circle at 50% 42%, rgba(255, 72, 36, 0.65), rgba(140, 18, 12, 0.36) 50%, rgba(6, 6, 9, 0.98) 85%)',
+      'radial-gradient(circle at 50% 42%, rgba(255, 42, 42, 0.68), rgba(120, 12, 16, 0.38) 50%, rgba(5, 5, 7, 0.98) 85%)',
+    beamColor: 'rgba(255, 42, 42, 0.36)',
     problem:
-      'Highway drivers face severe blind-spot and drowsiness risks during dense North Indian winter fog where visibility drops below 10 meters and cellular networks fail.',
+      'Highway drivers face severe blind-spot and drowsiness risks during dense winter fog where visibility drops below 10 meters and cellular networks fail.',
     solution:
       'Built an edge-AI Driver Monitoring System on Raspberry Pi 4B paired with low-latency ESP32 V2V dense-fog beacons and automated GPS/Telegram SOS dispatch.',
     highlights: [
       'Real-time drowsiness, distraction, and eye-aspect-ratio (EAR) detection on Raspberry Pi 4B',
       'ESP32 V2V wireless beacon network for zero-visibility dense-fog collision warnings',
       'Automated GPS coordinate logging and instant Telegram SOS alerts on impact or critical fatigue',
-      'Awarded 2nd place out of ~50,000 ideas (₹50K prize) with AIC IIT Delhi Sonipat Lab Access',
+      '2nd Place at Haryana Ideathon (₹50K Prize) with AIC IIT Delhi Sonipat Lab Access',
     ],
     specs: [
       { label: 'NODE', value: 'RPi 4B + ESP32' },
@@ -56,15 +56,16 @@ const PROJECTS = [
     number: '02',
     sign: 'COMPUTER VISION & IOT',
     title: 'Smart Retail Trolley',
-    tagline: 'AI Camera Scanning, Automated Billing & Indoor Navigation',
+    tagline: 'Computer Vision Scanning & Auto Billing',
     badge: 'RETAIL AUTOMATION • COMPUTER VISION',
     category: 'EDGE AI / RETAILTECH',
     year: '2026',
-    accent: '#FFB020',
-    accentSoft: 'rgba(255, 176, 32, 0.28)',
-    accentGlow: 'rgba(255, 176, 32, 0.55)',
+    accent: '#D9A441',
+    accentSoft: 'rgba(217, 164, 65, 0.28)',
+    accentGlow: 'rgba(217, 164, 65, 0.55)',
     chamberGradient:
-      'radial-gradient(circle at 50% 42%, rgba(255, 176, 32, 0.62), rgba(145, 78, 12, 0.34) 50%, rgba(6, 6, 9, 0.98) 85%)',
+      'radial-gradient(circle at 50% 42%, rgba(217, 164, 65, 0.65), rgba(120, 78, 16, 0.36) 50%, rgba(5, 5, 7, 0.98) 85%)',
+    beamColor: 'rgba(217, 164, 65, 0.34)',
     problem:
       'Long supermarket checkout queues and manual barcode bottlenecks frustrate shoppers and increase cart abandonment during peak hours.',
     solution:
@@ -72,8 +73,8 @@ const PROJECTS = [
     highlights: [
       'AI camera pipeline for instant multi-SKU item scanning as products enter the basket',
       'Automated real-time billing summary with UPI/QR instant checkout readiness',
-      'Indoor aisle navigation & store-map routing to locate discounted or out-of-sight items',
-      'Load-cell cross-verification to prevent missed scans and shrinkage',
+      'Indoor aisle navigation & store-map routing to locate items across aisles',
+      'Load-cell cross-verification to prevent missed scans',
     ],
     specs: [
       { label: 'VISION', value: 'YOLOv8 Edge' },
@@ -98,7 +99,7 @@ const PROJECTS = [
     number: '03',
     sign: 'AGRI-TECH VOICE AI',
     title: 'FarmVaani',
-    tagline: 'Multi-language React/Vite Agri-Tech Voice App',
+    tagline: 'Multi-language Agri-Tech Voice Web App',
     badge: 'AGRI-TECH • VOICE UI',
     category: 'WEB APP / ACCESSIBILITY',
     year: '2026',
@@ -106,7 +107,8 @@ const PROJECTS = [
     accentSoft: 'rgba(16, 185, 129, 0.28)',
     accentGlow: 'rgba(16, 185, 129, 0.55)',
     chamberGradient:
-      'radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.6), rgba(8, 86, 62, 0.34) 50%, rgba(6, 6, 9, 0.98) 85%)',
+      'radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.62), rgba(8, 86, 62, 0.34) 50%, rgba(5, 5, 7, 0.98) 85%)',
+    beamColor: 'rgba(16, 185, 129, 0.32)',
     problem:
       'Farmers often struggle with text-heavy English agri-portals when checking live mandi prices and crop advisories on low-end mobile devices.',
     solution:
@@ -140,7 +142,7 @@ const PROJECTS = [
     number: '04',
     sign: 'ROBOTICS & HARDWARE',
     title: 'ESP32 Autonomous Rover',
-    tagline: 'L298N, FlySky Receiver & IR Obstacle Avoidance',
+    tagline: 'Robotics, L298N & IR Obstacle Avoidance',
     badge: 'ROBOTICS • TELEMETRY',
     category: 'ROBOTICS / FIRMWARE',
     year: '2025',
@@ -148,7 +150,8 @@ const PROJECTS = [
     accentSoft: 'rgba(6, 182, 212, 0.28)',
     accentGlow: 'rgba(6, 182, 212, 0.55)',
     chamberGradient:
-      'radial-gradient(circle at 50% 42%, rgba(6, 182, 212, 0.62), rgba(10, 74, 110, 0.36) 50%, rgba(6, 6, 9, 0.98) 85%)',
+      'radial-gradient(circle at 50% 42%, rgba(6, 182, 212, 0.65), rgba(10, 74, 110, 0.38) 50%, rgba(5, 5, 7, 0.98) 85%)',
+    beamColor: 'rgba(6, 182, 212, 0.34)',
     problem:
       'Field testing autonomous navigation algorithms requires a reliable hardware testbed that can switch instantly between manual RC override and sensor-driven evasion.',
     solution:
@@ -181,12 +184,7 @@ export default function ProjectsSection() {
   const sectionRef = useRef(null);
   const stageRoomRef = useRef(null);
   const trackRef = useRef(null);
-  const cardRefs = useRef([]);
-  const dragOffsetRef = useRef(0);
-  const isDraggingRef = useRef(false);
-  const dragStartXRef = useRef(0);
-  const baseScrollXRef = useRef(0);
-
+  const doorRefs = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isExitingChamber, setIsExitingChamber] = useState(false);
@@ -216,41 +214,7 @@ export default function ProjectsSection() {
     };
   }, [selectedProject, closeChamber]);
 
-  // Curved 3D Ribbon / Cylinder Transform Calculator
-  const updateRibbonTransforms = useCallback(() => {
-    const centerX = window.innerWidth / 2;
-    let closestIdx = 0;
-    let closestDist = Infinity;
-
-    cardRefs.current.forEach((el, idx) => {
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const elCenter = rect.left + rect.width / 2;
-      const dist = elCenter - centerX;
-      const absDist = Math.abs(dist);
-
-      if (absDist < closestDist) {
-        closestDist = absDist;
-        closestIdx = idx;
-      }
-
-      const norm = Math.max(-1.5, Math.min(1.5, dist / (window.innerWidth * 0.42)));
-      const rotY = norm * 28;
-      const translateZ = (1 - Math.min(1.3, Math.abs(norm))) * 85 - Math.abs(norm) * 75;
-      const waveY = Math.sin(norm * Math.PI * 0.65) * 26 + Math.abs(norm) * 16;
-      const scale = 1.04 - Math.min(0.22, Math.abs(norm) * 0.14);
-      const opacity = 1 - Math.min(0.45, Math.abs(norm) * 0.28);
-      const blurPx = Math.max(0, (Math.abs(norm) - 0.35) * 3.5);
-
-      el.style.transform = `perspective(1400px) translate3d(0, ${waveY.toFixed(1)}px, ${translateZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      el.style.opacity = opacity.toFixed(2);
-      el.style.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
-    });
-
-    setActiveIndex(closestIdx);
-  }, []);
-
-  // GSAP ScrollTrigger Pinned Curved 3D Ribbon
+  // GSAP Pinned 3D Orbit / Architectural Portal Stage
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -258,7 +222,7 @@ export default function ProjectsSection() {
 
     const ctx = gsap.context(() => {
       const getTravelDistance = () => {
-        const cards = cardRefs.current.filter(Boolean);
+        const cards = doorRefs.current.filter(Boolean);
         if (cards.length < 2) return 0;
         const firstCenter = cards[0].offsetLeft + cards[0].offsetWidth / 2;
         const lastCenter =
@@ -266,22 +230,50 @@ export default function ProjectsSection() {
         return Math.max(0, lastCenter - firstCenter);
       };
 
+      const updateArcTransforms = () => {
+        const centerX = window.innerWidth / 2;
+        let closestIdx = 0;
+        let closestDist = Infinity;
+
+        doorRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const elCenter = rect.left + rect.width / 2;
+          const dist = elCenter - centerX;
+          const absDist = Math.abs(dist);
+
+          if (absDist < closestDist) {
+            closestDist = absDist;
+            closestIdx = idx;
+          }
+
+          const norm = Math.max(-1.4, Math.min(1.4, dist / (window.innerWidth * 0.45)));
+          const rotY = norm * -20;
+          const scale = 1.04 - Math.min(0.18, Math.abs(norm) * 0.14);
+          const translateY = Math.abs(norm) * 18;
+          const opacity = 1 - Math.min(0.42, Math.abs(norm) * 0.25);
+
+          el.style.transform = `perspective(1800px) rotateY(${rotY.toFixed(2)}deg) translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          el.style.opacity = opacity.toFixed(2);
+        });
+
+        setActiveIndex(closestIdx);
+      };
+
       const setInitialOffset = () => {
-        const firstCard = cardRefs.current[0];
+        const firstCard = doorRefs.current[0];
         if (!firstCard) return;
-        const startOffset =
-          window.innerWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
-        baseScrollXRef.current = startOffset;
-        gsap.set(track, { x: startOffset + dragOffsetRef.current });
-        updateRibbonTransforms();
+        const startOffset = window.innerWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
+        gsap.set(track, { x: startOffset });
+        updateArcTransforms();
       };
 
       setInitialOffset();
 
-      // Walk-in 3D camera rotation as user approaches Projects room
+      // Walk-in 3D camera rotation as user approaches Projects hall
       gsap.fromTo(
         stageRoomRef.current,
-        { scale: 0.85, rotateY: 18, rotateX: -12, z: -340, opacity: 0 },
+        { scale: 0.85, rotateY: 16, rotateX: -10, z: -320, opacity: 0 },
         {
           scale: 1,
           rotateY: 0,
@@ -300,7 +292,7 @@ export default function ProjectsSection() {
 
       gsap.to(track, {
         x: () => {
-          const firstCard = cardRefs.current[0];
+          const firstCard = doorRefs.current[0];
           const startOffset = firstCard
             ? window.innerWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2)
             : 0;
@@ -310,60 +302,82 @@ export default function ProjectsSection() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: () => `+=${Math.max(1700, getTravelDistance() * 1.4)}`,
+          end: () => `+=${Math.max(1800, getTravelDistance() * 1.45)}`,
           pin: true,
           scrub: 1.2,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: () => {
-            dragOffsetRef.current = 0;
-            updateRibbonTransforms();
-          },
+          onUpdate: updateArcTransforms,
           onRefresh: setInitialOffset,
         },
       });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [updateRibbonTransforms]);
-
-  // Optional horizontal drag support on the ribbon
-  const handlePointerDown = (e) => {
-    if (e.target instanceof Element && e.target.closest('button')) return;
-    isDraggingRef.current = true;
-    dragStartXRef.current = e.clientX;
-  };
-
-  const handlePointerMove = (e) => {
-    if (!isDraggingRef.current || !trackRef.current) return;
-    const delta = (e.clientX - dragStartXRef.current) * 0.65;
-    dragStartXRef.current = e.clientX;
-    dragOffsetRef.current = Math.max(-240, Math.min(240, dragOffsetRef.current + delta));
-    const currentX = Number(gsap.getProperty(trackRef.current, 'x')) || 0;
-    gsap.set(trackRef.current, { x: currentX + delta });
-    updateRibbonTransforms();
-  };
-
-  const handlePointerUp = () => {
-    isDraggingRef.current = false;
-  };
+  }, []);
 
   return (
     <section
       id="work"
       ref={sectionRef}
       aria-labelledby="selected-work-heading"
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#050507] py-20 text-[#F4F4F5] md:py-24"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#050507] py-20 text-[#F2EFE9] md:py-24"
     >
       <style>{`
+        .arch-portal {
+          perspective: 1800px;
+        }
+
+        .arch-chamber {
+          transform-style: preserve-3d;
+        }
+
+        .arch-door-panel {
+          transform-origin: left center;
+          transform: rotateY(0deg);
+          transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+          transform-style: preserve-3d;
+          backface-visibility: hidden;
+        }
+
+        .arch-portal.is-active .arch-door-panel,
+        .arch-portal:hover .arch-door-panel,
+        .arch-portal:focus-visible .arch-door-panel {
+          transform: rotateY(-66deg);
+          box-shadow: 28px 14px 55px rgba(0, 0, 0, 0.92);
+        }
+
+        .arch-floor-beam {
+          opacity: 0;
+          transform: scaleX(0.6) translateY(-6px);
+          transition: opacity 0.55s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .arch-portal.is-active .arch-floor-beam,
+        .arch-portal:hover .arch-floor-beam,
+        .arch-portal:focus-visible .arch-floor-beam {
+          opacity: 1;
+          transform: scaleX(1.15) translateY(0px);
+        }
+
+        .arch-interior-preview {
+          opacity: 0.25;
+          transform: translateZ(-20px) scale(0.92);
+          transition: opacity 0.5s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .arch-portal.is-active .arch-interior-preview,
+        .arch-portal:hover .arch-interior-preview,
+        .arch-portal:focus-visible .arch-interior-preview {
+          opacity: 1;
+          transform: translateZ(0px) scale(1);
+        }
+
+        /* Z-Axis Warp-Zoom Transition */
         @keyframes warpChamberIn {
           0% {
             opacity: 0;
-            transform: scale(0.84);
+            transform: scale(0.82);
           }
           100% {
             opacity: 1;
@@ -412,167 +426,253 @@ export default function ProjectsSection() {
         }
       `}</style>
 
-      {/* Section Header */}
       <div
         ref={stageRoomRef}
         className="relative z-10 flex flex-1 flex-col justify-between will-change-transform"
-        style={{ perspective: '1400px', transformStyle: 'preserve-3d' }}
+        style={{ perspective: '1800px', transformStyle: 'preserve-3d' }}
       >
-      <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#FF2A2A]">
-              // LANDING PAGES / SELECTED WORK
-            </span>
-            <h2
-              id="selected-work-heading"
-              className="mt-2 font-arch text-2xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#F4F4F5] sm:text-4xl md:text-5xl"
-            >
-              <KineticText>Flagship</KineticText>{' '}
-              <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
-                <KineticText liquid>Builds.</KineticText>
+        {/* Section Header */}
+        <header className="relative z-20 mx-auto w-full max-w-6xl px-6 sm:px-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF2A2A]">
+                // ARCHITECTURAL PORTALS • ARCHIVE 2026
               </span>
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-3 font-hud text-xs font-bold uppercase tracking-[0.22em] text-[#8E8E93]">
-            <span>{PROJECTS[activeIndex]?.chapter}</span>
-            <span className="text-white/25">/</span>
-            <span>04</span>
-            <span
-              className="h-2 w-2 rounded-full transition-colors"
-              style={{
-                backgroundColor: PROJECTS[activeIndex]?.accent || '#FF2A2A',
-                boxShadow: `0 0 12px ${PROJECTS[activeIndex]?.accent || '#FF2A2A'}`,
-              }}
-            />
-          </div>
-        </div>
-      </header>
-
-      {/* Curved 3D Ribbon / Cylinder Carousel */}
-      <div
-        className="relative z-10 my-auto w-full cursor-grab overflow-visible py-8 active:cursor-grabbing"
-        style={{ perspective: '1400px' }}
-      >
-        <div
-          ref={trackRef}
-          className="flex w-max items-center gap-10 will-change-transform sm:gap-16 md:gap-20"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {PROJECTS.map((project, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <div
-                key={project.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                className="w-[290px] shrink-0 will-change-transform sm:w-[360px] md:w-[400px]"
-                style={{ transformStyle: 'preserve-3d' }}
+              <h2
+                id="selected-work-heading"
+                className="mt-2 font-arch text-2xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#F2EFE9] sm:text-4xl md:text-5xl"
               >
-                <button
-                  type="button"
-                  data-cursor="OPEN"
-                  aria-label={`Open case study for ${project.title}`}
-                  onClick={() => setSelectedProject(project)}
-                  className="group relative flex h-[400px] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-[#0A0A0F] p-6 text-left transition-transform duration-300 hover:scale-[1.03] sm:h-[430px] sm:p-7"
-                  style={{
-                    borderColor: isActive ? project.accent : 'rgba(255, 255, 255, 0.12)',
-                    boxShadow: isActive
-                      ? `0 25px 70px rgba(0, 0, 0, 0.9), 0 0 38px ${project.accentSoft}`
-                      : '0 20px 55px rgba(0, 0, 0, 0.85)',
-                  }}
-                >
-                  {/* Chamber Radial Glow + Faint Grid */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{ background: project.chamberGradient }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-0 opacity-20"
-                    style={{
-                      backgroundImage: `
-                        linear-gradient(to right, ${project.accentSoft} 1px, transparent 1px),
-                        linear-gradient(to bottom, ${project.accentSoft} 1px, transparent 1px)
-                      `,
-                      backgroundSize: '32px 32px',
-                    }}
-                  />
+                <KineticText>Selected</KineticText>{' '}
+                <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
+                  <KineticText liquid>Portals.</KineticText>
+                </span>
+              </h2>
+            </div>
 
-                  {/* Top Row: Chapter + Number */}
-                  <div className="relative z-10 flex items-center justify-between">
+            <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#8E8E93]">
+              <span>{PROJECTS[activeIndex]?.chapter}</span>
+              <span className="text-white/25">/</span>
+              <span>04</span>
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{
+                  backgroundColor: PROJECTS[activeIndex]?.accent || '#FF2A2A',
+                  boxShadow: `0 0 10px ${PROJECTS[activeIndex]?.accent || '#FF2A2A'}`,
+                }}
+              />
+            </div>
+          </div>
+        </header>
+
+        {/* Horizontal 3D Orbit Doors */}
+        <div className="relative z-10 my-auto w-full overflow-visible py-6">
+          <div
+            ref={trackRef}
+            className="flex w-max items-center gap-12 will-change-transform sm:gap-20 md:gap-28"
+          >
+            {PROJECTS.map((project, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <div
+                  key={project.id}
+                  ref={(el) => {
+                    doorRefs.current[idx] = el;
+                  }}
+                  className="flex w-[265px] shrink-0 flex-col items-center will-change-transform sm:w-[295px]"
+                >
+                  {/* Chapter Plate Above Door */}
+                  <div className="mb-3 flex items-center gap-2.5">
                     <span
-                      className="font-hud text-xs font-bold tracking-[0.26em]"
-                      style={{ color: project.accent }}
+                      className="font-mono text-[11px] font-medium tracking-[0.24em]"
+                      style={{ color: isActive ? project.accent : '#8E8E93' }}
                     >
                       {project.chapter}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E4E4E7]">
+                    <span className="h-[1px] w-6 bg-white/15" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">
                       {project.year}
                     </span>
                   </div>
 
-                  {/* Center: Bold Syncopate Title + Tagline */}
-                  <div className="relative z-10 my-auto">
-                    <span
-                      className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em]"
-                      style={{ color: project.accent }}
+                  <button
+                    type="button"
+                    data-cursor="OPEN"
+                    aria-label={`Enter chamber for ${project.title}`}
+                    onClick={() => setSelectedProject(project)}
+                    className={`arch-portal group relative w-full cursor-pointer bg-transparent p-0 text-left outline-none ${
+                      isActive ? 'is-active' : ''
+                    }`}
+                  >
+                    {/* Recessed Obsidian/Metallic Arch Frame with LED Perimeter Trim */}
+                    <div
+                      className="arch-chamber relative h-[380px] w-full overflow-hidden p-3 shadow-[0_30px_70px_rgba(0,0,0,0.92)] sm:h-[415px]"
+                      style={{
+                        borderTopLeftRadius: '999px',
+                        borderTopRightRadius: '999px',
+                        borderBottomLeftRadius: '10px',
+                        borderBottomRightRadius: '10px',
+                        background:
+                          'linear-gradient(160deg, #1E1E26 0%, #101015 48%, #07070A 100%)',
+                        border: `1px solid ${isActive ? project.accent : 'rgba(255, 255, 255, 0.14)'}`,
+                        boxShadow: isActive
+                          ? `0 0 36px ${project.accentSoft}, inset 0 0 18px ${project.accentSoft}`
+                          : '0 28px 65px rgba(0,0,0,0.88)',
+                      }}
                     >
-                      {project.sign}
-                    </span>
+                      {/* Glowing Inner LED Trim */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-1.5"
+                        style={{
+                          borderTopLeftRadius: '999px',
+                          borderTopRightRadius: '999px',
+                          borderBottomLeftRadius: '8px',
+                          borderBottomRightRadius: '8px',
+                          border: `1px solid ${project.accent}`,
+                          opacity: isActive ? 0.65 : 0.22,
+                        }}
+                      />
 
-                    <h3
-                      className="mt-2 font-arch text-xl font-bold uppercase leading-[1.12] tracking-[0.04em] text-white sm:text-2xl"
-                      style={{ textShadow: `0 0 28px ${project.accentSoft}` }}
-                    >
+                      {/* Glowing 3D Chamber Preview Behind Door */}
+                      <div
+                        aria-hidden="true"
+                        className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden p-5 text-center"
+                        style={{
+                          borderTopLeftRadius: '999px',
+                          borderTopRightRadius: '999px',
+                          borderBottomLeftRadius: '6px',
+                          borderBottomRightRadius: '6px',
+                          background: project.chamberGradient,
+                          boxShadow: 'inset 0 0 48px rgba(0,0,0,0.9)',
+                        }}
+                      >
+                        <div
+                          className="pointer-events-none absolute inset-0 opacity-25"
+                          style={{
+                            backgroundImage: `
+                              linear-gradient(to right, ${project.accentSoft} 1px, transparent 1px),
+                              linear-gradient(to bottom, ${project.accentSoft} 1px, transparent 1px)
+                            `,
+                            backgroundSize: '26px 26px',
+                          }}
+                        />
+
+                        <div className="arch-interior-preview relative z-10 mb-7 flex flex-col items-center gap-2.5">
+                          <span
+                            className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                            style={{ color: project.accent }}
+                          >
+                            {project.sign}
+                          </span>
+                          <span
+                            className="font-arch text-base font-bold uppercase leading-tight tracking-[0.06em] text-white"
+                            style={{ textShadow: `0 0 22px ${project.accentGlow}` }}
+                          >
+                            {project.title}
+                          </span>
+                          <span
+                            className="mt-1 rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white"
+                            style={{
+                              borderColor: project.accent,
+                              backgroundColor: 'rgba(5, 5, 7, 0.72)',
+                            }}
+                          >
+                            ENTER →
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Heavy Brushed-Obsidian Door Leaf */}
+                      <div
+                        className="arch-door-panel absolute inset-3 flex flex-col items-center justify-between px-4 pb-5 pt-10"
+                        style={{
+                          borderTopLeftRadius: '999px',
+                          borderTopRightRadius: '999px',
+                          borderBottomLeftRadius: '6px',
+                          borderBottomRightRadius: '6px',
+                          background:
+                            'linear-gradient(155deg, #1A1A22 0%, #111116 55%, #09090D 100%)',
+                          border: '1px solid rgba(255, 255, 255, 0.14)',
+                          boxShadow:
+                            'inset 0 2px 12px rgba(255, 255, 255, 0.08), inset 0 -14px 28px rgba(0, 0, 0, 0.65)',
+                        }}
+                      >
+                        <div className="relative flex flex-col items-center">
+                          <div className="flex w-16 justify-between">
+                            <span className="h-3 w-[1px] bg-white/30" />
+                            <span className="h-3 w-[1px] bg-white/30" />
+                          </div>
+                          <div
+                            className="rounded-[3px] border bg-[#07070A] px-3 py-1 shadow-[0_6px_16px_rgba(0,0,0,0.8)]"
+                            style={{ borderColor: project.accentSoft }}
+                          >
+                            <span className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-[#F2EFE9]">
+                              {project.sign}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="my-auto flex w-full flex-col gap-3 px-2">
+                          <div className="h-24 w-full rounded-t-full border border-white/[0.1] bg-black/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]" />
+                          <div className="relative flex h-24 w-full items-center justify-end rounded-[4px] border border-white/[0.1] bg-black/35 px-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">
+                            <div
+                              aria-hidden="true"
+                              className="h-12 w-1.5 rounded-full border border-white/25 shadow-[0_0_12px_rgba(0,0,0,0.9)]"
+                              style={{
+                                background: `linear-gradient(180deg, #F2EFE9 0%, ${project.accent} 50%, #52525B 100%)`,
+                              }}
+                            />
+                          </div>
+                        </div>
+
+                        <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-white/55">
+                          {project.chapter}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Volumetric Colored Light Spill */}
+                    <div
+                      aria-hidden="true"
+                      className="arch-floor-beam pointer-events-none mx-auto -mt-1 h-16 w-[98%] blur-md"
+                      style={{
+                        background: `linear-gradient(180deg, ${project.beamColor} 0%, transparent 100%)`,
+                        clipPath: 'polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)',
+                      }}
+                    />
+                  </button>
+
+                  <div className="mt-2 max-w-[270px] text-center">
+                    <h3 className="font-arch text-sm font-bold uppercase tracking-[0.06em] text-[#F2EFE9]">
                       {project.title}
                     </h3>
-
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-[#D4D4D8]/85">
+                    <p className="mt-1.5 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#8E8E93]">
                       {project.tagline}
                     </p>
                   </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-                  {/* Bottom Row: Tech Preview + Enter Cue */}
-                  <div className="relative z-10 flex items-center justify-between border-t border-white/[0.12] pt-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
-                      {project.techStack.slice(0, 3).join(' · ')}
-                    </span>
-                    <span
-                      className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] transition-transform duration-300 group-hover:translate-x-1"
-                      style={{ color: project.accent }}
-                    >
-                      OPEN →
-                    </span>
-                  </div>
-                </button>
-              </div>
-            );
-          })}
+        {/* Bottom Hint */}
+        <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93] sm:px-10">
+          <span>SCROLL TO ORBIT PORTALS</span>
+          <span>CLICK DOOR TO ENTER CHAMBER</span>
         </div>
       </div>
 
-      {/* Bottom Hint */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8E8E93] sm:px-10">
-        <span>SCROLL OR DRAG RIBBON</span>
-        <span>CLICK ANY CARD TO INSPECT</span>
-      </div>
-      </div>
-
-      {/* Full-Screen Exhibition Chamber Modal */}
+      {/* Full-Screen Dark Exhibition Chamber View */}
       {selectedProject && (
         <div
-          className={`fixed inset-0 z-[9500] overflow-y-auto bg-[#050507] text-[#F4F4F5] ${
+          className={`fixed inset-0 z-[9500] overflow-y-auto bg-[#050507] text-[#F2EFE9] ${
             isExitingChamber ? 'warp-chamber-out' : 'warp-chamber-in'
           }`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="chamber-title"
         >
-          {/* Expanding Geometric Arch Rings + Runway Light Streak */}
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
@@ -610,7 +710,7 @@ export default function ProjectsSection() {
 
           <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-6 py-8 sm:px-10 md:py-12">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em]">
+              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
                 <span
                   className="h-2 w-2 rounded-full"
                   style={{
@@ -627,7 +727,7 @@ export default function ProjectsSection() {
                 type="button"
                 data-cursor="OPEN"
                 onClick={closeChamber}
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#111115] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#F4F4F5] transition-all hover:border-white hover:bg-white hover:text-black"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#0C0C10] px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#F2EFE9] transition-all hover:border-white hover:bg-white hover:text-black"
               >
                 ← EXIT CHAMBER
               </button>
@@ -635,7 +735,7 @@ export default function ProjectsSection() {
 
             <div className="my-auto py-10">
               <span
-                className="font-hud text-xs font-bold uppercase tracking-[0.26em]"
+                className="font-mono text-xs font-medium uppercase tracking-[0.24em]"
                 style={{ color: selectedProject.accent }}
               >
                 {selectedProject.category} // {selectedProject.sign}
@@ -652,14 +752,14 @@ export default function ProjectsSection() {
                 {selectedProject.title}
               </h3>
 
-              <p className="mt-3 font-editorial text-2xl italic text-[#F4F4F5]/85 sm:text-3xl">
+              <p className="mt-3 font-editorial text-2xl italic text-[#F2EFE9]/85 sm:text-3xl">
                 {selectedProject.tagline}
               </p>
 
               <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <div
-                    className="relative overflow-hidden rounded-2xl border bg-[#0B0B10]/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+                    className="relative overflow-hidden rounded-2xl border bg-[#0A0A0E]/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
                     style={{ borderColor: selectedProject.accentSoft }}
                   >
                     <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
@@ -678,7 +778,7 @@ export default function ProjectsSection() {
                           boxShadow: `0 0 30px ${selectedProject.accentSoft}`,
                         }}
                       />
-                      <span className="mt-3 font-hud text-xs font-bold tracking-[0.28em] text-white">
+                      <span className="mt-3 font-mono text-xs font-medium tracking-[0.26em] text-white">
                         {selectedProject.chapter}
                       </span>
                     </div>
@@ -689,7 +789,7 @@ export default function ProjectsSection() {
                           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E8E93]">
                             {spec.label}
                           </p>
-                          <p className="mt-1 font-hud text-xs font-bold text-[#F4F4F5]">
+                          <p className="mt-1 font-mono text-xs font-medium text-[#F2EFE9]">
                             {spec.value}
                           </p>
                         </div>
@@ -701,7 +801,7 @@ export default function ProjectsSection() {
                 <div className="flex flex-col justify-between lg:col-span-7">
                   <div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="rounded-xl border border-white/[0.08] bg-[#111115]/90 p-5">
+                      <div className="rounded-xl border border-white/[0.08] bg-[#0C0C10]/90 p-5">
                         <p
                           className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
                           style={{ color: selectedProject.accent }}
@@ -713,8 +813,8 @@ export default function ProjectsSection() {
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-white/[0.08] bg-[#111115]/90 p-5">
-                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFE600]">
+                      <div className="rounded-xl border border-white/[0.08] bg-[#0C0C10]/90 p-5">
+                        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#D9A441]">
                           // SOLUTION
                         </p>
                         <p className="font-sans text-sm leading-relaxed text-[#A1A1AA]">
@@ -753,7 +853,7 @@ export default function ProjectsSection() {
                       {selectedProject.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-white/[0.12] bg-white/[0.05] px-3 py-1.5 font-mono text-xs text-[#F4F4F5]"
+                          className="rounded-md border border-white/[0.12] bg-white/[0.05] px-3 py-1.5 font-mono text-xs text-[#F2EFE9]"
                         >
                           {tech}
                         </span>
@@ -767,7 +867,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="OPEN"
-                      className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black transition-transform hover:-translate-y-0.5"
                       style={{
                         backgroundColor: selectedProject.accent,
                         boxShadow: `0 0 28px ${selectedProject.accentSoft}`,
@@ -780,7 +880,7 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="OPEN"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-[#111115] px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F4F4F5] transition-colors hover:border-white hover:bg-white/[0.1]"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-[#0C0C10] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE9] transition-colors hover:border-white hover:bg-white/[0.1]"
                     >
                       Live / Demo ↗
                     </a>
@@ -789,7 +889,7 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/[0.08] pt-5 font-mono text-[10px] uppercase tracking-[0.25em] text-[#8E8E93]">
+            <div className="flex items-center justify-between border-t border-white/[0.08] pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
               <span>AKSHAY SHARMA // EXHIBITION HALL</span>
               <span>PRESS ESC TO EXIT</span>
             </div>

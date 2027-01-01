@@ -4,24 +4,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DEPTH_RINGS = [-120, -320, -540, -760];
-
-const DUST_PARTICLES = [
-  { x: '14%', y: '22%', size: 2.5, z: 75, color: '#FF2A2A', opacity: 0.4 },
-  { x: '82%', y: '26%', size: 2, z: 120, color: '#FFFFFF', opacity: 0.3 },
-  { x: '24%', y: '70%', size: 2.5, z: 95, color: '#FFFFFF', opacity: 0.25 },
-  { x: '76%', y: '66%', size: 3, z: 65, color: '#FF2A2A', opacity: 0.35 },
-  { x: '46%', y: '16%', size: 2, z: 145, color: '#FFFFFF', opacity: 0.3 },
-  { x: '88%', y: '80%', size: 2, z: 85, color: '#FFFFFF', opacity: 0.25 },
-  { x: '10%', y: '54%', size: 2, z: 130, color: '#FF2A2A', opacity: 0.3 },
-  { x: '60%', y: '84%', size: 2.5, z: 100, color: '#FFFFFF', opacity: 0.28 },
-];
+const WALL_RIBS_Z = [-80, -240, -400, -560, -720, -880];
 
 export default function SpatialRoom() {
-  const cameraSwayRef = useRef(null);
+  const swayRef = useRef(null);
   const corridorRef = useRef(null);
+  const spotlightRef = useRef(null);
 
-  // Cursor-driven & gyroscope 3D room parallax tilt
+  // Desktop mousemove + mobile deviceorientation camera sway
   useEffect(() => {
     const target = { rx: 0, ry: 0 };
     const current = { rx: 0, ry: 0 };
@@ -32,22 +22,22 @@ export default function SpatialRoom() {
     const onMouseMove = (e) => {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      target.ry = clamp(nx * 3, -3, 3);
-      target.rx = clamp(-ny * 2.5, -2.5, 2.5);
+      target.ry = clamp(nx * 2.4, -2.4, 2.4);
+      target.rx = clamp(-ny * 2, -2, 2);
     };
 
     const onDeviceOrientation = (e) => {
       if (e.beta === null || e.gamma === null) return;
-      target.ry = clamp((e.gamma / 45) * 3, -3, 3);
-      target.rx = clamp(((e.beta - 45) / 45) * 2.5, -2.5, 2.5);
+      target.ry = clamp((e.gamma / 45) * 2.4, -2.4, 2.4);
+      target.rx = clamp(((e.beta - 45) / 45) * 2, -2, 2);
     };
 
     const tick = () => {
       current.rx += (target.rx - current.rx) * 0.08;
       current.ry += (target.ry - current.ry) * 0.08;
 
-      if (cameraSwayRef.current) {
-        cameraSwayRef.current.style.transform = `rotateX(${current.rx.toFixed(3)}deg) rotateY(${current.ry.toFixed(3)}deg)`;
+      if (swayRef.current) {
+        swayRef.current.style.transform = `rotateX(${current.rx.toFixed(3)}deg) rotateY(${current.ry.toFixed(3)}deg)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -64,9 +54,10 @@ export default function SpatialRoom() {
     };
   }, []);
 
-  // Scroll-linked corridor depth pull
+  // GSAP ScrollTrigger Z-axis camera push + spotlight drift
   useEffect(() => {
     const corridor = corridorRef.current;
+    const spotlight = spotlightRef.current;
     if (!corridor) return undefined;
 
     const ctx = gsap.context(() => {
@@ -74,7 +65,7 @@ export default function SpatialRoom() {
         corridor,
         { z: 0 },
         {
-          z: 420,
+          z: 520,
           ease: 'none',
           scrollTrigger: {
             trigger: document.documentElement,
@@ -84,6 +75,24 @@ export default function SpatialRoom() {
           },
         }
       );
+
+      if (spotlight) {
+        gsap.fromTo(
+          spotlight,
+          { xPercent: -12, opacity: 0.85 },
+          {
+            xPercent: 14,
+            opacity: 0.55,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1.2,
+            },
+          }
+        );
+      }
     });
 
     return () => ctx.revert();
@@ -92,96 +101,72 @@ export default function SpatialRoom() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
-      style={{ perspective: '1800px' }}
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{ perspective: '1400px' }}
     >
       <div
-        ref={cameraSwayRef}
+        ref={swayRef}
         className="relative h-full w-full will-change-transform"
         style={{ transformStyle: 'preserve-3d' }}
       >
+        {/* Volumetric Overhead Spotlight Cone */}
+        <div
+          ref={spotlightRef}
+          className="pointer-events-none absolute -top-[18%] left-1/2 h-[95vh] w-[90vw] -translate-x-1/2 blur-3xl will-change-transform"
+          style={{
+            background:
+              'radial-gradient(ellipse 52% 60% at 50% 18%, rgba(255,42,42,0.16) 0%, rgba(217,164,65,0.06) 38%, rgba(5,5,7,0) 75%)',
+          }}
+        />
+
         <div
           ref={corridorRef}
           className="relative h-full w-full will-change-transform"
           style={{ transformStyle: 'preserve-3d' }}
         >
-          {/* Soft Volumetric Spotlight Shafts */}
+          {/* Perspective Grid Floor (rotateX(76deg)) */}
           <div
-            className="absolute -left-[10%] -top-[20%] h-[135vh] w-[48vw] origin-top-left -rotate-[22deg] opacity-30 blur-3xl"
+            className="absolute -left-[30%] bottom-[-12%] h-[135vh] w-[160%] origin-bottom opacity-30"
             style={{
-              transform: 'translateZ(-160px) rotate(-22deg)',
-              background:
-                'linear-gradient(180deg, rgba(255,42,42,0.18) 0%, rgba(255,255,255,0.04) 45%, transparent 100%)',
-            }}
-          />
-          <div
-            className="absolute -right-[10%] -top-[20%] h-[135vh] w-[42vw] origin-top-right rotate-[22deg] opacity-20 blur-3xl"
-            style={{
-              transform: 'translateZ(-220px) rotate(22deg)',
-              background:
-                'linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,42,42,0.08) 45%, transparent 100%)',
-            }}
-          />
-
-          {/* Receding Grid Floor (rotateX(75deg)) */}
-          <div
-            className="absolute -left-[25%] bottom-[-15%] h-[130vh] w-[150%] origin-bottom opacity-30"
-            style={{
-              transform: 'rotateX(75deg) translateZ(-60px)',
+              transform: 'rotateX(76deg) translateZ(-70px)',
               backgroundImage: `
-                linear-gradient(to right, rgba(255, 42, 42, 0.26) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px)
+                linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 42, 0.22) 1px, transparent 1px)
               `,
-              backgroundSize: '80px 80px',
-              maskImage: 'radial-gradient(ellipse at 50% 35%, black 15%, transparent 72%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at 50% 35%, black 15%, transparent 72%)',
+              backgroundSize: '84px 84px',
+              maskImage: 'radial-gradient(ellipse at 50% 30%, black 12%, transparent 70%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, black 12%, transparent 70%)',
             }}
           />
 
-          {/* Receding Ceiling */}
-          <div
-            className="absolute -left-[25%] top-[-15%] h-[130vh] w-[150%] origin-top opacity-20"
-            style={{
-              transform: 'rotateX(-75deg) translateZ(-60px)',
-              backgroundImage: `
-                linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 42, 42, 0.2) 1px, transparent 1px)
-              `,
-              backgroundSize: '80px 80px',
-              maskImage: 'radial-gradient(ellipse at 50% 65%, black 15%, transparent 72%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at 50% 65%, black 15%, transparent 72%)',
-            }}
-          />
-
-          {/* Staggered Glowing Depth Rings */}
-          {DEPTH_RINGS.map((zDepth, idx) => (
+          {/* Side Wall Vertical Architectural Light Ribs */}
+          {WALL_RIBS_Z.map((zPos, idx) => (
             <div
-              key={zDepth}
-              className="absolute left-1/2 top-1/2 h-[66vh] w-[68vw] -translate-x-1/2 -translate-y-1/2 rounded-xl border"
-              style={{
-                borderColor:
-                  idx % 2 === 0 ? 'rgba(255, 42, 42, 0.12)' : 'rgba(255, 255, 255, 0.05)',
-                transform: `translate(-50%, -50%) translateZ(${zDepth}px)`,
-              }}
-            />
-          ))}
-
-          {/* Floating Dust Particles at Staggered Z-Depths */}
-          {DUST_PARTICLES.map((p, idx) => (
-            <span
-              key={idx}
-              className="absolute rounded-full"
-              style={{
-                left: p.x,
-                top: p.y,
-                width: `${p.size}px`,
-                height: `${p.size}px`,
-                backgroundColor: p.color,
-                opacity: p.opacity,
-                boxShadow: `0 0 10px ${p.color}`,
-                transform: `translateZ(${p.z}px)`,
-              }}
-            />
+              key={zPos}
+              className="absolute inset-x-0 top-1/2 flex h-[76vh] -translate-y-1/2 items-center justify-between px-[8vw]"
+              style={{ transform: `translateY(-50%) translateZ(${zPos}px)` }}
+            >
+              {/* Left wall vertical light rib */}
+              <span
+                className="h-full w-[1px]"
+                style={{
+                  background:
+                    idx % 2 === 0
+                      ? 'linear-gradient(180deg, transparent 0%, rgba(255,42,42,0.38) 50%, transparent 100%)'
+                      : 'linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.16) 50%, transparent 100%)',
+                }}
+              />
+              {/* Right wall vertical light rib */}
+              <span
+                className="h-full w-[1px]"
+                style={{
+                  background:
+                    idx % 2 === 0
+                      ? 'linear-gradient(180deg, transparent 0%, rgba(255,42,42,0.38) 50%, transparent 100%)'
+                      : 'linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.16) 50%, transparent 100%)',
+                }}
+              />
+            </div>
           ))}
         </div>
       </div>

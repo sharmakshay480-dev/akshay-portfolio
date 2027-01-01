@@ -3,7 +3,7 @@ import gsap from 'gsap';
 
 export default function StageLoader({ onComplete }) {
   const rootRef = useRef(null);
-  const ringRef = useRef(null);
+  const barRef = useRef(null);
   const [percent, setPercent] = useState(0);
   const [done, setDone] = useState(false);
 
@@ -20,17 +20,17 @@ export default function StageLoader({ onComplete }) {
 
       tl.to(counter, {
         value: 100,
-        duration: 1.5,
+        duration: 1.4,
         ease: 'power2.inOut',
         onUpdate: () => {
           setPercent(Math.round(counter.value));
         },
       })
         .to(
-          ringRef.current,
+          barRef.current,
           {
-            strokeDashoffset: 0,
-            duration: 1.5,
+            scaleX: 1,
+            duration: 1.4,
             ease: 'power2.inOut',
           },
           0
@@ -38,7 +38,7 @@ export default function StageLoader({ onComplete }) {
         .to(rootRef.current, {
           opacity: 0,
           duration: 0.45,
-          delay: 0.15,
+          delay: 0.12,
           ease: 'power2.out',
         });
     }, rootRef);
@@ -48,50 +48,26 @@ export default function StageLoader({ onComplete }) {
 
   if (done) return null;
 
-  const circumference = 2 * Math.PI * 44;
-
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[9950] flex items-center justify-center bg-[#050507] text-[#F4F4F5]"
+      className="fixed inset-0 z-[9950] flex flex-col items-center justify-center bg-[#050507] px-6 text-[#F2EFE9]"
     >
-      {/* Top-Right Crisp Tabular Counter */}
-      <div className="absolute right-6 top-6 sm:right-10 sm:top-8">
-        <span className="font-mono text-sm font-medium tabular-nums tracking-[0.2em] text-[#F4F4F5] sm:text-base">
-          {String(percent).padStart(3, '0')}
-        </span>
-      </div>
+      <div className="w-full max-w-md space-y-4">
+        <div className="flex items-center justify-between font-mono text-xs tracking-[0.22em] text-[#8E8E93]">
+          <span>INITIALIZING STAGE</span>
+          <span className="tabular-nums text-[#F2EFE9]">
+            {String(percent).padStart(3, '0')}
+          </span>
+        </div>
 
-      {/* Centered Thin Glowing Ring */}
-      <div className="relative flex h-28 w-28 items-center justify-center">
-        <div
-          aria-hidden="true"
-          className="absolute inset-2 rounded-full bg-[#FF2A2A]/15 blur-xl"
-        />
-        <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
-          <circle
-            cx="50"
-            cy="50"
-            r="44"
-            fill="none"
-            stroke="rgba(255,255,255,0.08)"
-            strokeWidth="1.25"
+        {/* Razor-thin expanding crimson hairline */}
+        <div className="h-[1px] w-full overflow-hidden bg-white/[0.08]">
+          <div
+            ref={barRef}
+            className="h-full w-full origin-left scale-x-0 bg-[#FF2A2A] shadow-[0_0_14px_rgba(255,42,42,0.85)]"
           />
-          <circle
-            ref={ringRef}
-            cx="50"
-            cy="50"
-            r="44"
-            fill="none"
-            stroke="#FF2A2A"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={circumference}
-            style={{ filter: 'drop-shadow(0 0 10px rgba(255,42,42,0.75))' }}
-          />
-        </svg>
-        <span className="absolute h-1.5 w-1.5 rounded-full bg-[#FF2A2A] shadow-[0_0_12px_#FF2A2A]" />
+        </div>
       </div>
     </div>
   );

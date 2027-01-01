@@ -4,8 +4,6 @@ import { useLenis } from '../layout/SmoothScroll';
 
 export default function IntroOverlay({ onLifted }) {
   const curtainRef = useRef(null);
-  const topHalfRef = useRef(null);
-  const bottomHalfRef = useRef(null);
   const leftPupilRef = useRef(null);
   const rightPupilRef = useRef(null);
   const [isLifting, setIsLifting] = useState(false);
@@ -14,7 +12,7 @@ export default function IntroOverlay({ onLifted }) {
   const touchStartY = useRef(null);
   const lenis = useLenis();
 
-  // Lock scroll while intro is active
+  // Lock scroll while curtain is down
   useEffect(() => {
     if (!isDone) {
       lenis?.stop();
@@ -28,7 +26,7 @@ export default function IntroOverlay({ onLifted }) {
     };
   }, [isDone, lenis]);
 
-  // Cursor-tracking pupils
+  // Smooth cursor-tracking pupils
   useEffect(() => {
     if (isDone) return undefined;
 
@@ -39,8 +37,8 @@ export default function IntroOverlay({ onLifted }) {
     const onMouseMove = (e) => {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      target.x = Math.max(-1, Math.min(1, nx)) * 18;
-      target.y = Math.max(-1, Math.min(1, ny)) * 11;
+      target.x = Math.max(-1, Math.min(1, nx)) * 12;
+      target.y = Math.max(-1, Math.min(1, ny)) * 7;
     };
 
     const tick = () => {
@@ -63,19 +61,19 @@ export default function IntroOverlay({ onLifted }) {
     };
   }, [isDone]);
 
-  // Occasional subtle natural blink
+  // Natural occasional blink
   useEffect(() => {
     if (isDone) return undefined;
 
     let timeoutId = null;
     const scheduleBlink = () => {
-      const delay = 2800 + Math.random() * 2400;
+      const delay = 2800 + Math.random() * 2500;
       timeoutId = setTimeout(() => {
         setIsBlinking(true);
         setTimeout(() => {
           setIsBlinking(false);
           scheduleBlink();
-        }, 160);
+        }, 145);
       }, delay);
     };
 
@@ -90,29 +88,14 @@ export default function IntroOverlay({ onLifted }) {
     setIsLifting(true);
     onLifted?.();
 
-    const tl = gsap.timeline({
+    gsap.to(curtainRef.current, {
+      yPercent: -100,
+      duration: 1.1,
+      ease: 'expo.inOut',
       onComplete: () => {
         setIsDone(true);
       },
     });
-
-    tl.to(
-      topHalfRef.current,
-      {
-        yPercent: -100,
-        duration: 0.95,
-        ease: 'expo.inOut',
-      },
-      0
-    ).to(
-      bottomHalfRef.current,
-      {
-        yPercent: 100,
-        duration: 0.95,
-        ease: 'expo.inOut',
-      },
-      0
-    );
   }, [isLifting, isDone, onLifted]);
 
   useEffect(() => {
@@ -160,64 +143,68 @@ export default function IntroOverlay({ onLifted }) {
       onClick={triggerLift}
       role="button"
       tabIndex={0}
-      aria-label="Enter portfolio"
+      aria-label="Lift stage curtain"
       data-cursor="OPEN"
-      className="fixed inset-0 z-[9000] cursor-pointer select-none overflow-hidden"
+      className="fixed inset-0 z-[9000] flex cursor-pointer select-none flex-col items-center justify-between overflow-hidden bg-[#050507] px-6 py-10 text-[#F2EFE9] will-change-transform md:px-12"
+      style={{
+        backgroundImage:
+          'repeating-linear-gradient(90deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 16.66%)',
+      }}
     >
-      {/* Top Split Panel */}
-      <div
-        ref={topHalfRef}
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#050507] will-change-transform"
-      />
+      {/* Top Stamp */}
+      <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
+        <span>BACKSTAGE // 01</span>
+        <span>EXHIBITION HALL</span>
+      </div>
 
-      {/* Bottom Split Panel */}
-      <div
-        ref={bottomHalfRef}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#050507] will-change-transform"
-      />
-
-      {/* Center Watching Eyes */}
-      <div
-        className={`relative z-10 flex h-full w-full flex-col items-center justify-center transition-opacity duration-300 ${
-          isLifting ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        <div className="flex items-center gap-6 sm:gap-10">
+      {/* Center Watching Eyes + Single-Line Typography */}
+      <div className="relative z-10 flex flex-col items-center text-center">
+        {/* Stylized Watching Eyes */}
+        <div className="mb-10 flex items-center gap-5 sm:gap-7">
           {[leftPupilRef, rightPupilRef].map((pupilRef, idx) => (
             <div
               key={idx}
-              className="relative flex h-20 w-32 items-center justify-center overflow-hidden rounded-[50%] border border-white/15 bg-[#F4F4F5] shadow-[0_0_45px_rgba(255,42,42,0.16)] sm:h-24 sm:w-36"
+              className="relative flex h-12 w-20 items-center justify-center overflow-hidden rounded-[50%] border border-white/15 bg-[#F2EFE9] shadow-[0_0_28px_rgba(255,42,42,0.16)] sm:h-14 sm:w-24"
               style={{
                 transform: isBlinking ? 'scaleY(0.06)' : 'scaleY(1)',
-                transition: 'transform 110ms cubic-bezier(0.4, 0, 0.2, 1)',
+                transition: 'transform 105ms ease',
               }}
             >
-              {/* Subtle inner eyelid shadow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_8px_18px_rgba(0,0,0,0.35)]"
-              />
-
-              {/* Iris + Pupil */}
               <div
                 ref={pupilRef}
-                className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#09090D] will-change-transform sm:h-12 sm:w-12"
+                className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#050507] will-change-transform sm:h-8 sm:w-8"
               >
-                {/* Crimson iris ring */}
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF2A2A] shadow-[0_0_16px_rgba(255,42,42,0.85)]">
-                  <div className="h-3 w-3 rounded-full bg-[#050507]" />
-                </div>
-                {/* Specular catchlight */}
-                <span className="absolute right-2.5 top-2 h-2 w-2 rounded-full bg-white/90" />
+                <div className="h-3.5 w-3.5 rounded-full bg-[#FF2A2A] shadow-[0_0_10px_#FF2A2A]" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
               </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom Mono Cue */}
-        <p className="absolute bottom-10 font-mono text-[11px] uppercase tracking-[0.28em] text-[#8E8E93]">
-          CLICK / SCROLL TO ENTER
-        </p>
+        <span className="mb-3 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.34em] text-[#8E8E93] sm:text-xs">
+          THE ARCHIVE OF
+        </span>
+
+        <h1
+          className="whitespace-nowrap font-poster uppercase leading-[0.88] tracking-[0.02em] text-[#F2EFE9]"
+          style={{ fontSize: 'clamp(2.4rem, 9.5vw, 8rem)' }}
+        >
+          AKSHAY SHARMA
+        </h1>
+      </div>
+
+      {/* Right-Edge Interactive Cue */}
+      <div className="pointer-events-none fixed right-5 top-1/2 z-20 -translate-y-1/2 sm:right-9">
+        <div className="flex animate-bounce items-center gap-2 rounded-full border border-white/15 bg-[#0C0C10]/90 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE9] backdrop-blur-md">
+          <span className="text-[#FF2A2A]">↑</span>
+          <span>LIFT STAGE</span>
+        </div>
+      </div>
+
+      {/* Bottom Cue */}
+      <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E8E93]">
+        <span>CLICK OR SCROLL TO ENTER</span>
+        <span>ACT 01</span>
       </div>
     </div>
   );

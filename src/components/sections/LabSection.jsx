@@ -1,155 +1,186 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KineticText from '../ui/KineticText';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECRET_PROJECTS = [
+const LAB_CARDS = [
   {
-    id: 'raksha-proto',
-    code: 'LAB-01 // AUTOMOTIVE AI',
-    title: 'Raksha Plus Prototype',
-    badge: '2ND / ~50K IDEAS',
+    id: 'haryana-ideathon',
+    code: 'ARCHIVE-01 // STATEWIDE',
+    title: 'Haryana Ideathon 2026',
+    badge: '2ND PLACE · ₹50K',
     summary:
-      'Early bench rig combining Raspberry Pi 4B EAR drowsiness vision with ESP-NOW V2V dense-fog beacons.',
-    specs: ['Raspberry Pi 4B', 'ESP32 V2V', 'OpenCV EAR', 'GPS + Telegram SOS'],
+      'Awarded 2nd Place (₹50K Prize) in Smart Infrastructure & Mobility for Raksha Plus.',
+    specs: ['RAKSHA PLUS', '₹50K PRIZE', 'SMART MOBILITY'],
     notes:
-      'Tested in simulated zero-visibility fog conditions; validated at AIC IIT Delhi Sonipat for real-time driver fatigue alerts and multi-hop V2V warning latency under 25ms.',
+      'Built an edge-AI Driver Monitoring System on Raspberry Pi 4B paired with ESP32 V2V dense-fog alerts and automated GPS/Telegram emergency dispatch.',
   },
   {
-    id: 'retail-trolley',
-    code: 'LAB-02 // EDGE VISION',
-    title: 'Smart Retail Trolley',
-    badge: 'CHECKOUT LAB',
+    id: 'aic-iitd',
+    code: 'ARCHIVE-02 // INCUBATION',
+    title: 'AIC IIT Delhi Sonipat',
+    badge: 'LAB ACCESS',
     summary:
-      'Overhead camera SKU recognition paired with HX711 load-cell verification and indoor aisle routing.',
-    specs: ['YOLOv8 Edge', 'HX711 Load Cell', 'WebSockets', 'Indoor Nav'],
+      'Hardware prototyping and validation collaboration at Atal Incubation Centre, IIT Delhi Sonipat.',
+    specs: ['PROTOTYPING', 'FIELD TESTING', 'HARDWARE R&D'],
     notes:
-      'Eliminates supermarket billing queues by cross-checking camera detections against basket weight deltas and pushing live UPI totals to the handle display.',
+      'Granted lab access and mentorship to test V2V dense-fog beacon range and edge computer vision latency on embedded hardware.',
   },
   {
-    id: 'esp32-rover',
-    code: 'LAB-03 // ROBOTICS',
-    title: 'ESP32 Autonomous Rover',
-    badge: 'DUAL-MODE',
+    id: 'bennett-gvm',
+    code: 'ARCHIVE-03 // PODIUM',
+    title: 'Bennett & GVM Hackathons',
+    badge: 'WINNER',
     summary:
-      'Rugged L298N differential-drive chassis with 6-channel FlySky RC override and IR obstacle evasion.',
-    specs: ['ESP32', 'L298N H-Bridge', 'FlySky FS-i6', 'IR Sensor Array'],
+      'Hackathon wins at Bennett University Ideathon and GVM College Hackathon.',
+    specs: ['BENNETT UNIV.', 'GVM COLLEGE', '24H SPRINTS'],
     notes:
-      'Uses hardware interrupt pulse-width reading to switch seamlessly between manual RF piloting and autonomous obstacle-avoidance routines.',
+      'Shipped working AI + IoT hardware-to-cloud prototypes under tight 24-hour sprint deadlines.',
   },
   {
-    id: 'hackathon-builds',
-    code: 'LAB-04 // SPRINT ARCHIVE',
-    title: 'Hackathon Builds',
-    badge: 'MULTI-WINNER',
+    id: 'codeword-codex',
+    code: 'ARCHIVE-04 // ARENA',
+    title: 'CodeWord 2.0 & CodeX 3.0',
+    badge: 'TOP 7 / TOP 10',
     summary:
-      'Rapid 24-hour hardware-to-cloud prototypes built across Bennett University, GVM College, CodeWord 2.0 & CodeX 3.0.',
-    specs: ['Bennett Winner', 'GVM Winner', 'CodeWord Top 7', 'CodeX Top 10'],
+      'CodeWord 2.0 Top 7 and CodeX 3.0 Top 10 finishes among competing engineering teams.',
+    specs: ['CODEWORD TOP 7', 'CODEX TOP 10', 'SYSTEMS'],
     notes:
-      'A collection of rapid-fire builds shipping working IoT telemetry, voice-first agri-tech UIs, and full-stack dashboards under 24-hour deadlines.',
+      'Recognized for clean product architecture, fast execution, and reliable live demos.',
+  },
+  {
+    id: 'bench-notes',
+    code: 'ARCHIVE-05 // BENCH LOGS',
+    title: 'ESP32 & Pi 4B Notes',
+    badge: 'R&D',
+    summary:
+      'ESP-NOW V2V packet hopping, L298N rover motor control, and FlySky RC interrupt telemetry.',
+    specs: ['ESP32', 'RASPBERRY PI 4B', 'OPENCV / YOLOV8'],
+    notes:
+      'Ongoing hardware bench experiments before they graduate into full flagship builds.',
   },
 ];
 
-function OrbitalCard({ project, isFront, onSelect }) {
-  const glareRef = useRef(null);
+const TAPE_TEXT =
+  'TOP SECRET // LAB ARCHIVE // TOP SECRET // LAB ARCHIVE // TOP SECRET // LAB ARCHIVE // ';
 
-  const handleMouseMove = (e) => {
-    const glare = glareRef.current;
-    if (!glare) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    glare.style.opacity = '1';
-    glare.style.background = `radial-gradient(circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, rgba(255,255,255,0.2) 0%, rgba(255,42,42,0.08) 38%, transparent 72%)`;
-  };
+function MatrixRainCanvas({ active }) {
+  const canvasRef = useRef(null);
 
-  const handleMouseLeave = () => {
-    if (glareRef.current) glareRef.current.style.opacity = '0';
-  };
+  useEffect(() => {
+    if (!active) return undefined;
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const chars =
+      'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01011001';
+    const fontSize = 15;
+    let columns = 0;
+    let drops = [];
+    let rafId = null;
+    let lastTime = 0;
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+      columns = Math.ceil(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -30));
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const draw = (timestamp) => {
+      if (timestamp - lastTime > 42) {
+        lastTime = timestamp;
+        ctx.fillStyle = 'rgba(5, 5, 7, 0.14)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+        for (let i = 0; i < drops.length; i += 1) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          ctx.fillStyle = drops[i] % 7 === 0 ? '#B7FFCA' : '#00FF41';
+          ctx.fillText(text, x, y);
+
+          if (y > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += 1;
+        }
+      }
+      rafId = requestAnimationFrame(draw);
+    };
+
+    rafId = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [active]);
+
+  if (!active) return null;
 
   return (
-    <button
-      type="button"
-      data-cursor="OPEN"
-      onClick={onSelect}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`group relative flex h-[320px] w-[280px] flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-500 sm:h-[340px] sm:w-[320px] ${
-        isFront
-          ? 'border-[#FF2A2A]/70 bg-[#100D12]/95 shadow-[0_28px_70px_rgba(0,0,0,0.92),0_0_45px_rgba(255,42,42,0.22)]'
-          : 'border-white/[0.1] bg-[#0B0B10]/80 opacity-70 hover:opacity-95'
-      }`}
-    >
-      {/* Glossy Glare Sweep */}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <canvas ref={canvasRef} className="h-full w-full opacity-60" />
       <div
-        ref={glareRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-200"
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px)',
+        }}
       />
-
-      {/* Crimson Rim Highlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF2A2A]/70 to-transparent"
-      />
-
-      <div className="relative z-10">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#FF2A2A]">
-            {project.code}
-          </span>
-          <span className="rounded border border-[#FF2A2A]/35 bg-[#FF2A2A]/12 px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] text-red-200">
-            {project.badge}
-          </span>
-        </div>
-
-        <h3 className="font-arch text-lg font-bold uppercase leading-snug tracking-[0.04em] text-white sm:text-xl">
-          {project.title}
-        </h3>
-
-        <p className="mt-3 font-sans text-sm leading-relaxed text-[#A1A1AA]">
-          {project.summary}
-        </p>
-      </div>
-
-      <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
-        <span>{isFront ? 'CLICK TO EXPAND' : 'ROTATE TO FRONT'}</span>
-        <span className="text-[#FF2A2A]">INSPECT →</span>
-      </div>
-    </button>
+    </div>
   );
 }
 
 export default function LabSection() {
   const sectionRef = useRef(null);
-  const stageRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [expandedProject, setExpandedProject] = useState(null);
+  const cylinderRef = useRef(null);
+  const [matrixMode, setMatrixMode] = useState(false);
+  const [unlockedId, setUnlockedId] = useState(null);
+  const [activeCylinderIdx, setActiveCylinderIdx] = useState(0);
+
+  const angleStep = 38;
+  const radius = 295;
 
   useEffect(() => {
     const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return undefined;
+    const cylinder = cylinderRef.current;
+    if (!section || !cylinder) return undefined;
+
+    const totalRotation = (LAB_CARDS.length - 1) * angleStep;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        stage,
-        { scale: 0.86, rotateY: -10, rotateX: 8, z: -220, opacity: 0.2 },
+        cylinder,
+        { rotateX: 0 },
         {
-          scale: 1,
-          rotateY: 0,
-          rotateX: 0,
-          z: 0,
-          opacity: 1,
-          ease: 'power2.out',
+          rotateX: totalRotation,
+          ease: 'none',
           scrollTrigger: {
             trigger: section,
-            start: 'top 92%',
-            end: 'top 25%',
+            start: 'top top',
+            end: '+=1850',
+            pin: true,
             scrub: 1.2,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              const idx = Math.round(self.progress * (LAB_CARDS.length - 1));
+              setActiveCylinderIdx(idx);
+            },
           },
         }
       );
@@ -158,158 +189,216 @@ export default function LabSection() {
     return () => ctx.revert();
   }, []);
 
-  const angleStep = 360 / SECRET_PROJECTS.length;
-  const radius = 330;
-
-  const handleCardSelect = (idx, project) => {
-    if (idx === activeIndex) {
-      setExpandedProject(project);
-    } else {
-      setActiveIndex(idx);
-    }
-  };
+  const accentColor = matrixMode ? '#00FF41' : '#EAB308';
 
   return (
     <section
       id="lab"
       ref={sectionRef}
       aria-labelledby="lab-heading"
-      className="relative overflow-hidden bg-[#050507] px-6 py-28 text-[#F4F4F5] sm:px-10 md:py-36"
-      style={{ perspective: '1800px' }}
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#050507] px-6 py-20 text-[#F2EFE9] sm:px-10"
     >
-      {/* Volumetric Crimson Rim Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2A2A]/[0.1] blur-[150px]"
-      />
+      <style>{`
+        @keyframes cautionScrollLeft {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes cautionScrollRight {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0%); }
+        }
+        .tape-track-left {
+          animation: cautionScrollLeft 24s linear infinite;
+        }
+        .tape-track-right {
+          animation: cautionScrollRight 28s linear infinite;
+        }
+      `}</style>
 
-      <div
-        ref={stageRef}
-        className="relative z-10 mx-auto max-w-6xl will-change-transform"
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* Header */}
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FF2A2A]">
-              // SECRET PROJECTS • 3D ORBITAL STAGE
-            </span>
-            <h2
-              id="lab-heading"
-              className="mt-2 font-arch text-2xl font-bold uppercase tracking-[0.04em] text-white sm:text-4xl md:text-5xl"
-            >
-              <KineticText>My Secret</KineticText>{' '}
-              <span className="font-editorial font-normal lowercase italic tracking-normal text-[#FF2A2A]">
-                <KineticText liquid>Projects.</KineticText>
-              </span>
-            </h2>
-          </div>
+      {/* Live Matrix Rain Canvas */}
+      <MatrixRainCanvas active={matrixMode} />
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              data-cursor="OPEN"
-              onClick={() =>
-                setActiveIndex((prev) => (prev - 1 + SECRET_PROJECTS.length) % SECRET_PROJECTS.length)
-              }
-              aria-label="Previous secret project"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111115] font-mono text-sm text-[#F4F4F5] transition-colors hover:border-[#FF2A2A]"
-            >
-              ←
-            </button>
-            <span className="font-hud text-xs font-bold tracking-[0.2em] text-[#8E8E93]">
-              0{activeIndex + 1} / 0{SECRET_PROJECTS.length}
-            </span>
-            <button
-              type="button"
-              data-cursor="OPEN"
-              onClick={() => setActiveIndex((prev) => (prev + 1) % SECRET_PROJECTS.length)}
-              aria-label="Next secret project"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111115] font-mono text-sm text-[#F4F4F5] transition-colors hover:border-[#FF2A2A]"
-            >
-              →
-            </button>
+      {/* Top & Bottom Diagonal Scrolling Caution Tape Bands */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        <div
+          className="absolute left-[-8%] top-8 w-[116%] -rotate-2 overflow-hidden border-y-2 border-[#050507] bg-[#EAB308] py-1.5 text-[#050507] shadow-lg"
+          style={{ opacity: matrixMode ? 0.16 : 0.34 }}
+        >
+          <div className="tape-track-left flex w-max whitespace-nowrap font-mono text-xs font-semibold uppercase tracking-[0.22em]">
+            <span>{TAPE_TEXT}</span>
+            <span>{TAPE_TEXT}</span>
           </div>
         </div>
 
-        {/* 3D Cylindrical Ring / Orbital Stage */}
         <div
-          className="relative mx-auto flex h-[380px] w-full items-center justify-center sm:h-[420px]"
-          style={{ perspective: '1600px' }}
+          className="absolute bottom-8 left-[-8%] w-[116%] rotate-2 overflow-hidden border-y-2 border-[#050507] bg-[#EAB308] py-1.5 text-[#050507] shadow-lg"
+          style={{ opacity: matrixMode ? 0.16 : 0.3 }}
         >
-          <div
-            className="relative flex h-[340px] w-[320px] items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{
-              transformStyle: 'preserve-3d',
-              transform: `rotateY(${-activeIndex * angleStep}deg)`,
-            }}
+          <div className="tape-track-right flex w-max whitespace-nowrap font-mono text-xs font-semibold uppercase tracking-[0.22em]">
+            <span>{TAPE_TEXT}</span>
+            <span>{TAPE_TEXT}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Header + Matrix Mode Toggle */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-4 pt-6">
+        <div>
+          <span
+            className={`font-mono text-[11px] font-medium uppercase tracking-[0.22em] ${
+              matrixMode ? 'text-[#00FF41]' : 'text-[#EAB308]'
+            }`}
           >
-            {SECRET_PROJECTS.map((project, idx) => (
+            // TOP SECRET • LAB ARCHIVE
+          </span>
+
+          <h2
+            id="lab-heading"
+            className="mt-2 font-arch text-2xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-[#F2EFE9] sm:text-4xl md:text-5xl"
+          >
+            <KineticText>My Secret</KineticText>{' '}
+            <span className="font-editorial font-normal lowercase italic tracking-normal text-[#EAB308]">
+              <KineticText liquid>Projects.</KineticText>
+            </span>
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <span className="hidden font-mono text-xs font-medium tracking-[0.2em] text-[#8E8E93] sm:inline">
+            0{activeCylinderIdx + 1} / 0{LAB_CARDS.length}
+          </span>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={matrixMode}
+            data-cursor="OPEN"
+            onClick={() => setMatrixMode((prev) => !prev)}
+            className={`inline-flex items-center gap-3 rounded-full border px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] transition-all duration-300 ${
+              matrixMode
+                ? 'border-[#00FF41]/70 bg-[#00FF41]/15 text-[#00FF41] shadow-[0_0_28px_rgba(0,255,65,0.28)]'
+                : 'border-[#EAB308]/40 bg-[#0C0C10]/90 text-[#EAB308] hover:border-[#EAB308]'
+            }`}
+          >
+            <span
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                matrixMode
+                  ? 'bg-[#00FF41] shadow-[0_0_10px_#00FF41]'
+                  : 'bg-[#EAB308] shadow-[0_0_8px_#EAB308]'
+              }`}
+            />
+            <span>MATRIX MODE: {matrixMode ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 3D Cylindrical Rotating Wheel/Drum */}
+      <div
+        className="relative z-20 mx-auto my-auto flex h-[380px] w-full max-w-2xl items-center justify-center sm:h-[420px]"
+        style={{ perspective: '1600px' }}
+      >
+        <div
+          ref={cylinderRef}
+          className="relative h-[250px] w-full will-change-transform sm:h-[270px]"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {LAB_CARDS.map((card, idx) => {
+            const isActive = idx === activeCylinderIdx;
+            const isUnlocked = unlockedId === card.id;
+            const cardAngle = -idx * angleStep;
+
+            return (
               <div
-                key={project.id}
+                key={card.id}
                 className="absolute inset-0 flex items-center justify-center"
                 style={{
-                  transform: `rotateY(${idx * angleStep}deg) translateZ(${radius}px)`,
+                  transform: `rotateX(${cardAngle}deg) translateZ(${radius}px)`,
                   backfaceVisibility: 'hidden',
                 }}
               >
-                <OrbitalCard
-                  project={project}
-                  isFront={idx === activeIndex}
-                  onSelect={() => handleCardSelect(idx, project)}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Distraction-Free Expanded Showcase View */}
-        <AnimatePresence>
-          {expandedProject && (
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#FF2A2A]/40 bg-[#0D0D12]/95 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-8"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF2A2A]">
-                    {expandedProject.code} // {expandedProject.badge}
-                  </span>
-                  <h3 className="mt-2 font-arch text-xl font-bold uppercase tracking-[0.04em] text-white sm:text-2xl">
-                    {expandedProject.title}
-                  </h3>
-                </div>
-
                 <button
                   type="button"
                   data-cursor="OPEN"
-                  onClick={() => setExpandedProject(null)}
-                  className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F4F4F5] hover:border-[#FF2A2A]"
+                  aria-expanded={isUnlocked}
+                  onClick={() =>
+                    setUnlockedId((prev) => (prev === card.id ? null : card.id))
+                  }
+                  className={`flex h-full w-full max-w-xl flex-col justify-between rounded-2xl border p-6 text-left backdrop-blur-md transition-all duration-300 sm:p-7 ${
+                    matrixMode
+                      ? 'border-[#00FF41]/55 bg-[#061108]/92 shadow-[0_0_34px_rgba(0,255,65,0.2)]'
+                      : isActive
+                        ? 'border-[#EAB308]/70 bg-[#0E0E13]/95 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_36px_rgba(234,179,8,0.14)]'
+                        : 'border-white/[0.1] bg-[#0A0A0E]/85 opacity-75'
+                  }`}
                 >
-                  CLOSE ✕
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span
+                        className="font-mono text-[10px] font-medium tracking-[0.18em]"
+                        style={{ color: accentColor }}
+                      >
+                        {card.code}
+                      </span>
+                      <span
+                        className="rounded px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em]"
+                        style={{
+                          color: accentColor,
+                          backgroundColor: matrixMode
+                            ? 'rgba(0,255,65,0.12)'
+                            : 'rgba(234,179,8,0.12)',
+                          border: `1px solid ${
+                            matrixMode ? 'rgba(0,255,65,0.35)' : 'rgba(234,179,8,0.32)'
+                          }`,
+                        }}
+                      >
+                        {card.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="font-arch text-base font-bold uppercase leading-snug tracking-[0.04em] text-white sm:text-lg">
+                      {card.title}
+                    </h3>
+
+                    {!isUnlocked ? (
+                      <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#A1A1AA]">
+                        {card.summary}
+                      </p>
+                    ) : (
+                      <div className="mt-2.5 space-y-2">
+                        <p className="font-sans text-xs leading-relaxed text-[#E4E4E7] sm:text-sm">
+                          {card.notes}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {card.specs.map((spec) => (
+                            <span
+                              key={spec}
+                              className="rounded border border-white/15 bg-black/45 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#D4D4D8]"
+                            >
+                              {spec}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E8E93]">
+                    <span>{isUnlocked ? 'CLICK TO CLOSE' : 'CLICK TO INSPECT'}</span>
+                    <span style={{ color: accentColor }}>
+                      {isUnlocked ? 'OPENED' : 'VIEW →'}
+                    </span>
+                  </div>
                 </button>
               </div>
+            );
+          })}
+        </div>
+      </div>
 
-              <p className="mt-4 font-sans text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
-                {expandedProject.notes}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {expandedProject.specs.map((spec) => (
-                  <span
-                    key={spec}
-                    className="rounded-md border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-xs text-[#E4E4E7]"
-                  >
-                    {spec}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Bottom Hint */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+        <span>SCROLL TO ROTATE 3D CYLINDER</span>
+        <span>CLICK CARD FOR DETAILS</span>
       </div>
     </section>
   );
