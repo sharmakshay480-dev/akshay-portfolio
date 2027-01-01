@@ -179,8 +179,36 @@ export default function OutroSection() {
           </div>
         </div>
 
+        {/* Space-Cinema End-Credits Micro-Row */}
+        <div className="mt-14 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-7 sm:grid-cols-3">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+              BUILT BY
+            </span>
+            <p className="mt-1 font-sans text-sm font-medium text-[#F2EFE9]">
+              Akshay Sharma
+            </p>
+          </div>
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+              YEAR
+            </span>
+            <p className="mt-1 font-sans text-sm font-medium text-[#F2EFE9]">
+              2026 • Sem 1
+            </p>
+          </div>
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E93]">
+              STACK
+            </span>
+            <p className="mt-1 font-sans text-sm font-medium text-[#F2EFE9]">
+              React • GSAP • Matter.js
+            </p>
+          </div>
+        </div>
+
         {/* Clean Bottom Bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={emailUrl}

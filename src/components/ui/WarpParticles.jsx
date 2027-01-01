@@ -7,6 +7,16 @@ export default function WarpParticles() {
   const canvasRef = useRef(null);
   const lenis = useLenis();
   const velocityRef = useRef(0);
+  const overdriveUntilRef = useRef(0);
+
+  // Listen for 2-second Hyper-Jump overdrive events
+  useEffect(() => {
+    const onEngage = () => {
+      overdriveUntilRef.current = Date.now() + 2000;
+    };
+    window.addEventListener('hyperjump:engage', onEngage);
+    return () => window.removeEventListener('hyperjump:engage', onEngage);
+  }, []);
 
   // Track Lenis velocity + fallback window scroll delta
   useEffect(() => {
@@ -64,10 +74,15 @@ export default function WarpParticles() {
     let rafId = null;
 
     const tick = () => {
-      smoothedVel += (velocityRef.current - smoothedVel) * 0.12;
+      const inOverdrive = Date.now() < overdriveUntilRef.current;
+      if (inOverdrive) {
+        velocityRef.current = Math.max(velocityRef.current, 42);
+      }
+
+      smoothedVel += (velocityRef.current - smoothedVel) * (inOverdrive ? 0.22 : 0.12);
       velocityRef.current *= 0.92;
 
-      const speed = 1.6 + Math.min(38, smoothedVel * 0.85);
+      const speed = 1.6 + Math.min(42, smoothedVel * 0.95);
       const streakFactor = Math.min(1, smoothedVel / 18);
 
       ctx.clearRect(0, 0, width, height);

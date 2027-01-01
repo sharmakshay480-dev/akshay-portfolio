@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
+const TELEMETRY_LINES = [
+  'INITIALIZING 3D SPACE...',
+  'LOADING AI & IOT MODULES...',
+  'SYNCING 2026 ARCHIVE...',
+  'READY.',
+];
+
+function getTelemetryIndex(pct) {
+  if (pct < 30) return 0;
+  if (pct < 65) return 1;
+  if (pct < 95) return 2;
+  return 3;
+}
+
 export default function StageLoader({ onComplete }) {
   const rootRef = useRef(null);
   const barRef = useRef(null);
@@ -20,7 +34,7 @@ export default function StageLoader({ onComplete }) {
 
       tl.to(counter, {
         value: 100,
-        duration: 1.4,
+        duration: 1.25,
         ease: 'power2.inOut',
         onUpdate: () => {
           setPercent(Math.round(counter.value));
@@ -30,15 +44,15 @@ export default function StageLoader({ onComplete }) {
           barRef.current,
           {
             scaleX: 1,
-            duration: 1.4,
+            duration: 1.25,
             ease: 'power2.inOut',
           },
           0
         )
         .to(rootRef.current, {
           opacity: 0,
-          duration: 0.45,
-          delay: 0.12,
+          duration: 0.35,
+          delay: 0.08,
           ease: 'power2.out',
         });
     }, rootRef);
@@ -48,15 +62,17 @@ export default function StageLoader({ onComplete }) {
 
   if (done) return null;
 
+  const activeLine = TELEMETRY_LINES[getTelemetryIndex(percent)];
+
   return (
     <div
       ref={rootRef}
       className="fixed inset-0 z-[9950] flex flex-col items-center justify-center bg-[#050507] px-6 text-[#F2EFE9]"
     >
       <div className="w-full max-w-md space-y-4">
-        <div className="flex items-center justify-between font-mono text-xs tracking-[0.22em] text-[#8E8E93]">
-          <span>INITIALIZING STAGE</span>
-          <span className="tabular-nums text-[#F2EFE9]">
+        <div className="flex items-center justify-between gap-4 font-mono text-xs tracking-[0.2em] text-[#8E8E93]">
+          <span className="truncate text-[#F2EFE9]/90">{activeLine}</span>
+          <span className="shrink-0 tabular-nums text-[#FF2A2A]">
             {String(percent).padStart(3, '0')}
           </span>
         </div>
